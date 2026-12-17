@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f19">
+  <meta name="description" content="The iconic 1992 Kikuka Sho rivalry between Mihono Bourbon and Rice Shower, Tracen Academy bonds, and head-to-head 1992 Classic Rival Comparison visualizer.">
+  <meta property="og:title" content="Kyoto Rivalry & Classic Comparison — MIHONO BOURBON">
+  <meta property="og:description" content="Explore the Rice Shower rivalry, Tracen bonds, and dual-layer SVG radar & pace curve comparisons.">
+  <meta property="og:image" content="https://mihono-broken.github.io/mihono-bourbon/assets/gallery/support-30277.png">
+  <meta property="og:url" content="https://mihono-broken.github.io/mihono-bourbon/rivalry.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kyoto Rivalry & Classic Comparison — MIHONO BOURBON">
+  <meta name="twitter:description" content="Explore the Rice Shower rivalry, Tracen bonds, and dual-layer SVG radar & pace curve comparisons.">
+  <meta name="twitter:image" content="https://mihono-broken.github.io/mihono-bourbon/assets/gallery/support-30277.png">
+  <title>Kyoto Rivalry, Bonds & Rival Comparison — MIHONO BOURBON // MB-19890425</title>
+  <link rel="icon" href="assets/bourbon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/gallery/support-30059-320w.webp 320w, assets/gallery/support-30059.webp 450w" imagesizes="(max-width: 820px) 92vw, 420px" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-variable-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-condensed-700-latin.woff2" crossorigin>
+  <script>
+    (function(){try{var h=localStorage.getItem('mb_hud_mode');if(h==='racewear'||h==='icing'||h==='overdrive'){document.documentElement.dataset.hud=h;}var l=localStorage.getItem('mb_lang_mode');if(l==='jp'||l==='en'){document.documentElement.dataset.langMode=l;}}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="dist/core.min.css?v=2">
+  <link rel="stylesheet" href="dist/page-rivalry.min.css?v=2">
+  <link rel="stylesheet" href="dist/deferred.min.css?v=2" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="dist/deferred.min.css?v=2"></noscript>
+  <script type="speculationrules">
+    {"prerender":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}
+  </script>
+</head>
+<body data-page="rivalry">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress-bar" id="scroll-progress-bar"></span>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="Mihono Bourbon fan site home">
+        <span class="crest" aria-hidden="true">MB</span>
+        <span class="wordmark-text">
+          <strong>MIHONO BOURBON</strong>
+          <small>UNIT MB-19890425 · ミホノブルボン</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="dossier.html" data-nav-key="dossier">Dossier</a>
+        <a href="aptitudes.html" data-nav-key="aptitudes">Aptitudes</a>
+        <a href="training.html" data-nav-key="training">Training</a>
+        <a href="legend.html" data-nav-key="legend">1992 Legend</a>
+        <a href="rivalry.html" data-nav-key="rivalry" class="is-current" aria-current="page">Rivalry</a>
+        <a href="archive.html" data-nav-key="archive">Archive</a>
+        <a href="lab.html" data-nav-key="lab">Mission Lab</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="hud-ctrl-btn"
+          id="lang-toggle-btn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Toggle English and Japanese display mode"
+          title="Switch EN / JP display mode"
+        >
+          <span id="lang-toggle-label" data-lang-label>EN</span>
+        </button>
+        <button
+          class="hud-ctrl-btn"
+          id="hud-palette-btn"
+          type="button"
+          aria-label="Open telemetry command palette"
+          title="Command Palette (Ctrl+K / Cmd+K)"
+        >
+          <span>CMD</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button
+          class="sfx-toggle"
+          id="sfx-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Toggle synthetic UI sound effects"
+          title="Toggle Web Audio cyber sound effects"
+        >
+          <span class="sfx-dot" aria-hidden="true"></span>
+          <span id="sfx-label">SFX: OFF</span>
+        </button>
+        <a class="nav-pill" href="lab.html" aria-label="Open G00 1st. F infinity Pace Simulator">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>RUN SIM</span>
+        </a>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="mobile-nav-inner">
+        <a href="index.html" data-nav-key="home"><span class="nav-idx">00</span> Command Home</a>
+        <a href="dossier.html" data-nav-key="dossier"><span class="nav-idx">01</span> Character Dossier</a>
+        <a href="dossier.html#voice-deck" data-nav-key="voice-deck"><span class="nav-idx">01B</span> Voice &amp; Discography</a>
+        <a href="aptitudes.html" data-nav-key="aptitudes"><span class="nav-idx">02</span> Aptitudes & Skills</a>
+        <a href="training.html" data-nav-key="training"><span class="nav-idx">03</span> Tracen Training Guide</a>
+        <a href="legend.html" data-nav-key="legend"><span class="nav-idx">04</span> 1991–1992 Turf Legend</a>
+        <a href="rivalry.html" data-nav-key="rivalry" class="is-current" aria-current="page"><span class="nav-idx">05</span> Kyoto Rivalry & Bonds</a>
+        <a href="archive.html" data-nav-key="archive"><span class="nav-idx">06</span> Visual Archive</a>
+        <a href="lab.html" data-nav-key="lab"><span class="nav-idx">07</span> Pace Sim, Terminal & Quiz</a>
+        <button class="mobile-sfx-btn" id="mobile-sfx-toggle" type="button" aria-pressed="false">
+          <span class="nav-idx">FX</span>
+          <span id="mobile-sfx-label">Cyber UI Audio: OFF</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-bar">
+      <div class="container page-bar-inner">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">HOME</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span class="crumb-current">05 / KYOTO RIVALRY & BONDS</span>
+        </nav>
+        <div class="page-jump-links" aria-label="On this page">
+        <a class="page-jump-chip" href="#rivalry">Kyoto Arc & Bonds</a>
+        <a class="page-jump-chip" href="#rival-compare">Rival Comparison</a>
+        <a class="page-jump-chip" href="#fan-shrine">Master's Logbook</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== RIVALRY & BONDS ==================== -->
+    <section class="section page-section" id="rivalry" aria-labelledby="rivalry-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">05 / DESTINY AT KYOTO &amp; TRACEN BONDS</p>
+            <h1 class="page-title" id="rivalry-title">A hero, a rival,<br><em>and a quiet grace.</em></h1>
+          </div>
+          <p class="section-lead">
+            The 1992 Kikuka Sho — brought to unforgettable life in <em>Umamusume: Pretty Derby</em> Season 2 — remains one of racing's most moving stories of ambition, heartbreak, and mutual respect.
+          </p>
+        </div>
+
+        <div class="rivalry-feature reveal">
+          <div class="rivalry-media">
+            <img
+              src="assets/gallery/support-30059.webp"
+              srcset="assets/gallery/support-30059-320w.webp 320w, assets/gallery/support-30059.webp 450w"
+              sizes="(max-width: 820px) 92vw, 420px"
+              alt="Mihono Bourbon in a pale lavender evening gown seated beside Rice Shower in a dark lace dress"
+              width="450"
+              height="600"
+              decoding="async"
+              fetchpriority="high"
+            >
+            <div class="media-caption">
+              <span class="media-kicker">SSR STAMINA #30059</span>
+              <strong>Fugue of Fortune (<span class="jp">祝福はフーガ</span>)</strong>
+            </div>
+          </div>
+
+          <div class="rivalry-story">
+            <span class="panel-kicker">1992.11.08 · KYOTO 3000M · SEASON 2 ARC</span>
+            <h3>Why Mihono Bourbon never called Rice Shower a villain.</h3>
+            <p>
+              Heading into the 3,000-meter Kikuka Sho undefeated, the whole grandstand willed Mihono Bourbon to claim the Triple Crown. When <strong>Rice Shower</strong> — honed to razor sharpness specifically to beat her — swept past in the final stretch, the crowd fell into stunned silence instead of cheering.
+            </p>
+            <p>
+              Rice Shower blamed herself as an unwanted "heel" who ruined everyone's dream. Yet Mihono Bourbon rejected that narrative completely. Rather than resent the runner who ended her undefeated streak, Bourbon recognized Rice Shower as a true rival who pushed her past her calculated limits and ignited a brand-new fire within her.
+            </p>
+            <div class="rivalry-callout">
+              <strong>FATEFUL DUEL LOG</strong>
+              <p>Tokyo Yushun (2400m): 1st Bourbon / 2nd Rice · Kyoto Shimbun Hai (2200m): 1st Bourbon / 2nd Rice · Kikuka Sho (3000m): 1st Rice / 2nd Bourbon</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bonds-grid">
+          <article class="bond-card reveal">
+            <span class="bond-role">ETERNAL RIVAL &amp; FRIEND</span>
+            <h3>Rice Shower</h3>
+            <p>The quiet black-clad stayer who shattered Bourbon's Triple Crown dream — and earned her deepest admiration off the track.</p>
+          </article>
+          <article class="bond-card reveal">
+            <span class="bond-role">RITTO DORM ROOMMATE</span>
+            <h3>Nishino Flower</h3>
+            <p>Gentle, warm-hearted prodigy who shares a dorm room with Bourbon at Ritto and brings calm everyday warmth to her disciplined routine.</p>
+          </article>
+          <article class="bond-card reveal">
+            <span class="bond-role">SPEED &amp; PICNIC COMRADE</span>
+            <h3>Sakura Bakushin O</h3>
+            <p>Fellow speed enthusiast who joins Bourbon for trackside maki-roll picnics — proving even a Cyborg needs "nutritional refueling for the soul."</p>
+          </article>
+          <article class="bond-card reveal">
+            <span class="bond-role">COMMANDING PARTNER</span>
+            <h3>Master (Trainer)</h3>
+            <p>The strategist Bourbon entrusts with every parameter of her career, whose faith teaches her that running is more than numbers on a chart.</p>
+          </article>
+        </div>
+
+        <div id="rival-compare" style="margin-top: 2rem;">
+          <div id="rival-compare-root" class="reveal"></div>
+        </div>
+
+        <div id="fan-shrine" style="margin-top: 2rem;">
+          <div id="fan-shrine-root" class="reveal"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-pager-wrap">
+      <div class="container">
+        <nav class="page-pager" aria-label="Sector navigation">
+          <a class="pager-link is-prev" href="legend.html">
+            <span class="pager-dir">← PREVIOUS SECTOR</span>
+            <span class="pager-label">04 1992 Turf Legend</span>
+          </a>
+          <a class="pager-hub" href="index.html#sectors">ALL SECTORS</a>
+          <a class="pager-link is-next" href="archive.html">
+            <span class="pager-dir">NEXT SECTOR →</span>
+            <span class="pager-label">06 Visual Archive</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="wordmark" href="index.html">
+          <span class="crest" aria-hidden="true">MB</span>
+          <span class="wordmark-text">
+            <strong>MIHONO BOURBON</strong>
+            <small>UNIT MB-19890425 · FAN ARCHIVE</small>
+          </span>
+        </a>
+        <p class="footer-disclaimer">
+          Unofficial fan tribute celebrating Mihono Bourbon of <em>Umamusume: Pretty Derby</em> (© Cygames, Inc.) and the legendary JRA racehorse Mihono Bourbon (1989–2017).
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="dossier.html">Dossier</a>
+        <a href="aptitudes.html">Aptitudes</a>
+        <a href="training.html">Training</a>
+        <a href="legend.html">1992 Legend</a>
+        <a href="rivalry.html">Rivalry</a>
+        <a href="archive.html">Archive</a>
+        <a href="lab.html">Mission Lab</a>
+        <a href="https://github.com/mihono-broken/mihono-bourbon" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+
+      <div class="footer-meta">
+        <span>STATUS: FRONT RUNNER · PACE LOCKED</span>
+        <span>Built for Master <span class="pink" aria-hidden="true">♥</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="dist/core.min.js?v=2" defer></script>
+  <script src="dist/page-rivalry.min.js?v=2" defer></script>
+</body>
+</html>

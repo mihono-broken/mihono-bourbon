@@ -1,0 +1,569 @@
+/* ==========================================================================
+   VOICE LINES & DISCOGRAPHY DECK
+   Scoped to #voice-deck-root (.vd-*) using Mihono Bourbon design tokens
+   ========================================================================== */
+
+#voice-deck-root {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.vd-block {
+  position: relative;
+  background: linear-gradient(180deg, rgba(20, 28, 44, 0.94), rgba(15, 21, 35, 0.96));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.vd-block::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--pink), var(--cyan), transparent 85%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.vd-block--discography::before {
+  background: linear-gradient(90deg, var(--cyan), var(--violet), var(--gold) 70%, transparent 95%);
+}
+
+/* Header */
+.vd-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.vd-kicker {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.vd-block--discography .vd-kicker {
+  color: var(--pink-soft);
+}
+
+.vd-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.vd-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.vd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.vd-badge-jp {
+  font-family: var(--jp);
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.vd-badge--count {
+  border-color: rgba(92, 242, 235, 0.32);
+  background: rgba(92, 242, 235, 0.08);
+  color: var(--cyan);
+}
+
+/* Filter Bar */
+.vd-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.vd-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 160ms ease;
+}
+
+.vd-filter-btn:hover {
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.vd-filter-btn[aria-pressed='true'] {
+  border-color: rgba(255, 79, 163, 0.6);
+  background: linear-gradient(135deg, rgba(255, 79, 163, 0.22), rgba(92, 242, 235, 0.14));
+  color: var(--ink);
+  box-shadow: 0 0 0 1px rgba(255, 79, 163, 0.25) inset;
+}
+
+.vd-filter-count {
+  font-size: 10px;
+  opacity: 0.72;
+}
+
+/* Voice Lines Grid */
+.vd-voice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.vd-voice-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(26, 36, 56, 0.78), rgba(20, 28, 44, 0.92));
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.vd-voice-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.vd-voice-card.is-playing {
+  border-color: rgba(92, 242, 235, 0.58);
+  box-shadow: 0 0 0 1px rgba(92, 242, 235, 0.22), 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+.vd-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vd-cat-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.vd-cat-tag--race {
+  color: var(--cyan);
+  background: rgba(92, 242, 235, 0.1);
+  border-color: rgba(92, 242, 235, 0.28);
+}
+
+.vd-cat-tag--bond {
+  color: var(--pink-soft);
+  background: rgba(255, 79, 163, 0.12);
+  border-color: rgba(255, 79, 163, 0.3);
+}
+
+.vd-cat-tag--quirks {
+  color: var(--violet);
+  background: rgba(167, 139, 250, 0.12);
+  border-color: rgba(167, 139, 250, 0.3);
+}
+
+.vd-cat-tag--rivalry {
+  color: var(--gold);
+  background: rgba(243, 193, 108, 0.12);
+  border-color: rgba(243, 193, 108, 0.3);
+}
+
+.vd-context {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Quote Body */
+.vd-quote-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vd-quote-jp {
+  margin: 0;
+  font-family: var(--jp);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.vd-quote-romaji {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.vd-quote-en {
+  margin: 4px 0 0;
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* Card Footer / Controls */
+.vd-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.vd-play-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.vd-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.vd-btn--play:hover,
+.vd-voice-card.is-playing .vd-btn--play {
+  border-color: rgba(92, 242, 235, 0.55);
+  background: rgba(92, 242, 235, 0.14);
+  color: var(--cyan);
+}
+
+.vd-btn--copy:hover {
+  border-color: rgba(255, 79, 163, 0.5);
+  background: rgba(255, 79, 163, 0.12);
+  color: var(--ink);
+}
+
+.vd-btn--copy.is-copied {
+  border-color: rgba(92, 242, 235, 0.6);
+  background: rgba(92, 242, 235, 0.16);
+  color: var(--cyan);
+}
+
+/* Mini Equalizer Waveform */
+.vd-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 18px;
+  padding: 0 2px;
+  opacity: 0.35;
+  transition: opacity 180ms ease;
+}
+
+.vd-eq span {
+  display: block;
+  width: 3px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--cyan);
+  transform-origin: bottom;
+}
+
+.vd-voice-card.is-playing .vd-eq {
+  opacity: 1;
+}
+
+.vd-voice-card.is-playing .vd-eq span {
+  animation: vd-eq-pulse 520ms ease-in-out infinite alternate;
+}
+
+.vd-voice-card.is-playing .vd-eq span:nth-child(1) { animation-delay: 0ms; background: var(--pink); }
+.vd-voice-card.is-playing .vd-eq span:nth-child(2) { animation-delay: 90ms; }
+.vd-voice-card.is-playing .vd-eq span:nth-child(3) { animation-delay: 180ms; background: var(--pink-soft); }
+.vd-voice-card.is-playing .vd-eq span:nth-child(4) { animation-delay: 60ms; }
+.vd-voice-card.is-playing .vd-eq span:nth-child(5) { animation-delay: 210ms; background: var(--violet); }
+.vd-voice-card.is-playing .vd-eq span:nth-child(6) { animation-delay: 130ms; }
+.vd-voice-card.is-playing .vd-eq span:nth-child(7) { animation-delay: 40ms; background: var(--pink); }
+
+@keyframes vd-eq-pulse {
+  0% {
+    height: 4px;
+  }
+  100% {
+    height: 17px;
+  }
+}
+
+/* ==========================================================================
+   DISCOGRAPHY GRID
+   ========================================================================== */
+
+.vd-disco-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.vd-track-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: linear-gradient(155deg, rgba(26, 36, 56, 0.8), rgba(15, 21, 35, 0.94));
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+.vd-track-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.vd-track-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vd-track-index {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.vd-track-role {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 79, 163, 0.34);
+  background: rgba(255, 79, 163, 0.1);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pink-soft);
+}
+
+.vd-track-card--ensemble .vd-track-role {
+  border-color: rgba(92, 242, 235, 0.34);
+  background: rgba(92, 242, 235, 0.1);
+  color: var(--cyan);
+}
+
+.vd-track-card--classic .vd-track-role {
+  border-color: rgba(243, 193, 108, 0.34);
+  background: rgba(243, 193, 108, 0.1);
+  color: var(--gold);
+}
+
+.vd-track-card--finale .vd-track-role {
+  border-color: rgba(167, 139, 250, 0.34);
+  background: rgba(167, 139, 250, 0.12);
+  color: var(--violet);
+}
+
+.vd-track-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.vd-track-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.vd-track-jp {
+  margin: 0;
+  font-family: var(--jp);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.vd-track-desc {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.vd-track-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.vd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vd-tag {
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.vd-track-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(92, 242, 235, 0.35);
+  background: rgba(92, 242, 235, 0.08);
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.vd-track-link:hover {
+  border-color: var(--cyan);
+  background: rgba(92, 242, 235, 0.18);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+/* Responsive: 2-column desktop */
+@media (min-width: 780px) {
+  .vd-voice-grid,
+  .vd-disco-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .vd-block {
+    padding: 18px 16px;
+  }
+
+  .vd-voice-card,
+  .vd-track-card {
+    padding: 16px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .vd-voice-card,
+  .vd-track-card,
+  .vd-filter-btn,
+  .vd-btn,
+  .vd-track-link {
+    transition: none;
+  }
+
+  .vd-voice-card.is-playing .vd-eq span {
+    animation: none;
+    height: 12px;
+  }
+}

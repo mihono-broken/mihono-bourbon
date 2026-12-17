@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f19">
+  <meta name="description" content="Mihono Bourbon's Front Runner aptitude matrix, +20% Stamina / +10% Power ([MB-19890425]) and +10% Speed / +10% Stamina / +10% Power ([CODE: ICING]) growth profiles, unique skills G00 1st. F∞; and Operation Cacao, and SSR Support Card inspector.">
+  <meta property="og:title" content="Aptitudes, Skills & Support Cards — MIHONO BOURBON">
+  <meta property="og:description" content="Full tactical loadout, hexagonal telemetry radar, awakening skills, and Support Card event choice cheat-sheets.">
+  <meta property="og:image" content="https://mihono-broken.github.io/mihono-bourbon/assets/gallery/support-30277.png">
+  <meta property="og:url" content="https://mihono-broken.github.io/mihono-bourbon/aptitudes.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aptitudes, Skills & Support Cards — MIHONO BOURBON">
+  <meta name="twitter:description" content="Full tactical loadout, hexagonal telemetry radar, awakening skills, and Support Card event choice cheat-sheets.">
+  <meta name="twitter:image" content="https://mihono-broken.github.io/mihono-bourbon/assets/gallery/support-30277.png">
+  <title>Aptitudes, Skills & Support Cards — MIHONO BOURBON // MB-19890425</title>
+  <link rel="icon" href="assets/bourbon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-variable-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-condensed-700-latin.woff2" crossorigin>
+  <script>
+    (function(){try{var h=localStorage.getItem('mb_hud_mode');if(h==='racewear'||h==='icing'||h==='overdrive'){document.documentElement.dataset.hud=h;}var l=localStorage.getItem('mb_lang_mode');if(l==='jp'||l==='en'){document.documentElement.dataset.langMode=l;}}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="dist/core.min.css?v=2">
+  <link rel="stylesheet" href="dist/page-aptitudes.min.css?v=2">
+  <link rel="stylesheet" href="dist/deferred.min.css?v=2" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="dist/deferred.min.css?v=2"></noscript>
+  <script type="speculationrules">
+    {"prerender":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}
+  </script>
+</head>
+<body data-page="aptitudes">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress-bar" id="scroll-progress-bar"></span>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="Mihono Bourbon fan site home">
+        <span class="crest" aria-hidden="true">MB</span>
+        <span class="wordmark-text">
+          <strong>MIHONO BOURBON</strong>
+          <small>UNIT MB-19890425 · ミホノブルボン</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="dossier.html" data-nav-key="dossier">Dossier</a>
+        <a href="aptitudes.html" data-nav-key="aptitudes" class="is-current" aria-current="page">Aptitudes</a>
+        <a href="training.html" data-nav-key="training">Training</a>
+        <a href="legend.html" data-nav-key="legend">1992 Legend</a>
+        <a href="rivalry.html" data-nav-key="rivalry">Rivalry</a>
+        <a href="archive.html" data-nav-key="archive">Archive</a>
+        <a href="lab.html" data-nav-key="lab">Mission Lab</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="hud-ctrl-btn"
+          id="lang-toggle-btn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Toggle English and Japanese display mode"
+          title="Switch EN / JP display mode"
+        >
+          <span id="lang-toggle-label" data-lang-label>EN</span>
+        </button>
+        <button
+          class="hud-ctrl-btn"
+          id="hud-palette-btn"
+          type="button"
+          aria-label="Open telemetry command palette"
+          title="Command Palette (Ctrl+K / Cmd+K)"
+        >
+          <span>CMD</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button
+          class="sfx-toggle"
+          id="sfx-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Toggle synthetic UI sound effects"
+          title="Toggle Web Audio cyber sound effects"
+        >
+          <span class="sfx-dot" aria-hidden="true"></span>
+          <span id="sfx-label">SFX: OFF</span>
+        </button>
+        <a class="nav-pill" href="lab.html" aria-label="Open G00 1st. F infinity Pace Simulator">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>RUN SIM</span>
+        </a>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="mobile-nav-inner">
+        <a href="index.html" data-nav-key="home"><span class="nav-idx">00</span> Command Home</a>
+        <a href="dossier.html" data-nav-key="dossier"><span class="nav-idx">01</span> Character Dossier</a>
+        <a href="dossier.html#voice-deck" data-nav-key="voice-deck"><span class="nav-idx">01B</span> Voice &amp; Discography</a>
+        <a href="aptitudes.html" data-nav-key="aptitudes" class="is-current" aria-current="page"><span class="nav-idx">02</span> Aptitudes & Skills</a>
+        <a href="training.html" data-nav-key="training"><span class="nav-idx">03</span> Tracen Training Guide</a>
+        <a href="legend.html" data-nav-key="legend"><span class="nav-idx">04</span> 1991–1992 Turf Legend</a>
+        <a href="rivalry.html" data-nav-key="rivalry"><span class="nav-idx">05</span> Kyoto Rivalry & Bonds</a>
+        <a href="archive.html" data-nav-key="archive"><span class="nav-idx">06</span> Visual Archive</a>
+        <a href="lab.html" data-nav-key="lab"><span class="nav-idx">07</span> Pace Sim, Terminal & Quiz</a>
+        <button class="mobile-sfx-btn" id="mobile-sfx-toggle" type="button" aria-pressed="false">
+          <span class="nav-idx">FX</span>
+          <span id="mobile-sfx-label">Cyber UI Audio: OFF</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-bar">
+      <div class="container page-bar-inner">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">HOME</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span class="crumb-current">02 / TACTICAL LOADOUT</span>
+        </nav>
+        <div class="page-jump-links" aria-label="On this page">
+        <a class="page-jump-chip" href="#aptitudes">Aptitudes & Skills</a>
+        <a class="page-jump-chip" href="#support-cards">Support Card Inspector</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== APTITUDES & SKILLS ==================== -->
+    <section class="section page-section" id="aptitudes" aria-labelledby="aptitudes-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">02 / TACTICAL LOADOUT</p>
+            <h1 class="page-title" id="aptitudes-title">Built to seize the lead.<br><em>Refuse to yield.</em></h1>
+          </div>
+          <p class="section-lead">
+            With <strong>Turf A</strong>, <strong>Medium A</strong>, <strong>Front Runner A</strong>, and dual growth specs — <strong>+20% Stamina / +10% Power</strong> on <strong>[MB-19890425]</strong> and a balanced <strong>+10% Speed / +10% Stamina / +10% Power</strong> on Valentine <strong>[CODE: ICING]</strong> — Mihono Bourbon dictates race tempo from the opening stride to the final wire.
+          </p>
+        </div>
+
+        <div class="aptitude-layout">
+          <div class="panel aptitude-panel reveal">
+            <div class="panel-header">
+              <span class="panel-kicker">APTITUDE MATRIX // [MB-19890425] · [CODE: ICING]</span>
+              <span class="status-tag">WIRE-TO-WIRE SPEC</span>
+            </div>
+
+            <div class="apt-group">
+              <h3>Surface</h3>
+              <div class="apt-row cols-2">
+                <div class="apt-cell"><span>Turf</span><b class="rank rank-a">A</b></div>
+                <div class="apt-cell"><span>Dirt</span><b class="rank rank-g">G</b></div>
+              </div>
+            </div>
+
+            <div class="apt-group">
+              <h3>Distance</h3>
+              <div class="apt-row cols-4">
+                <div class="apt-cell"><span>Sprint</span><b class="rank rank-c">C</b></div>
+                <div class="apt-cell"><span>Mile</span><b class="rank rank-b">B</b></div>
+                <div class="apt-cell"><span>Medium</span><b class="rank rank-a">A</b></div>
+                <div class="apt-cell"><span>Long</span><b class="rank rank-b">B</b></div>
+              </div>
+            </div>
+
+            <div class="apt-group">
+              <h3>Running Style</h3>
+              <div class="apt-row cols-4">
+                <div class="apt-cell"><span>Front</span><b class="rank rank-a">A</b></div>
+                <div class="apt-cell"><span>Pace</span><b class="rank rank-e">E</b></div>
+                <div class="apt-cell"><span>Late</span><b class="rank rank-g">G</b></div>
+                <div class="apt-cell"><span>End</span><b class="rank rank-g">G</b></div>
+              </div>
+            </div>
+
+            <div class="growth-block">
+              <div class="growth-header">
+                <h3>Training Growth Bonuses</h3>
+                <div class="growth-toggle" role="tablist" aria-label="Select Mihono Bourbon growth bonus profile">
+                  <button class="growth-tab is-active" type="button" role="tab" aria-selected="true" data-growth-unit="racewear">MB-19890425</button>
+                  <button class="growth-tab" type="button" role="tab" aria-selected="false" data-growth-unit="valentine">CODE: ICING</button>
+                </div>
+              </div>
+              <div class="growth-bars" id="growth-bars-list" aria-live="polite">
+                <div class="growth-item">
+                  <div class="growth-meta"><span>STAMINA</span><strong>+20%</strong></div>
+                  <div class="bar-track"><span class="bar-fill fill-cyan" style="--pct: 90%"></span></div>
+                </div>
+                <div class="growth-item">
+                  <div class="growth-meta"><span>POWER</span><strong>+10%</strong></div>
+                  <div class="bar-track"><span class="bar-fill fill-pink" style="--pct: 62%"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel radar-panel reveal">
+            <div class="panel-header">
+              <span class="panel-kicker">TELEMETRY PROFILE</span>
+              <span class="status-tag">FRONT-RUNNER TELEMETRY</span>
+            </div>
+            <div class="radar-wrap">
+              <svg class="radar-svg" viewBox="0 0 360 310" role="img" aria-label="Hexagonal tactical profile showing Mihono Bourbon excelling in Front Pace Control, Stamina Reserve, Uphill Power, Start Reaction, Final Straight Surge, and Classic Distance Versatility">
+                <defs>
+                  <linearGradient id="radarFill" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#5cf2eb" stop-opacity="0.42"/>
+                    <stop offset="100%" stop-color="#ff4fa3" stop-opacity="0.34"/>
+                  </linearGradient>
+                  <linearGradient id="radarStroke" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#5cf2eb"/>
+                    <stop offset="100%" stop-color="#ff4fa3"/>
+                  </linearGradient>
+                </defs>
+                <g stroke="rgba(255,255,255,0.12)" fill="none" stroke-width="1">
+                  <polygon points="180,55 266.6,105 266.6,205 180,255 93.4,205 93.4,105"/>
+                  <polygon points="180,80 245,117.5 245,192.5 180,230 115,192.5 115,117.5"/>
+                  <polygon points="180,105 223.3,130 223.3,180 180,205 136.7,180 136.7,130"/>
+                  <polygon points="180,130 201.7,142.5 201.7,167.5 180,180 158.3,167.5 158.3,142.5"/>
+                  <line x1="180" y1="55" x2="180" y2="255"/>
+                  <line x1="93.4" y1="105" x2="266.6" y2="205"/>
+                  <line x1="266.6" y1="105" x2="93.4" y2="205"/>
+                </g>
+                <polygon
+                  points="180,57 263.1,107 258,200 180,243 107.2,197 100.3,109"
+                  fill="url(#radarFill)"
+                  stroke="url(#radarStroke)"
+                  stroke-width="2.4"
+                />
+                <g fill="#5cf2eb">
+                  <circle cx="180" cy="57" r="4"/>
+                  <circle cx="263.1" cy="107" r="4"/>
+                  <circle cx="258" cy="200" r="4" fill="#ff4fa3"/>
+                  <circle cx="180" cy="243" r="4" fill="#ff4fa3"/>
+                  <circle cx="107.2" cy="197" r="4" fill="#f3c16c"/>
+                  <circle cx="100.3" cy="109" r="4"/>
+                </g>
+                <g fill="#e5ecf8" font-family="DM Mono, monospace" font-size="10.5" text-anchor="middle">
+                  <text x="180" y="34">FRONT PACE · 98</text>
+                  <text x="307" y="96">STAMINA</text>
+                  <text x="307" y="111" fill="#5cf2eb">96</text>
+                  <text x="304" y="206">UPHILL PWR</text>
+                  <text x="304" y="221" fill="#ff4fa3">90</text>
+                  <text x="180" y="282">FINAL SURGE · 88</text>
+                  <text x="54" y="206">DISTANCE</text>
+                  <text x="54" y="221" fill="#f3c16c">84</text>
+                  <text x="52" y="96">GATE LOCK</text>
+                  <text x="52" y="111" fill="#5cf2eb">92</text>
+                </g>
+              </svg>
+            </div>
+            <p class="radar-caption">
+              Optimal tactical pattern: secure clean launch from the starting gate, command the rail through the middle corners, and unleash <strong>G00 1st. F∞;</strong> on the home straight.
+            </p>
+          </div>
+        </div>
+
+        <div class="unique-skills-grid">
+          <article class="skill-hero-card theme-cyan reveal">
+            <div class="skill-card-top">
+              <span class="skill-badge">UNIQUE SKILL · [MB-19890425]</span>
+              <span class="skill-type">VELOCITY OVERDRIVE</span>
+            </div>
+            <h3>G00 1st. F∞;</h3>
+            <p class="skill-desc">
+              Her iconic cybernetic finisher. With zero late starts and no rushed state, triggers on the final straight when holding a top-3 position — escalating into a massive overdrive velocity boost if Mihono Bourbon maintained her lead cleanly throughout the race.
+            </p>
+            <div class="skill-conditions">
+              <span><strong>GATE:</strong> No Late Start / Rushed</span>
+              <span><strong>PHASE:</strong> Final Straight</span>
+              <span><strong>BONUS:</strong> Wire-to-Wire Control</span>
+            </div>
+          </article>
+
+          <article class="skill-hero-card theme-gold reveal">
+            <div class="skill-card-top">
+              <span class="skill-badge">UNIQUE SKILL · [CODE: ICING]</span>
+              <span class="skill-type">SPEED + RECOVERY</span>
+            </div>
+            <h3>Operation Cacao <span class="jp">（オペレーション・Cacao）</span></h3>
+            <p class="skill-desc">
+              Activated mid-race on a corner while running near the front as a rival closes within three lengths. Combines a poised stamina breather with a crisp acceleration surge to defend the lead before the final stretch.
+            </p>
+            <div class="skill-conditions">
+              <span><strong>SPEED:</strong> +0.35 Target Velocity</span>
+              <span><strong>HP:</strong> +1.5% Stamina</span>
+              <span><strong>DURATION:</strong> 5.0 Seconds</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="panel skill-inspector reveal">
+          <div class="panel-header">
+            <span class="panel-kicker">AWAKENING &amp; SIGNATURE KIT // TAP TO INSPECT</span>
+            <span class="status-tag" id="skill-detail-tag">FRONT RUNNER KIT</span>
+          </div>
+          <div class="skill-chip-list" role="tablist" aria-label="Mihono Bourbon awakening skills">
+            <button class="skill-chip is-active" type="button" role="tab" aria-selected="true" data-skill="early-lead">Early Lead <span class="jp">先駆け</span></button>
+            <button class="skill-chip" type="button" role="tab" aria-selected="false" data-skill="taking-lead">Taking the Lead <span class="jp">先手必勝</span></button>
+            <button class="skill-chip" type="button" role="tab" aria-selected="false" data-skill="front-straight">Front Straightaways ○ <span class="jp">逃げ直線○</span></button>
+            <button class="skill-chip" type="button" role="tab" aria-selected="false" data-skill="front-corners">Front Corners ○ <span class="jp">逃げコーナー○</span></button>
+            <button class="skill-chip" type="button" role="tab" aria-selected="false" data-skill="rainy-days">Rainy Days ○ <span class="jp">雨の日○</span></button>
+            <button class="skill-chip" type="button" role="tab" aria-selected="false" data-skill="rosy-outlook">Rosy Outlook <span class="jp">前途洋々</span></button>
+            <button class="skill-chip" type="button" role="tab" aria-selected="false" data-skill="trackblazer">Trackblazer <span class="jp">切り開く者</span></button>
+          </div>
+          <div class="skill-readout" id="skill-readout" aria-live="polite">
+            <strong id="skill-readout-title">Early Lead (先駆け)</strong>
+            <p id="skill-readout-desc">Boosts early-race acceleration right out of the starting gate for Front Runners, helping Bourbon claim the inside rail before challengers can contest her pace.</p>
+          </div>
+        </div>
+
+        <div id="support-cards" style="margin-top: 2rem;">
+          <div id="support-cards-root" class="reveal"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-pager-wrap">
+      <div class="container">
+        <nav class="page-pager" aria-label="Sector navigation">
+          <a class="pager-link is-prev" href="dossier.html">
+            <span class="pager-dir">← PREVIOUS SECTOR</span>
+            <span class="pager-label">01 Character Dossier</span>
+          </a>
+          <a class="pager-hub" href="index.html#sectors">ALL SECTORS</a>
+          <a class="pager-link is-next" href="training.html">
+            <span class="pager-dir">NEXT SECTOR →</span>
+            <span class="pager-label">03 Training Protocol</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="wordmark" href="index.html">
+          <span class="crest" aria-hidden="true">MB</span>
+          <span class="wordmark-text">
+            <strong>MIHONO BOURBON</strong>
+            <small>UNIT MB-19890425 · FAN ARCHIVE</small>
+          </span>
+        </a>
+        <p class="footer-disclaimer">
+          Unofficial fan tribute celebrating Mihono Bourbon of <em>Umamusume: Pretty Derby</em> (© Cygames, Inc.) and the legendary JRA racehorse Mihono Bourbon (1989–2017).
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="dossier.html">Dossier</a>
+        <a href="aptitudes.html">Aptitudes</a>
+        <a href="training.html">Training</a>
+        <a href="legend.html">1992 Legend</a>
+        <a href="rivalry.html">Rivalry</a>
+        <a href="archive.html">Archive</a>
+        <a href="lab.html">Mission Lab</a>
+        <a href="https://github.com/mihono-broken/mihono-bourbon" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+
+      <div class="footer-meta">
+        <span>STATUS: FRONT RUNNER · PACE LOCKED</span>
+        <span>Built for Master <span class="pink" aria-hidden="true">♥</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="dist/core.min.js?v=2" defer></script>
+  <script src="dist/page-aptitudes.min.js?v=2" defer></script>
+</body>
+</html>

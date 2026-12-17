@@ -1,0 +1,641 @@
+/* ==========================================================================
+   Mihono Bourbon — Stamina & Spark Survival Calculator
+   Scoped module styles matching Tracen Telemetry design tokens
+   ========================================================================== */
+
+#stamina-calc-root {
+  margin-top: 26px;
+}
+
+.sc-panel {
+  position: relative;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(92, 242, 235, 0.08), transparent 42%),
+    radial-gradient(circle at 6% 94%, rgba(255, 79, 163, 0.07), transparent 40%),
+    linear-gradient(160deg, rgba(26, 36, 56, 0.78), rgba(18, 25, 39, 0.95));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  overflow: hidden;
+}
+
+.sc-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--pink), var(--cyan), transparent 85%);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* Header */
+.sc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sc-title-wrap {
+  min-width: 0;
+}
+
+.sc-kicker {
+  display: block;
+  font: 500 10.5px/1.2 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pink-soft);
+  margin-bottom: 6px;
+}
+
+.sc-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sc-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  border: 1px solid rgba(92, 242, 235, 0.35);
+  background: rgba(92, 242, 235, 0.1);
+  color: var(--cyan);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.sc-status-pill::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.sc-status-pill.is-safe {
+  border-color: rgba(92, 242, 235, 0.42);
+  background: rgba(92, 242, 235, 0.12);
+  color: var(--cyan);
+}
+
+.sc-status-pill.is-marginal {
+  border-color: rgba(243, 193, 108, 0.45);
+  background: rgba(243, 193, 108, 0.12);
+  color: var(--gold);
+}
+
+.sc-status-pill.is-critical {
+  border-color: rgba(255, 79, 163, 0.48);
+  background: rgba(255, 79, 163, 0.14);
+  color: var(--pink);
+}
+
+/* Main two-column layout */
+.sc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.sc-controls {
+  display: grid;
+  gap: 20px;
+}
+
+.sc-group {
+  display: grid;
+  gap: 10px;
+}
+
+.sc-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sc-label {
+  font: 500 10.5px/1.2 var(--mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sc-subnote {
+  font: 400 11px/1.2 var(--mono);
+  color: var(--muted);
+}
+
+/* Race Preset Buttons */
+.sc-race-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sc-race-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: rgba(15, 21, 35, 0.72);
+  color: var(--ink-soft);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.sc-race-btn:hover {
+  border-color: var(--line-strong);
+  background: rgba(26, 36, 56, 0.85);
+  color: var(--ink);
+}
+
+.sc-race-btn.is-active {
+  border-color: var(--pink);
+  background: rgba(255, 79, 163, 0.15);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 79, 163, 0.25);
+}
+
+.sc-race-name {
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.sc-race-meta {
+  font: 500 10.5px/1.1 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.sc-race-btn.is-active .sc-race-meta {
+  color: var(--pink-soft);
+}
+
+/* Track Condition Selector */
+.sc-cond-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sc-cond-btn {
+  min-height: 38px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(15, 21, 35, 0.72);
+  font: 500 11.5px/1 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.sc-cond-btn:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.sc-cond-btn.is-active {
+  border-color: var(--cyan);
+  background: rgba(92, 242, 235, 0.14);
+  color: var(--cyan);
+}
+
+/* Stat Sliders */
+.sc-sliders {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: rgba(11, 15, 25, 0.56);
+}
+
+.sc-slider-row {
+  display: grid;
+  gap: 7px;
+}
+
+.sc-slider-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sc-slider-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 11.5px/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.sc-slider-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.sc-dot-sta {
+  background: var(--pink);
+}
+
+.sc-dot-gut {
+  background: var(--violet);
+}
+
+.sc-dot-wit {
+  background: var(--cyan);
+}
+
+.sc-slider-val {
+  font: 600 14px/1 var(--mono);
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.sc-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+  cursor: pointer;
+}
+
+.sc-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--accent, var(--cyan));
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sc-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.sc-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--accent, var(--cyan));
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s ease;
+}
+
+.sc-range-sta {
+  --accent: var(--pink);
+}
+
+.sc-range-gut {
+  --accent: var(--violet);
+}
+
+.sc-range-wit {
+  --accent: var(--cyan);
+}
+
+/* Recovery Skill Chips */
+.sc-skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sc-skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(15, 21, 35, 0.78);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.sc-skill-chip:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.sc-skill-chip.is-active {
+  border-color: var(--gold);
+  background: rgba(243, 193, 108, 0.15);
+  color: #fff;
+}
+
+.sc-skill-chip.is-active.is-unique {
+  border-color: var(--pink);
+  background: rgba(255, 79, 163, 0.16);
+}
+
+.sc-skill-chip.is-active.is-white {
+  border-color: var(--cyan);
+  background: rgba(92, 242, 235, 0.14);
+}
+
+.sc-skill-chip.is-inactive-distance {
+  border-style: dashed;
+  border-color: rgba(243, 193, 108, 0.45);
+  background: rgba(243, 193, 108, 0.06);
+  color: var(--muted);
+}
+
+.sc-skill-tag {
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.06em;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+}
+
+.sc-skill-chip.is-active .sc-skill-tag {
+  background: rgba(243, 193, 108, 0.22);
+  color: var(--gold);
+}
+
+.sc-skill-chip.is-active.is-unique .sc-skill-tag {
+  background: rgba(255, 79, 163, 0.24);
+  color: var(--pink-soft);
+}
+
+.sc-skill-chip.is-active.is-white .sc-skill-tag {
+  background: rgba(92, 242, 235, 0.2);
+  color: var(--cyan);
+}
+
+.sc-skill-warning {
+  font: 400 11px/1.4 var(--mono);
+  color: var(--gold);
+  margin: 2px 0 0;
+}
+
+/* Telemetry Readout Column */
+.sc-telemetry {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: linear-gradient(175deg, rgba(11, 15, 25, 0.82), rgba(20, 28, 44, 0.72));
+}
+
+.sc-gauge-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sc-pct-readout {
+  font-family: var(--display);
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: var(--cyan);
+  transition: color 0.2s ease;
+}
+
+.sc-pct-readout.is-safe {
+  color: var(--cyan);
+}
+
+.sc-pct-readout.is-marginal {
+  color: var(--gold);
+}
+
+.sc-pct-readout.is-critical {
+  color: var(--pink);
+}
+
+.sc-verdict-text {
+  font: 500 11px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Visual HP Survival Bar */
+.sc-bar-wrap {
+  position: relative;
+  padding-top: 14px;
+}
+
+.sc-bar-track {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.sc-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+}
+
+.sc-bar-fill.is-safe {
+  background: linear-gradient(90deg, #27c7b8, var(--cyan));
+  box-shadow: 0 0 18px rgba(92, 242, 235, 0.35);
+}
+
+.sc-bar-fill.is-marginal {
+  background: linear-gradient(90deg, #d89b3c, var(--gold));
+  box-shadow: 0 0 18px rgba(243, 193, 108, 0.32);
+}
+
+.sc-bar-fill.is-critical {
+  background: linear-gradient(90deg, #d92d6b, var(--pink));
+  box-shadow: 0 0 18px rgba(255, 79, 163, 0.36);
+}
+
+/* 100% survival threshold marker (positioned at 80% of track = 100% of 125% max scale) */
+.sc-bar-marker {
+  position: absolute;
+  top: 0;
+  left: 80%;
+  bottom: -2px;
+  width: 1px;
+  background: rgba(243, 246, 252, 0.65);
+  pointer-events: none;
+}
+
+.sc-bar-marker-label {
+  position: absolute;
+  top: -2px;
+  left: 80%;
+  transform: translateX(-50%);
+  font: 500 9.5px/1 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.sc-bar-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font: 400 10px/1 var(--mono);
+  color: var(--muted);
+}
+
+/* Metric Cards */
+.sc-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sc-metric-box {
+  padding: 12px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: rgba(20, 28, 44, 0.65);
+  display: grid;
+  gap: 4px;
+}
+
+.sc-metric-kicker {
+  font: 500 9.5px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sc-metric-val {
+  font: 600 15px/1.2 var(--mono);
+  color: var(--ink);
+}
+
+.sc-metric-sub {
+  font: 400 11px/1.3 var(--body);
+  color: var(--muted);
+}
+
+/* Spark & Deck Recommendation Box */
+.sc-rec-box {
+  padding: 15px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(92, 242, 235, 0.24);
+  background: rgba(92, 242, 235, 0.06);
+  display: grid;
+  gap: 6px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.sc-rec-box.is-marginal {
+  border-color: rgba(243, 193, 108, 0.32);
+  background: rgba(243, 193, 108, 0.07);
+}
+
+.sc-rec-box.is-critical {
+  border-color: rgba(255, 79, 163, 0.34);
+  background: rgba(255, 79, 163, 0.08);
+}
+
+.sc-rec-title {
+  font: 500 10.5px/1.2 var(--mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.sc-rec-box.is-marginal .sc-rec-title {
+  color: var(--gold);
+}
+
+.sc-rec-box.is-critical .sc-rec-title {
+  color: var(--pink-soft);
+}
+
+.sc-rec-headline {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.sc-rec-detail {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .sc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .sc-panel {
+    padding: 20px 16px;
+  }
+
+  .sc-race-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-cond-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sc-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-telemetry {
+    padding: 16px;
+  }
+}

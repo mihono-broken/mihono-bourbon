@@ -1,0 +1,463 @@
+/* ==========================================================================
+   MODULE 04 // STARTING GATE REFLEX MINI-GAME
+   Matched to Mihono Bourbon (MB-19890425) Cyber-Telemetry Design System
+   ========================================================================== */
+
+#gate-game-root {
+  margin-top: 24px;
+}
+
+.gate-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.gate-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--pink), transparent);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.gate-status-badge {
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gate-status-badge[data-state='armed'] {
+  color: var(--gold);
+  border-color: rgba(243, 193, 108, 0.55);
+  background: rgba(243, 193, 108, 0.14);
+}
+
+.gate-status-badge[data-state='go'],
+.gate-status-badge[data-state='overdrive'],
+.gate-status-badge[data-state='clean'] {
+  color: var(--cyan);
+  border-color: rgba(92, 242, 235, 0.65);
+  background: rgba(92, 242, 235, 0.16);
+  box-shadow: 0 0 18px rgba(92, 242, 235, 0.24);
+}
+
+.gate-status-badge[data-state='late'] {
+  color: var(--gold);
+  border-color: rgba(243, 193, 108, 0.5);
+  background: rgba(243, 193, 108, 0.12);
+}
+
+.gate-status-badge[data-state='false'] {
+  color: var(--pink);
+  border-color: rgba(255, 79, 163, 0.65);
+  background: rgba(255, 79, 163, 0.16);
+  box-shadow: 0 0 16px rgba(255, 79, 163, 0.22);
+}
+
+/* Main interactive stage */
+.gate-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.gate-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(11, 15, 25, 0.92), rgba(15, 21, 35, 0.88)),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(92, 242, 235, 0.03) 0 10px,
+      transparent 10px 20px
+    );
+}
+
+/* 5-LED Starting Gate Light Bar */
+.gate-light-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(7, 10, 18, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.gate-lamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.gate-lamp-bulb {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.14), #182235 65%, #0c121f);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+  transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
+}
+
+.gate-lamp-label {
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.gate-lamp[data-lit='red'] .gate-lamp-bulb {
+  background: radial-gradient(circle at 35% 35%, #ffc0d8, #ff3b6b 55%, #8f1136);
+  border-color: #ff6b98;
+  box-shadow: 0 0 18px rgba(255, 59, 107, 0.7), inset 0 0 8px rgba(255, 255, 255, 0.45);
+  transform: scale(1.04);
+}
+
+.gate-lamp[data-lit='amber'] .gate-lamp-bulb {
+  background: radial-gradient(circle at 35% 35%, #fff3c4, #f3c16c 55%, #9a6513);
+  border-color: #ffd88a;
+  box-shadow: 0 0 20px rgba(243, 193, 108, 0.75), inset 0 0 8px rgba(255, 255, 255, 0.5);
+  transform: scale(1.06);
+}
+
+.gate-lamp[data-lit='green'] .gate-lamp-bulb {
+  background: radial-gradient(circle at 35% 35%, #e8fffe, #5cf2eb 50%, #10b981);
+  border-color: #b4fffa;
+  box-shadow: 0 0 26px rgba(92, 242, 235, 0.92), 0 0 42px rgba(16, 185, 129, 0.55);
+  transform: scale(1.1);
+}
+
+.gate-lamp[data-lit='fault'] .gate-lamp-bulb {
+  background: radial-gradient(circle at 35% 35%, #ffd0e6, var(--pink) 55%, #7c1041);
+  border-color: #ff8bc2;
+  box-shadow: 0 0 22px rgba(255, 79, 163, 0.85);
+}
+
+/* Signal Strip */
+.gate-signal-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(20, 28, 44, 0.72);
+  border: 1px solid var(--line);
+  font: 500 12px/1.35 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.gate-signal-strip[data-state='go'] {
+  color: #0b0f19;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--cyan), #4ade80);
+  border-color: #b4fffa;
+  box-shadow: 0 0 24px rgba(92, 242, 235, 0.45);
+}
+
+.gate-signal-strip[data-state='false'] {
+  color: var(--pink);
+  border-color: rgba(255, 79, 163, 0.55);
+  background: rgba(255, 79, 163, 0.12);
+}
+
+.gate-signal-strip[data-state='overdrive'] {
+  color: var(--cyan);
+  border-color: rgba(92, 242, 235, 0.55);
+  background: rgba(92, 242, 235, 0.11);
+}
+
+.gate-kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
+  background: rgba(11, 15, 25, 0.75);
+  color: var(--ink);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.gate-signal-strip[data-state='go'] .gate-kbd {
+  background: rgba(11, 15, 25, 0.88);
+  color: var(--cyan);
+  border-color: rgba(11, 15, 25, 0.5);
+}
+
+/* Big Interactive Launch Pad */
+.gate-launch-pad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 122px;
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  border: 2px solid rgba(92, 242, 235, 0.35);
+  background: radial-gradient(circle at 50% 0%, rgba(92, 242, 235, 0.16), rgba(20, 28, 44, 0.94) 72%);
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform 0.08s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.gate-launch-pad:hover {
+  border-color: rgba(92, 242, 235, 0.65);
+  box-shadow: 0 10px 28px rgba(92, 242, 235, 0.16);
+}
+
+.gate-launch-pad:active {
+  transform: scale(0.985);
+}
+
+.gate-launch-pad[data-state='armed'] {
+  border-color: rgba(243, 193, 108, 0.72);
+  background: radial-gradient(circle at 50% 0%, rgba(243, 193, 108, 0.18), rgba(24, 22, 28, 0.96) 74%);
+  box-shadow: 0 0 24px rgba(243, 193, 108, 0.16);
+}
+
+.gate-launch-pad[data-state='go'] {
+  border-color: #b4fffa;
+  background: linear-gradient(135deg, rgba(92, 242, 235, 0.92), rgba(52, 211, 153, 0.92));
+  color: #08101a;
+  box-shadow: 0 0 38px rgba(92, 242, 235, 0.55);
+}
+
+.gate-launch-pad[data-state='false'] {
+  border-color: rgba(255, 79, 163, 0.8);
+  background: radial-gradient(circle at 50% 0%, rgba(255, 79, 163, 0.24), rgba(28, 16, 30, 0.95) 75%);
+  box-shadow: 0 0 26px rgba(255, 79, 163, 0.22);
+}
+
+.gate-launch-pad[data-state='overdrive'] {
+  border-color: rgba(92, 242, 235, 0.85);
+  background: radial-gradient(circle at 50% 0%, rgba(92, 242, 235, 0.25), rgba(255, 79, 163, 0.14) 52%, rgba(16, 24, 38, 0.96) 85%);
+  box-shadow: 0 0 32px rgba(92, 242, 235, 0.28);
+}
+
+.gate-pad-title {
+  font: 800 32px/1 var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gate-pad-sub {
+  font: 500 12px/1.3 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.gate-launch-pad[data-state='go'] .gate-pad-sub {
+  color: #08101a;
+  font-weight: 700;
+}
+
+/* Telemetry Readout & History Side Column */
+.gate-telemetry {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: rgba(11, 15, 25, 0.72);
+}
+
+.gate-readout-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.gate-readout-label {
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.gate-ms-value {
+  font: 800 48px/1 var(--display);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.gate-ms-value[data-tier='overdrive'] {
+  color: var(--cyan);
+  text-shadow: 0 0 22px rgba(92, 242, 235, 0.45);
+}
+
+.gate-ms-value[data-tier='clean'] {
+  color: #6ee7b7;
+}
+
+.gate-ms-value[data-tier='standard'] {
+  color: var(--ink);
+}
+
+.gate-ms-value[data-tier='late'] {
+  color: var(--gold);
+}
+
+.gate-ms-value[data-tier='false'] {
+  color: var(--pink);
+}
+
+.gate-verdict {
+  min-height: 36px;
+  font: 600 12.5px/1.45 var(--mono);
+  color: var(--ink-soft);
+}
+
+.gate-verdict[data-tier='overdrive'] {
+  color: var(--cyan);
+}
+
+.gate-verdict[data-tier='clean'] {
+  color: #6ee7b7;
+}
+
+.gate-verdict[data-tier='late'] {
+  color: var(--gold);
+}
+
+.gate-verdict[data-tier='false'] {
+  color: var(--pink);
+}
+
+.gate-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.gate-stat-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.gate-stat-box span {
+  display: block;
+  font: 500 10px/1.2 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.gate-stat-box strong {
+  font: 700 22px/1.1 var(--display);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+/* History Pills */
+.gate-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.gate-history-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 28px;
+}
+
+.gate-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.04em;
+  border: 1px solid var(--line);
+  background: var(--panel-elev);
+  color: var(--ink-soft);
+}
+
+.gate-pill[data-tier='overdrive'] {
+  border-color: rgba(92, 242, 235, 0.55);
+  color: var(--cyan);
+  background: rgba(92, 242, 235, 0.12);
+}
+
+.gate-pill[data-tier='clean'] {
+  border-color: rgba(110, 231, 183, 0.45);
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.gate-pill[data-tier='late'] {
+  border-color: rgba(243, 193, 108, 0.45);
+  color: var(--gold);
+  background: rgba(243, 193, 108, 0.12);
+}
+
+.gate-pill[data-tier='false'] {
+  border-color: rgba(255, 79, 163, 0.5);
+  color: var(--pink);
+  background: rgba(255, 79, 163, 0.12);
+}
+
+.gate-reset-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font: 500 10px/1.2 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.gate-reset-btn:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+@media (max-width: 820px) {
+  .gate-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gate-light-bar {
+    gap: 8px;
+    padding: 12px 10px;
+  }
+
+  .gate-lamp-bulb {
+    width: 28px;
+    height: 28px;
+  }
+
+  .gate-pad-title {
+    font-size: 26px;
+  }
+
+  .gate-signal-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

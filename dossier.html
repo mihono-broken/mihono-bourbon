@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f19">
+  <meta name="description" content="Official Tracen Academy specifications, psychological telemetry, character songs, signature quirks, and 10-quote voice archive for Mihono Bourbon.">
+  <meta property="og:title" content="Character Dossier & Voice Deck — MIHONO BOURBON">
+  <meta property="og:description" content="Inspect Mihono Bourbon's Tracen registry, Cyborg quirks, Ikumi Hasegawa voice deck, and character discography.">
+  <meta property="og:image" content="https://mihono-broken.github.io/mihono-bourbon/assets/gallery/support-30277.png">
+  <meta property="og:url" content="https://mihono-broken.github.io/mihono-bourbon/dossier.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Character Dossier & Voice Deck — MIHONO BOURBON">
+  <meta name="twitter:description" content="Inspect Mihono Bourbon's Tracen registry, Cyborg quirks, Ikumi Hasegawa voice deck, and character discography.">
+  <meta name="twitter:image" content="https://mihono-broken.github.io/mihono-bourbon/assets/gallery/support-30277.png">
+  <title>Character Dossier & Voice Deck — MIHONO BOURBON // MB-19890425</title>
+  <link rel="icon" href="assets/bourbon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-variable-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-condensed-700-latin.woff2" crossorigin>
+  <script>
+    (function(){try{var h=localStorage.getItem('mb_hud_mode');if(h==='racewear'||h==='icing'||h==='overdrive'){document.documentElement.dataset.hud=h;}var l=localStorage.getItem('mb_lang_mode');if(l==='jp'||l==='en'){document.documentElement.dataset.langMode=l;}}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="dist/core.min.css?v=2">
+  <link rel="stylesheet" href="dist/page-dossier.min.css?v=2">
+  <link rel="stylesheet" href="dist/deferred.min.css?v=2" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="dist/deferred.min.css?v=2"></noscript>
+  <script type="speculationrules">
+    {"prerender":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}
+  </script>
+</head>
+<body data-page="dossier">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress-bar" id="scroll-progress-bar"></span>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="Mihono Bourbon fan site home">
+        <span class="crest" aria-hidden="true">MB</span>
+        <span class="wordmark-text">
+          <strong>MIHONO BOURBON</strong>
+          <small>UNIT MB-19890425 · ミホノブルボン</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="dossier.html" data-nav-key="dossier" class="is-current" aria-current="page">Dossier</a>
+        <a href="aptitudes.html" data-nav-key="aptitudes">Aptitudes</a>
+        <a href="training.html" data-nav-key="training">Training</a>
+        <a href="legend.html" data-nav-key="legend">1992 Legend</a>
+        <a href="rivalry.html" data-nav-key="rivalry">Rivalry</a>
+        <a href="archive.html" data-nav-key="archive">Archive</a>
+        <a href="lab.html" data-nav-key="lab">Mission Lab</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="hud-ctrl-btn"
+          id="lang-toggle-btn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Toggle English and Japanese display mode"
+          title="Switch EN / JP display mode"
+        >
+          <span id="lang-toggle-label" data-lang-label>EN</span>
+        </button>
+        <button
+          class="hud-ctrl-btn"
+          id="hud-palette-btn"
+          type="button"
+          aria-label="Open telemetry command palette"
+          title="Command Palette (Ctrl+K / Cmd+K)"
+        >
+          <span>CMD</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button
+          class="sfx-toggle"
+          id="sfx-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Toggle synthetic UI sound effects"
+          title="Toggle Web Audio cyber sound effects"
+        >
+          <span class="sfx-dot" aria-hidden="true"></span>
+          <span id="sfx-label">SFX: OFF</span>
+        </button>
+        <a class="nav-pill" href="lab.html" aria-label="Open G00 1st. F infinity Pace Simulator">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>RUN SIM</span>
+        </a>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="mobile-nav-inner">
+        <a href="index.html" data-nav-key="home"><span class="nav-idx">00</span> Command Home</a>
+        <a href="dossier.html" data-nav-key="dossier" class="is-current" aria-current="page"><span class="nav-idx">01</span> Character Dossier</a>
+        <a href="dossier.html#voice-deck" data-nav-key="voice-deck"><span class="nav-idx">01B</span> Voice &amp; Discography</a>
+        <a href="aptitudes.html" data-nav-key="aptitudes"><span class="nav-idx">02</span> Aptitudes & Skills</a>
+        <a href="training.html" data-nav-key="training"><span class="nav-idx">03</span> Tracen Training Guide</a>
+        <a href="legend.html" data-nav-key="legend"><span class="nav-idx">04</span> 1991–1992 Turf Legend</a>
+        <a href="rivalry.html" data-nav-key="rivalry"><span class="nav-idx">05</span> Kyoto Rivalry & Bonds</a>
+        <a href="archive.html" data-nav-key="archive"><span class="nav-idx">06</span> Visual Archive</a>
+        <a href="lab.html" data-nav-key="lab"><span class="nav-idx">07</span> Pace Sim, Terminal & Quiz</a>
+        <button class="mobile-sfx-btn" id="mobile-sfx-toggle" type="button" aria-pressed="false">
+          <span class="nav-idx">FX</span>
+          <span id="mobile-sfx-label">Cyber UI Audio: OFF</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-bar">
+      <div class="container page-bar-inner">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">HOME</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span class="crumb-current">01 / CHARACTER DOSSIER</span>
+        </nav>
+        <div class="page-jump-links" aria-label="On this page">
+        <a class="page-jump-chip" href="#dossier">Registry & Lore</a>
+        <a class="page-jump-chip" href="#fun-facts">Fun Facts</a>
+        <a class="page-jump-chip" href="#voice-deck">Voice & Discography</a>
+        <a class="page-jump-chip" href="#synth-bgm">Cyber Synth BGM</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== DOSSIER & LORE ==================== -->
+    <section class="section page-section" id="dossier" aria-labelledby="dossier-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">01 / CHARACTER DOSSIER</p>
+            <h1 class="page-title" id="dossier-title">Precision outside.<br><em>Heart on the turf.</em></h1>
+          </div>
+          <p class="section-lead">
+            Nicknamed <strong>"The Cyborg"</strong> for her deadpan expressions, strict scheduling, and machine-like front-running cadence — yet underneath every calculation beats a fierce runner who cherishes her Trainer and honors every rival who pushes her limits.
+          </p>
+        </div>
+
+        <div class="dossier-grid">
+          <article class="panel spec-panel reveal">
+            <div class="panel-header">
+              <span class="panel-kicker">TRACEN ACADEMY REGISTRY</span>
+              <span class="jp-badge">ミホノブルボン</span>
+            </div>
+            <dl class="spec-list">
+              <div><dt>Birthday</dt><dd>April 25</dd></div>
+              <div><dt>Height</dt><dd>160 cm</dd></div>
+              <div><dt>Weight</dt><dd>No change <span class="muted">(<span class="jp">増減なし</span>)</span></dd></div>
+              <div><dt>Three Sizes</dt><dd>B86 · W54 · H87</dd></div>
+              <div><dt>Voice Actress</dt><dd>Ikumi Hasegawa <span class="muted">(<span class="jp">長谷川育美</span>)</span></dd></div>
+              <div><dt>Affiliation</dt><dd>Ritto Dormitory · Senior Div.</dd></div>
+              <div><dt>Roommate</dt><dd>Nishino Flower</dd></div>
+              <div><dt>Calls Trainer</dt><dd>“Master” <span class="muted">(<span class="jp">マスター</span>)</span></dd></div>
+              <div><dt>Signature Color</dt><dd>Cyber Magenta &amp; Overdrive Cyan</dd></div>
+            </dl>
+          </article>
+
+          <div class="dossier-right">
+            <article class="panel lore-panel reveal">
+              <div class="panel-header">
+                <span class="panel-kicker">PSYCHOLOGICAL TELEMETRY</span>
+                <span class="status-tag">THE CYBORG PARADOX</span>
+              </div>
+              <h3>Trained like a machine, driven by pure devotion.</h3>
+              <p>
+                Raised under an uncompromising slope-training regimen by her father from childhood, Mihono Bourbon learned to frame life as missions, objectives, and numerical logs. She speaks in crisp protocol syntax and treats her Trainer's orders with absolute fidelity — yet whenever she crosses paths with fierce competition or quiet kindness, her "unregistered emotions" shine straight through her poker face.
+              </p>
+              <p>
+                Even when her expression stays perfectly composed, observers around Tracen Academy know one telltale secret: her tail subtly betrays how she truly feels.
+              </p>
+            </article>
+
+            <article class="panel anthem-panel reveal">
+              <div class="panel-header">
+                <span class="panel-kicker">AUDIO RESONANCE // CHARACTER SONGS</span>
+                <span class="status-tag">WINNING LIVE</span>
+              </div>
+              <div class="song-grid">
+                <div class="song-card">
+                  <span class="song-type">SOLO ANTHEM</span>
+                  <h4>Absolute Faith</h4>
+                  <p class="song-lyric jp">「ミッションを遂行 狙うは勝利だけ」</p>
+                  <p class="song-trans">“Executing mission. Target: Victory only. Single-mindedly raising my stats, locking sights, leaving rivals behind.”</p>
+                </div>
+                <div class="song-card">
+                  <span class="song-type">1.5TH ANNIVERSARY</span>
+                  <h4>Gaze on Me!</h4>
+                  <p class="song-lyric jp">「夢への道はストレート」</p>
+                  <p class="song-trans">Features Bourbon's crisp, rhythm-locked vocals on the radiant summer anniversary anthem — straight down the stretch toward dreams.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="quirks-grid" aria-label="Mihono Bourbon signature traits and trivia">
+          <article class="quirk-card reveal">
+            <div class="quirk-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/>
+              </svg>
+            </div>
+            <p class="panel-kicker">QUIRK 01 // DISLIKES</p>
+            <h3>Analog-Only Household</h3>
+            <p>Electronic appliances mysteriously break whenever Bourbon uses them, forcing her family to adopt an all-analog lifestyle — and spawning the iconic fandom meme blaming her for server outages.</p>
+          </article>
+
+          <article class="quirk-card reveal">
+            <div class="quirk-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <p class="panel-kicker">QUIRK 02 // FAVORITE PASTIME</p>
+            <h3>Staring Contest Ace</h3>
+            <p>With iron discipline and an unblinking gaze, staring contests are her official favorite pastime. Challenging her optical endurance is a losing proposition for almost anyone at Tracen.</p>
+          </article>
+
+          <article class="quirk-card reveal">
+            <div class="quirk-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M5 18L9 4l4 8 4-8 2 14"/>
+                <path d="M3 20h18"/>
+              </svg>
+            </div>
+            <p class="panel-kicker">QUIRK 03 // REFLEXES</p>
+            <h3>Command-Locked Ears</h3>
+            <p>Her ears snap straight upright the instant she hears an order — even when she is fast asleep. Her tail is also rumored to be so muscular that she could literally stand on it.</p>
+          </article>
+
+          <article class="quirk-card reveal">
+            <div class="quirk-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 16l5-9 6 4 5-6"/>
+                <path d="M3 19h18"/>
+              </svg>
+            </div>
+            <p class="panel-kicker">QUIRK 04 // GEAR</p>
+            <h3>Winged Metal Boots</h3>
+            <p>Her signature racewear features all-metal racing shoes split by a glowing magenta stripe and fitted with wing-like armor plates — built for ruthless uphill power and wire-to-wire speed.</p>
+          </article>
+        </div>
+
+        <div id="fun-facts" style="margin-top: 2.5rem;">
+          <div id="fun-facts-root" class="reveal"></div>
+        </div>
+
+        <div id="voice-deck" style="margin-top: 2.5rem;">
+          <div id="voice-deck-root" class="reveal"></div>
+        </div>
+
+        <div id="synth-bgm" style="margin-top: 2rem;">
+          <div id="synth-bgm-root" class="reveal"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-pager-wrap">
+      <div class="container">
+        <nav class="page-pager" aria-label="Sector navigation">
+          <a class="pager-link is-prev" href="index.html">
+            <span class="pager-dir">← PREVIOUS SECTOR</span>
+            <span class="pager-label">00 Command Home</span>
+          </a>
+          <a class="pager-hub" href="index.html#sectors">ALL SECTORS</a>
+          <a class="pager-link is-next" href="aptitudes.html">
+            <span class="pager-dir">NEXT SECTOR →</span>
+            <span class="pager-label">02 Aptitudes & Skills</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="wordmark" href="index.html">
+          <span class="crest" aria-hidden="true">MB</span>
+          <span class="wordmark-text">
+            <strong>MIHONO BOURBON</strong>
+            <small>UNIT MB-19890425 · FAN ARCHIVE</small>
+          </span>
+        </a>
+        <p class="footer-disclaimer">
+          Unofficial fan tribute celebrating Mihono Bourbon of <em>Umamusume: Pretty Derby</em> (© Cygames, Inc.) and the legendary JRA racehorse Mihono Bourbon (1989–2017).
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="dossier.html">Dossier</a>
+        <a href="aptitudes.html">Aptitudes</a>
+        <a href="training.html">Training</a>
+        <a href="legend.html">1992 Legend</a>
+        <a href="rivalry.html">Rivalry</a>
+        <a href="archive.html">Archive</a>
+        <a href="lab.html">Mission Lab</a>
+        <a href="https://github.com/mihono-broken/mihono-bourbon" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+
+      <div class="footer-meta">
+        <span>STATUS: FRONT RUNNER · PACE LOCKED</span>
+        <span>Built for Master <span class="pink" aria-hidden="true">♥</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="dist/core.min.js?v=2" defer></script>
+  <script src="dist/page-dossier.min.js?v=2" defer></script>
+</body>
+</html>

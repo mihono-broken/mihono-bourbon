@@ -1,0 +1,795 @@
+/* ==========================================================================
+   Mihono Bourbon — Telemetry Achievements Drawer & Cyber Overdrive Easter Egg
+   Scoped under .ach-* classes; inherits design tokens from styles.css
+   ========================================================================== */
+
+/* Floating Telemetry Pill (bottom-right) */
+.ach-fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 16px));
+  bottom: max(16px, env(safe-area-inset-bottom, 16px));
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px 9px 11px;
+  border: 1px solid var(--line-strong, rgba(255, 255, 255, 0.22));
+  border-radius: 999px;
+  background: rgba(20, 28, 44, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink, #f3f6fc);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(92, 242, 235, 0.14) inset;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.ach-fab:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyan, #5cf2eb);
+  background: rgba(26, 36, 56, 0.96);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(92, 242, 235, 0.22);
+}
+
+.ach-fab:active {
+  transform: translateY(0);
+}
+
+.ach-fab.ach-fab--pulse {
+  animation: achFabPulse 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ach-fab.ach-fab--complete {
+  border-color: rgba(243, 193, 108, 0.65);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(243, 193, 108, 0.24);
+}
+
+.ach-fab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(92, 242, 235, 0.2), rgba(255, 79, 163, 0.22));
+  border: 1px solid rgba(92, 242, 235, 0.45);
+  color: var(--cyan, #5cf2eb);
+  flex-shrink: 0;
+}
+
+.ach-fab--complete .ach-fab-icon {
+  border-color: rgba(243, 193, 108, 0.7);
+  color: var(--gold, #f3c16c);
+  background: linear-gradient(135deg, rgba(243, 193, 108, 0.25), rgba(255, 79, 163, 0.2));
+}
+
+.ach-fab-label {
+  color: var(--ink-soft, #cfd8e8);
+}
+
+.ach-fab-count {
+  color: var(--cyan, #5cf2eb);
+  font-weight: 700;
+}
+
+.ach-fab--complete .ach-fab-count {
+  color: var(--gold, #f3c16c);
+}
+
+@keyframes achFabPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(92, 242, 235, 0.65);
+    transform: scale(1);
+  }
+  45% {
+    box-shadow: 0 0 0 14px rgba(92, 242, 235, 0);
+    transform: scale(1.06);
+  }
+  100% {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    transform: scale(1);
+  }
+}
+
+/* Unlock Toast Notification */
+.ach-toast-stack {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 16px));
+  bottom: calc(max(16px, env(safe-area-inset-bottom, 16px)) + 58px);
+  z-index: 960;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+  max-width: calc(100vw - 32px);
+}
+
+.ach-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 332px;
+  max-width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-md, 14px);
+  border: 1px solid rgba(92, 242, 235, 0.45);
+  background: linear-gradient(135deg, rgba(20, 28, 44, 0.96), rgba(15, 21, 35, 0.98));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.58),
+    0 0 24px rgba(92, 242, 235, 0.16);
+  color: var(--ink, #f3f6fc);
+  text-align: left;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition:
+    opacity 0.28s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease;
+}
+
+.ach-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.ach-toast.is-leaving {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+
+.ach-toast:hover {
+  border-color: var(--pink, #ff4fa3);
+}
+
+.ach-toast--secret {
+  border-color: rgba(255, 79, 163, 0.65);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.62),
+    0 0 28px rgba(255, 79, 163, 0.26);
+}
+
+.ach-toast-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(92, 242, 235, 0.12);
+  border: 1px solid rgba(92, 242, 235, 0.4);
+  color: var(--cyan, #5cf2eb);
+}
+
+.ach-toast--secret .ach-toast-badge {
+  background: linear-gradient(135deg, rgba(92, 242, 235, 0.2), rgba(255, 79, 163, 0.24));
+  border-color: rgba(255, 79, 163, 0.6);
+  color: var(--pink, #ff4fa3);
+}
+
+.ach-toast-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.ach-toast-kicker {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan, #5cf2eb);
+  margin-bottom: 2px;
+}
+
+.ach-toast--secret .ach-toast-kicker {
+  color: var(--pink, #ff4fa3);
+}
+
+.ach-toast-title {
+  font-family: var(--display, sans-serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  color: var(--ink, #f3f6fc);
+}
+
+.ach-toast-desc {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted, #98a6be);
+}
+
+/* Modal / Slide-Over Drawer Backdrop */
+.ach-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(7, 10, 18, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.ach-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Drawer Panel */
+.ach-drawer {
+  position: relative;
+  width: min(460px, 100vw);
+  height: 100%;
+  background: linear-gradient(180deg, var(--panel, #141c2c) 0%, var(--bg, #0b0f19) 100%);
+  border-left: 1px solid var(--line-strong, rgba(255, 255, 255, 0.22));
+  box-shadow: var(--shadow-lg, 0 24px 64px rgba(0, 0, 0, 0.55));
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.ach-backdrop.is-open .ach-drawer {
+  transform: translateX(0);
+}
+
+.ach-drawer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan, #5cf2eb), var(--pink, #ff4fa3), var(--gold, #f3c16c));
+  pointer-events: none;
+}
+
+/* Drawer Header */
+.ach-header {
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.11));
+  background: rgba(20, 28, 44, 0.85);
+  flex-shrink: 0;
+}
+
+.ach-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ach-kicker {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cyan, #5cf2eb);
+  margin: 0 0 4px;
+}
+
+.ach-title {
+  margin: 0;
+  font-family: var(--display, sans-serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink, #f3f6fc);
+}
+
+.ach-subtitle {
+  margin: 4px 0 0;
+  font-family: var(--jp, sans-serif);
+  font-size: 12px;
+  color: var(--muted, #98a6be);
+}
+
+.ach-close {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm, 8px);
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.11));
+  background: var(--panel-elev, #1a2438);
+  color: var(--ink-soft, #cfd8e8);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.ach-close:hover {
+  border-color: var(--pink, #ff4fa3);
+  color: var(--ink, #f3f6fc);
+  background: rgba(255, 79, 163, 0.14);
+}
+
+/* Progress Bar */
+.ach-progress-wrap {
+  margin-top: 14px;
+}
+
+.ach-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft, #cfd8e8);
+  margin-bottom: 6px;
+}
+
+.ach-progress-pct {
+  color: var(--cyan, #5cf2eb);
+  font-weight: 600;
+}
+
+.ach-progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ach-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cyan, #5cf2eb), var(--pink, #ff4fa3));
+  box-shadow: 0 0 12px rgba(92, 242, 235, 0.45);
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Medal List */
+.ach-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ach-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 13px 14px;
+  border-radius: var(--radius-md, 14px);
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.11));
+  background: rgba(26, 36, 56, 0.48);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ach-card.is-locked {
+  opacity: 0.72;
+  background: rgba(15, 21, 35, 0.65);
+}
+
+.ach-card.is-unlocked {
+  border-color: rgba(92, 242, 235, 0.35);
+  background: linear-gradient(135deg, rgba(26, 36, 56, 0.92), rgba(20, 28, 44, 0.84));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+}
+
+.ach-card.is-unlocked[data-accent='pink'] {
+  border-color: rgba(255, 79, 163, 0.42);
+}
+
+.ach-card.is-unlocked[data-accent='gold'] {
+  border-color: rgba(243, 193, 108, 0.45);
+}
+
+.ach-card.is-unlocked[data-accent='violet'] {
+  border-color: rgba(167, 139, 250, 0.45);
+}
+
+.ach-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.11));
+  color: var(--muted, #98a6be);
+}
+
+.ach-card.is-unlocked .ach-card-icon {
+  background: rgba(92, 242, 235, 0.12);
+  border-color: rgba(92, 242, 235, 0.42);
+  color: var(--cyan, #5cf2eb);
+}
+
+.ach-card.is-unlocked[data-accent='pink'] .ach-card-icon {
+  background: rgba(255, 79, 163, 0.14);
+  border-color: rgba(255, 79, 163, 0.5);
+  color: var(--pink, #ff4fa3);
+}
+
+.ach-card.is-unlocked[data-accent='gold'] .ach-card-icon {
+  background: rgba(243, 193, 108, 0.14);
+  border-color: rgba(243, 193, 108, 0.5);
+  color: var(--gold, #f3c16c);
+}
+
+.ach-card.is-unlocked[data-accent='violet'] .ach-card-icon {
+  background: rgba(167, 139, 250, 0.14);
+  border-color: rgba(167, 139, 250, 0.5);
+  color: var(--violet, #a78bfa);
+}
+
+.ach-card-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.ach-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ach-card-name {
+  margin: 0;
+  font-family: var(--display, sans-serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.03em;
+  color: var(--ink, #f3f6fc);
+}
+
+.ach-card.is-locked .ach-card-name {
+  color: var(--ink-soft, #cfd8e8);
+}
+
+.ach-card-tag {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.11));
+  color: var(--muted, #98a6be);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ach-card.is-unlocked .ach-card-tag {
+  border-color: rgba(92, 242, 235, 0.45);
+  background: rgba(92, 242, 235, 0.12);
+  color: var(--cyan, #5cf2eb);
+}
+
+.ach-card.is-unlocked[data-accent='pink'] .ach-card-tag {
+  border-color: rgba(255, 79, 163, 0.5);
+  background: rgba(255, 79, 163, 0.14);
+  color: var(--pink, #ff4fa3);
+}
+
+.ach-card.is-unlocked[data-accent='gold'] .ach-card-tag {
+  border-color: rgba(243, 193, 108, 0.5);
+  background: rgba(243, 193, 108, 0.14);
+  color: var(--gold, #f3c16c);
+}
+
+.ach-card.is-unlocked[data-accent='violet'] .ach-card-tag {
+  border-color: rgba(167, 139, 250, 0.5);
+  background: rgba(167, 139, 250, 0.14);
+  color: var(--violet, #a78bfa);
+}
+
+.ach-card-desc {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted, #98a6be);
+}
+
+.ach-card.is-unlocked .ach-card-desc {
+  color: var(--ink-soft, #cfd8e8);
+}
+
+.ach-card-meta {
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--muted, #98a6be);
+}
+
+.ach-card-time {
+  color: var(--cyan, #5cf2eb);
+  opacity: 0.9;
+}
+
+/* Drawer Footer */
+.ach-footer {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line, rgba(255, 255, 255, 0.11));
+  background: rgba(15, 21, 35, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ach-footer-hint {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--muted, #98a6be);
+}
+
+.ach-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ach-btn {
+  padding: 7px 12px;
+  border-radius: var(--radius-sm, 8px);
+  border: 1px solid var(--line-strong, rgba(255, 255, 255, 0.22));
+  background: var(--panel-elev, #1a2438);
+  color: var(--ink-soft, #cfd8e8);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.ach-btn:hover {
+  border-color: var(--cyan, #5cf2eb);
+  color: var(--ink, #f3f6fc);
+}
+
+.ach-btn--danger:hover,
+.ach-btn--danger.is-confirming {
+  border-color: var(--pink, #ff4fa3);
+  background: rgba(255, 79, 163, 0.18);
+  color: var(--ink, #f3f6fc);
+}
+
+.ach-btn--overdrive {
+  border-color: rgba(92, 242, 235, 0.45);
+  color: var(--cyan, #5cf2eb);
+}
+
+/* Cyber Overdrive Particle Burst Overlay */
+.ach-overdrive-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 980;
+  pointer-events: none;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  animation: achOverdriveFade 2.5s ease forwards;
+}
+
+.ach-overdrive-flash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(92, 242, 235, 0.22), rgba(255, 79, 163, 0.14) 45%, transparent 75%);
+  animation: achOverdrivePulse 2.5s ease-out forwards;
+}
+
+.ach-overdrive-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(92, 242, 235, 0.05) 0px,
+    rgba(92, 242, 235, 0.05) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  opacity: 0.7;
+}
+
+.ach-overdrive-banner {
+  position: relative;
+  z-index: 2;
+  padding: 16px 28px;
+  border-radius: var(--radius-md, 14px);
+  border: 1px solid rgba(92, 242, 235, 0.75);
+  background: rgba(11, 15, 25, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 0 36px rgba(92, 242, 235, 0.35),
+    0 0 64px rgba(255, 79, 163, 0.28);
+  text-align: center;
+  animation: achBannerPop 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ach-overdrive-kicker {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cyan, #5cf2eb);
+}
+
+.ach-overdrive-title {
+  margin-top: 4px;
+  font-family: var(--display, sans-serif);
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, var(--cyan, #5cf2eb), var(--ink, #f3f6fc), var(--pink, #ff4fa3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ach-overdrive-particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--ach-size, 8px);
+  height: var(--ach-size, 8px);
+  border-radius: var(--ach-radius, 2px);
+  background: var(--ach-color, #5cf2eb);
+  box-shadow: 0 0 12px var(--ach-color, #5cf2eb);
+  transform: translate(-50%, -50%);
+  animation: achParticleBurst var(--ach-dur, 1.8s) cubic-bezier(0.16, 1, 0.3, 1) var(--ach-delay, 0s) forwards;
+}
+
+@keyframes achOverdriveFade {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes achOverdrivePulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes achBannerPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(10px);
+  }
+  14% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  84% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03) translateY(-6px);
+  }
+}
+
+@keyframes achParticleBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(0, 0) rotate(0deg) scale(1);
+  }
+  75% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--ach-tx, 0px), var(--ach-ty, 0px)) rotate(var(--ach-rot, 180deg)) scale(0.2);
+  }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 560px) {
+  .ach-fab {
+    padding: 8px 12px 8px 9px;
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .ach-toast-stack {
+    left: 16px;
+    right: 16px;
+    bottom: calc(max(16px, env(safe-area-inset-bottom, 16px)) + 54px);
+  }
+
+  .ach-toast {
+    width: 100%;
+  }
+
+  .ach-header {
+    padding: 16px 16px 14px;
+  }
+
+  .ach-list {
+    padding: 12px 14px 16px;
+  }
+
+  .ach-footer {
+    padding: 12px 14px;
+    flex-wrap: wrap;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ach-fab,
+  .ach-toast,
+  .ach-backdrop,
+  .ach-drawer,
+  .ach-progress-fill,
+  .ach-card {
+    transition: none !important;
+  }
+
+  .ach-fab.ach-fab--pulse,
+  .ach-overdrive-overlay,
+  .ach-overdrive-flash,
+  .ach-overdrive-banner,
+  .ach-overdrive-particle {
+    animation: none !important;
+  }
+}

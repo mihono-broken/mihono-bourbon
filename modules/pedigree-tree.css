@@ -1,0 +1,709 @@
+/* ==========================================================================
+   Mihono Bourbon — Real-Life Pedigree & Ritto Legacy Tree (#pedigree-tree-root)
+   Scoped with .ped-* classes; consumes root design tokens from styles.css.
+   ========================================================================== */
+
+.ped-panel {
+  position: relative;
+  background:
+    radial-gradient(900px 320px at 8% -10%, rgba(92, 242, 235, 0.08), transparent 60%),
+    radial-gradient(760px 280px at 94% 110%, rgba(255, 79, 163, 0.09), transparent 60%),
+    var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 32px);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  --ped-gap: 14px;
+  --ped-line: rgba(92, 242, 235, 0.32);
+  --ped-line-active: var(--cyan);
+}
+
+.ped-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 85%);
+}
+
+.ped-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Header & View Controls */
+.ped-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ped-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin: 0 0 8px;
+}
+
+.ped-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+
+.ped-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(26px, 3.4vw, 38px);
+  line-height: 1.04;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.ped-subtitle {
+  margin: 8px 0 0;
+  max-width: 66ch;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.ped-view-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  background: rgba(11, 15, 25, 0.68);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.ped-view-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ped-view-btn:hover {
+  color: var(--ink);
+}
+
+.ped-view-btn[aria-pressed='true'] {
+  background: rgba(92, 242, 235, 0.14);
+  border-color: rgba(92, 242, 235, 0.45);
+  color: var(--cyan);
+  box-shadow: 0 0 16px rgba(92, 242, 235, 0.14);
+}
+
+/* Section Labels */
+.ped-section {
+  margin-top: 24px;
+}
+
+.ped-section-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+
+.ped-section-label {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.ped-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ped-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ped-legend-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.ped-legend-swatch--root { background: var(--pink); }
+.ped-legend-swatch--sire { background: var(--cyan); }
+.ped-legend-swatch--dam { background: var(--gold); }
+
+/* ==========================================================================
+   3-Generation Pedigree Tree (Desktop Orthogonal Layout)
+   ========================================================================== */
+.ped-tree-scroll {
+  width: 100%;
+}
+
+.ped-gen-headers {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 36px;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+
+.ped-gen-col-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ped-gen-col-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.ped-branch {
+  display: flex;
+  align-items: center;
+}
+
+.ped-branch--root {
+  width: 100%;
+}
+
+.ped-node-slot {
+  position: relative;
+  flex: 0 0 30%;
+  min-width: 0;
+}
+
+.ped-branch--parent > .ped-node-slot {
+  flex: 0 0 46%;
+}
+
+.ped-branch--parent > .ped-children {
+  flex: 1 1 54%;
+}
+
+.ped-branch--root > .ped-children {
+  flex: 1 1 70%;
+}
+
+/* Outgoing right-hand connector from parent node */
+.ped-node-slot--has-children::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -18px;
+  width: 18px;
+  height: 2px;
+  background: var(--ped-line);
+  transform: translateY(-50%);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  pointer-events: none;
+}
+
+.ped-children {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ped-gap);
+  padding-left: 36px;
+  min-width: 0;
+}
+
+.ped-child-item {
+  position: relative;
+  min-width: 0;
+}
+
+/* Incoming horizontal connector to each child */
+.ped-child-item::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -18px;
+  width: 18px;
+  height: 2px;
+  background: var(--ped-line);
+  transform: translateY(-50%);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  pointer-events: none;
+}
+
+/* Vertical spine linking sibling pair */
+.ped-child-item:first-child::after {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  bottom: calc(-0.5 * var(--ped-gap) - 1px);
+  width: 2px;
+  background: var(--ped-line);
+  transition: background 0.2s ease;
+  pointer-events: none;
+}
+
+.ped-child-item:last-child::after {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: calc(-0.5 * var(--ped-gap) - 1px);
+  bottom: 50%;
+  width: 2px;
+  background: var(--ped-line);
+  transition: background 0.2s ease;
+  pointer-events: none;
+}
+
+/* Active lineage connector glow */
+.ped-node-slot--has-children.is-lineage::after,
+.ped-child-item.is-lineage::before,
+.ped-child-item.is-lineage::after {
+  background: var(--ped-line-active);
+  box-shadow: 0 0 10px rgba(92, 242, 235, 0.45);
+}
+
+/* Pedigree Horse Node Card */
+.ped-node {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  appearance: none;
+  background: var(--panel-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition:
+    transform 0.16s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.ped-node::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--line-strong);
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ped-node--root::before { background: var(--pink); }
+.ped-node--sire::before { background: var(--cyan); }
+.ped-node--dam::before { background: var(--gold); }
+
+.ped-node:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  background: #202c44;
+}
+
+.ped-node[aria-pressed='true'] {
+  border-color: var(--cyan);
+  background: linear-gradient(135deg, rgba(92, 242, 235, 0.13), rgba(26, 36, 56, 0.96) 65%);
+  box-shadow: 0 0 0 1px rgba(92, 242, 235, 0.35), 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.ped-node--root[aria-pressed='true'] {
+  border-color: var(--pink);
+  background: linear-gradient(135deg, rgba(255, 79, 163, 0.16), rgba(26, 36, 56, 0.96) 68%);
+  box-shadow: 0 0 0 1px rgba(255, 79, 163, 0.4), 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.ped-node--dam[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(243, 193, 108, 0.15), rgba(26, 36, 56, 0.96) 68%);
+  box-shadow: 0 0 0 1px rgba(243, 193, 108, 0.38), 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.ped-node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ped-node-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ped-node--root .ped-node-tag { color: var(--pink-soft); }
+.ped-node--sire .ped-node-tag { color: var(--cyan); }
+.ped-node--dam .ped-node-tag { color: var(--gold); }
+
+.ped-node-year {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.ped-node-name {
+  font-family: var(--display);
+  font-size: 19px;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.ped-node--root .ped-node-name {
+  font-size: 22px;
+}
+
+.ped-node-jp {
+  font-family: var(--jp);
+  font-size: 11px;
+  color: var(--ink-soft);
+  opacity: 0.85;
+}
+
+.ped-node-meta {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Key Human Connections Strip
+   ========================================================================== */
+.ped-humans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ped-human-node {
+  position: relative;
+  text-align: left;
+  appearance: none;
+  background: var(--panel-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition:
+    transform 0.16s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.ped-human-node::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--violet), transparent);
+  opacity: 0.65;
+}
+
+.ped-human-node:hover {
+  transform: translateY(-2px);
+  border-color: rgba(167, 139, 250, 0.45);
+  background: #202c44;
+}
+
+.ped-human-node[aria-pressed='true'] {
+  border-color: var(--violet);
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.16), rgba(26, 36, 56, 0.96) 70%);
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.4), 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.ped-human-role {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+.ped-human-name {
+  font-family: var(--display);
+  font-size: 20px;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.ped-human-summary {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Historical Telemetry Readout Card
+   ========================================================================== */
+.ped-readout {
+  margin-top: 24px;
+  background:
+    linear-gradient(180deg, rgba(11, 15, 25, 0.84), rgba(15, 21, 35, 0.92));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: clamp(18px, 2.5vw, 24px);
+  position: relative;
+  overflow: hidden;
+  animation: pedReadoutIn 0.22s ease;
+}
+
+@keyframes pedReadoutIn {
+  from {
+    opacity: 0.55;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ped-readout::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--pink), var(--cyan), var(--violet));
+}
+
+.ped-readout-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ped-readout-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 4px;
+}
+
+.ped-readout-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+}
+
+.ped-readout-name {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.8vw, 32px);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.ped-readout-jp {
+  font-family: var(--jp);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.ped-readout-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ped-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.ped-pill--accent {
+  border-color: rgba(243, 193, 108, 0.35);
+  color: var(--gold);
+  background: rgba(243, 193, 108, 0.08);
+}
+
+.ped-readout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.ped-readout-block {
+  background: rgba(20, 28, 44, 0.65);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+
+.ped-readout-block-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+.ped-readout-block--uma .ped-readout-block-label {
+  color: var(--pink-soft);
+}
+
+.ped-readout-block p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.ped-readout-foot {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ped-signal-chip {
+  color: var(--cyan);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 900px) {
+  .ped-gen-headers {
+    display: none;
+  }
+
+  .ped-branch,
+  .ped-branch--parent {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ped-node-slot,
+  .ped-branch--parent > .ped-node-slot,
+  .ped-branch--root > .ped-children,
+  .ped-branch--parent > .ped-children {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .ped-node-slot--has-children::after {
+    display: none;
+  }
+
+  .ped-children {
+    margin-top: 10px;
+    padding-left: 20px;
+    border-left: 2px solid var(--ped-line);
+    gap: 10px;
+  }
+
+  .ped-child-item::before {
+    left: -20px;
+    width: 20px;
+    top: 24px;
+    transform: none;
+  }
+
+  .ped-child-item::after {
+    display: none;
+  }
+
+  .ped-humans-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ped-readout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ped-readout,
+  .ped-node,
+  .ped-human-node,
+  .ped-view-btn {
+    animation: none;
+    transition: none;
+  }
+}
