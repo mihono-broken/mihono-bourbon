@@ -190,6 +190,97 @@ html[data-lang-mode="jp"] #lang-toggle-btn {
   box-shadow: 0 0 16px var(--hud-glow-secondary);
 }
 
+/* Japanese header: labels are wider than English, so tighten it and switch to the menu earlier */
+html[data-lang-mode="jp"] .header-inner {
+  gap: 14px;
+}
+
+html[data-lang-mode="jp"] .wordmark {
+  flex-shrink: 0;
+}
+
+html[data-lang-mode="jp"] .wordmark-text strong,
+html[data-lang-mode="jp"] .nav-pill {
+  white-space: nowrap;
+}
+
+html[data-lang-mode="jp"] .wordmark-text strong {
+  letter-spacing: 0.06em;
+}
+
+html[data-lang-mode="jp"] .desktop-nav {
+  gap: 14px;
+}
+
+html[data-lang-mode="jp"] .desktop-nav a {
+  font-size: 12.5px;
+  letter-spacing: 0;
+}
+
+html[data-lang-mode="jp"] .header-actions {
+  gap: 8px;
+}
+
+html[data-lang-mode="jp"] .nav-pill,
+html[data-lang-mode="jp"] .sfx-toggle {
+  letter-spacing: 0.04em;
+}
+
+html[data-lang-mode="jp"] #hud-palette-btn kbd {
+  display: none;
+}
+
+/* The pill links to the same page as the last nav item */
+@media (max-width: 1240px) {
+  html[data-lang-mode="jp"] .nav-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 1130px) {
+  html[data-lang-mode="jp"] .desktop-nav,
+  html[data-lang-mode="jp"] .sfx-toggle {
+    display: none;
+  }
+
+  html[data-lang-mode="jp"] .menu-toggle {
+    display: grid;
+  }
+}
+
+@media (max-width: 380px) {
+  html[data-lang-mode="jp"] .wordmark {
+    gap: 8px;
+  }
+
+  html[data-lang-mode="jp"] .wordmark-text small {
+    letter-spacing: 0.02em;
+  }
+
+  html[data-lang-mode="jp"] .header-actions {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 340px) {
+  html[data-lang-mode="jp"] .header-inner {
+    gap: 8px;
+  }
+
+  html[data-lang-mode="jp"] .wordmark-text strong {
+    font-size: 11px;
+  }
+
+  html[data-lang-mode="jp"] .wordmark-text small {
+    display: none;
+  }
+
+  html[data-lang-mode="jp"] #hud-palette-btn,
+  html[data-lang-mode="jp"] #lang-toggle-btn {
+    padding-inline: 7px;
+  }
+}
+
 /* -------------------- COMMAND PALETTE MODAL -------------------- */
 .mb-cmd-palette {
   position: fixed;

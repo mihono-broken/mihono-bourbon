@@ -6,7 +6,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'mb-archive-';
-const CACHE_NAME = `${CACHE_PREFIX}v9`;
+const CACHE_NAME = `${CACHE_PREFIX}v10`;
 
 const CORE_SHELL_ASSETS = [
   './',
@@ -23,9 +23,9 @@ const CORE_SHELL_ASSETS = [
   './assets/fonts/manrope-variable-latin.woff2',
   './assets/fonts/barlow-condensed-700-latin.woff2',
   './assets/fonts/dm-mono-400-latin.woff2',
-  './dist/core.min.css?v=2',
+  './dist/core.min.css?v=3',
   './dist/deferred.min.css?v=2',
-  './dist/core.min.js?v=3',
+  './dist/core.min.js?v=4',
   './dist/page-home.min.css?v=2',
   './dist/page-home.min.js?v=2'
 ];

@@ -524,6 +524,7 @@
     "UNIQUE SKILL · [MB-19890425]": "固有スキル · [MB-19890425]",
     "UNIT DESIGNATION: MB-19890425": "識別コード：MB-19890425",
     ", an AI assistant persona inspired by": "をモチーフにしたAIアシスタント：",
+    "UNIT MB-19890425 · ミホノブルボン": "UNIT MB-19890425",
     "UNIT MB-19890425 · AI ASSISTANT": "UNIT MB-19890425 · AIアシスタント",
     "URA FINALS PATH": "URAファイナルズ攻略",
     "URA Finals": "URAファイナルズ",

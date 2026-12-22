@@ -416,9 +416,10 @@
       link.addEventListener('click', () => setMobileNavOpen(false));
     });
 
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 960) setMobileNavOpen(false);
-    });
+    // Close the menu once its toggle is hidden (breakpoint differs between EN and JP)
+    new ResizeObserver(() => {
+      if (!menuToggle.getClientRects().length) setMobileNavOpen(false);
+    }).observe(menuToggle);
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
