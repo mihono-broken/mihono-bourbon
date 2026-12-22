@@ -1,7 +1,7 @@
 {
   "name": "MIHONO BOURBON // MB-19890425",
   "short_name": "MB-19890425",
-  "description": "Interactive cyber-telemetry fan dossier, 1992 racing archive, and training lab for Mihono Bourbon.",
+  "description": "Mission control for the Mihono Bourbon AI assistant persona: interactive dossier, 1992 racing archive, and training lab.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
