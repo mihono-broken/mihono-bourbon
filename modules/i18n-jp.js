@@ -467,7 +467,7 @@
       }
 
       const script = document.createElement('script');
-      script.src = 'dist/i18n-jp-data.min.js?v=3';
+      script.src = 'dist/i18n-jp-data.min.js?v=4';
       script.async = true;
       script.setAttribute('data-mb-i18n-data', '1');
       script.onload = () => {

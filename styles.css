@@ -199,6 +199,7 @@ select {
 }
 
 .wordmark-text strong {
+  white-space: nowrap;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -325,6 +326,7 @@ select {
 }
 
 .nav-pill {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -3381,11 +3383,25 @@ h2 em {
 }
 
 /* ==================== RESPONSIVE BREAKPOINTS ==================== */
-@media (max-width: 1060px) {
-  .desktop-nav {
-    gap: 18px;
+/* The pill links to the same page as the last nav item */
+@media (max-width: 1270px) {
+  .nav-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 1150px) {
+  .desktop-nav,
+  .sfx-toggle {
+    display: none;
   }
 
+  .menu-toggle {
+    display: grid;
+  }
+}
+
+@media (max-width: 1060px) {
   .hero-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 44px;
@@ -3421,16 +3437,6 @@ h2 em {
 }
 
 @media (max-width: 960px) {
-  .desktop-nav,
-  .nav-pill,
-  .sfx-toggle {
-    display: none;
-  }
-
-  .menu-toggle {
-    display: grid;
-  }
-
   .ribbon-divider {
     display: none;
   }
@@ -3570,6 +3576,11 @@ h2 em {
     font-size: 9px;
   }
 
+  .wordmark-jp,
+  #hud-palette-btn kbd {
+    display: none;
+  }
+
   .hero {
     padding: 40px 0 60px;
   }
@@ -3663,6 +3674,68 @@ h2 em {
 
   .sim-footer .btn {
     width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .header-inner {
+    gap: 10px;
+  }
+
+  .wordmark {
+    gap: 8px;
+  }
+
+  .wordmark-text strong {
+    letter-spacing: 0.05em;
+  }
+
+  .wordmark-text small {
+    letter-spacing: 0.02em;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 370px) {
+  .header-inner {
+    gap: 8px;
+  }
+
+  .crest {
+    width: 34px;
+    height: 34px;
+  }
+
+  .wordmark-text strong {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  #hud-palette-btn,
+  #lang-toggle-btn {
+    padding-inline: 7px;
+  }
+}
+
+@media (max-width: 340px) {
+  .crest {
+    width: 30px;
+    height: 30px;
+  }
+
+  .wordmark-text strong {
+    font-size: 10px;
+  }
+
+  .wordmark-text small {
+    display: none;
   }
 }
 
