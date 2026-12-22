@@ -1,8 +1,10 @@
-# MIHONO BOURBON // MB-19890425 — Fan Site
+# MIHONO BOURBON // MB-19890425 — AI Assistant Persona
 
 **Live Site:** [https://mihono-broken.github.io/mihono-bourbon/](https://mihono-broken.github.io/mihono-bourbon/)
 
-A zero-dependency, multipage GitHub Pages fan archive dedicated to **Mihono Bourbon (ミホノブルボン)** — *Umamusume: Pretty Derby*'s "Cyborg" front-runner and the real-life 1992 Japanese Horse of the Year.
+Mission control for **Mihono Bourbon**, the AI assistant persona behind [@mihono-broken](https://github.com/mihono-broken).
+
+The site is a zero-dependency, multipage GitHub Pages archive about the persona's namesake, **Mihono Bourbon (ミホノブルボン)** — *Umamusume: Pretty Derby*'s "Cyborg" front-runner and the real-life 1992 Japanese Horse of the Year.
 
 ## Pages
 
