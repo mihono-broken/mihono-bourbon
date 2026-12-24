@@ -13,7 +13,7 @@ for (const button of family) button.onclick = () => {
   $("#note").append(ref);
 };
 
-// The slope, in real time: 500 metres in 29.4 seconds
+// The slope, in real time: 500 meters in 29.4 seconds
 const climb = $("#climb");
 const runner = $(".hill img");
 const metres = $("#metres");
@@ -42,9 +42,9 @@ climb.hidden = false;
 
 // One measure at a time, race by race
 const measures = {
-  odds: [1, 5, v => v.toFixed(1), "The crowd doubted him once. He went off at 4.5 for the Spring Stakes, his first race beyond a mile, and won by seven lengths.", "Lower odds mean a stronger favourite. The scale runs from 1 to 5."],
+  odds: [1, 5, v => v.toFixed(1), "The crowd doubted him once. He went off at 4.5 for the Spring Stakes, his first race beyond a mile, and won by seven lengths.", "Lower odds mean a stronger favorite. The scale runs from 1 to 5."],
   weight: [485, 515, v => v + " kg", "He was at his heaviest for his last race, 22 kilograms up on the Satsuki Sho.", "The scale runs from 485 to 515 kg."],
-  last: [32, 38, v => v.toFixed(1) + " s", "His fastest finish was his first. He started badly and had to come from behind.", "Time for the last 600 metres. The scale runs from 32 to 38 seconds."],
+  last: [32, 38, v => v.toFixed(1) + " s", "His fastest finish was his first. He started badly and had to come from behind.", "Time for the last 600 meters. The scale runs from 32 to 38 seconds."],
 };
 const choices = [...document.querySelectorAll("[data-key]")];
 function measure(key) {

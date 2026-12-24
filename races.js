@@ -428,7 +428,8 @@ function draw() {
       if (step !== el.step) run.style.backgroundPosition = (el.step = step) / 11 * 100 + "% 0";
     }
     const bob = running || reduce.matches || map || time >= runner.finish ? 0 : sin(metres * 1.2 + i) * 3;
-    el.lastChild.style.transform = "translateY(" + (-Math.abs(bob)) + "%) rotate(" + (bob + (el.classList.contains("diamond") ? 45 : 0)) + "deg)";
+    // The chibis face right, which is the way they run on clockwise courses. Mirror them on the others.
+    el.lastChild.style.transform = (art && course.turn < 0 ? "scaleX(-1) " : "") + "translateY(" + (-Math.abs(bob)) + "%) rotate(" + (bob + (el.classList.contains("diamond") ? 45 : 0)) + "deg)";
   });
   $(".infield").hidden = !map;
   // The picture moves every frame. The clock and the graph can wait for every third.
@@ -464,7 +465,7 @@ function tick(now) {
   const dt = lastFrame == null ? 0 : (now - lastFrame) / 1000;
   lastFrame = now;
   const shot = camera ? [camera === 2 ? 1.23 : 0, camera === 3 ? 1 : 0, 12] : direct();
-  // The director slows the last 110 metres down so the finish can be seen.
+  // The director slows the last 110 meters down so the finish can be seen.
   const left = replay.race.metres - replay.runners[0].at(time);
   const slow = !camera && !reduce.matches && playing && left < 110 && time < replay.duration;
   pace += ((slow ? Math.min(1, 0.6 / rate) : 1) - pace) * (1 - Math.exp(-dt * 5));
@@ -536,26 +537,26 @@ function choose(index) {
   const start = "Bourbon started from gate " + gate + " in a field of " + field + ".";
   events = [
     [[0, "Bourbon was slow out of the gate."], [course.third, "He was tenth of thirteen at the third corner."],
-      [950, "He took the lead with 50 metres left."]],
-    [[0, start], [1200, "He went from second to first with 400 metres left."]],
+      [950, "He took the lead with 50 meters left."]],
+    [[0, start], [1200, "He went from second to first with 400 meters left."]],
     [[0, start], [metres - course.straight, "Yamanin Miracle closed on him down the straight."]],
     [[0, "Bourbon led on heavy turf."], [metres - course.straight, "He drew further away down the straight."]],
-    [[0, start], [1000, "Bourbon ran the first 1,000 metres in 59.8 seconds."]],
+    [[0, start], [1000, "Bourbon ran the first 1,000 meters in 59.8 seconds."]],
     [[0, start], [course.first, "He was two to three lengths clear at the first corner."],
-      [1000, "Bourbon ran the first 1,000 metres in 61.2 seconds."]],
+      [1000, "Bourbon ran the first 1,000 meters in 61.2 seconds."]],
     [[0, start], [course.downhill, "Rice Shower got within a length on the downhill at the third corner."]],
     [[0, "Kyoei Bowgun led. Bourbon settled in second."],
-      [runners[0].at(59.7), "Kyoei Bowgun ran the first 1,000 metres in 59.7 seconds."],
+      [runners[0].at(59.7), "Kyoei Bowgun ran the first 1,000 meters in 59.7 seconds."],
       [course.downhill, "Bourbon took the lead between the third and fourth corners."],
-      [2900, "With 100 metres left, Rice Shower passed him."]],
+      [2900, "With 100 meters left, Rice Shower passed him."]],
   ][index];
   events.push([metres, result]);
   $("#meeting").textContent = date + " · " + race.course + "\n" + number(metres) + " m · " + field + " runners";
-  $(".infield").textContent = race.course + " · " + (course.turn === 1 ? "Clockwise" : "Anticlockwise") +
+  $(".infield").textContent = race.course + " · " + (course.turn === 1 ? "Clockwise" : "Counterclockwise") +
     "\n" + number(course.lap) + " m per lap";
   const rows = [
     ["Race", name + ", " + date], ["Course", race.course + ", " + number(metres) + " m"],
-    ["Lap", number(course.lap) + " m, " + (course.turn === 1 ? "clockwise" : "anticlockwise")],
+    ["Lap", number(course.lap) + " m, " + (course.turn === 1 ? "clockwise" : "counterclockwise")],
     ["Turf", going], ["Field", field + " runners"], ["Gate", gate],
     ...runners.map(r => [r.name, clock(r.finish) + (r !== runners[0] && index !== 7 ? " (estimate)" : "")]),
     ["Last 600 m", "Bourbon took " + last.toFixed(1) + " seconds."],
