@@ -1,0 +1,64 @@
+# Three new pages
+
+Status: draft, waiting for the owner's approval. The look, copy rules and art rules in [site-redesign.md](site-redesign.md) still apply.
+
+## Goal
+Give the fan site depth worth coming back for: a 3D replay of the horse's eight races, a timeline of two lives, and a proper gallery. The home page stays the introduction.
+
+## Out of scope
+Invented race positions, betting, training guides, accounts, analytics, frameworks, build steps, third-party requests.
+
+## Shared
+- New files `races.html`, `timeline.html`, `gallery.html`, each with one script of its own. `style.css` keeps the shared styles; page styles go in `races.css`, `timeline.css`, `gallery.css`.
+- One header on all four pages: mark, "Unofficial fan site", and Home, Races, Timeline, Gallery. The home page keeps its section links as a second row of plain links under the hero strip. At 320 px all four page links fit.
+- Cross-document view transitions (`@view-transition { navigation: auto }`), off for reduced motion. The chase stays on the home page only.
+- `.github/workflows/pages.yml` publishes the new files. Each page has its own title, description and canonical URL, and works opened directly.
+- The current home page keeps working exactly as it does now. Links from it: the race chart to Races, the horse section to Timeline, the outfits and cards to Gallery.
+
+## 1. Races: `races.html`
+A 3D course drawn with hand-written WebGL2, no library. Pick a race, press play, scrub, change speed (1×, 4×, 10×) and camera (follow, side, overhead). Runners are the existing chibis as billboards; Kyoei Bowgun is a plain coloured marker with his name.
+
+**Known data.** Table below, plus these facts. First 1,000 m: Satsuki Sho 59.8, Derby 61.2, Kikuka Sho 59.7 (that one is Kyoei Bowgun's). Debut: slow start, 10th of 13 at the third corner, led with 50 m left. Derby: 2 to 3 lengths clear at the first corner. Kyoto Shimbun Hai: Rice Shower got to within a length on the downhill at the third corner. Kikuka Sho: Kyoei Bowgun led, Bourbon second; Bourbon took over between the third and last corners; Rice Shower passed him with 100 m left.
+
+| Race | Course | m | Going | Field | Gate | Time | Last 600 m | Margin | Runner shown with him |
+|---|---|---|---|---|---|---|---|---|---|
+| Debut | Chukyo | 1000 | good | 13 | 3 | 58.1 | 33.1 | won 1¼ | none |
+| Allowance | Tokyo | 1600 | good | 11 | 9 | 95.1 | 35.7 | won 6 | none |
+| Asahi Hai Sansai S. | Nakayama | 1600 | good | 8 | 4 | 94.5 | 35.4 | won nose | Yamanin Miracle |
+| Spring S. | Nakayama | 1800 | heavy (重) | 14 | 1 | 110.1 | 37.6 | won 7 | none |
+| Satsuki Sho | Nakayama | 2000 | good | 17 | 4 | 121.4 | 37.1 | won 2½ | Narita Taisei |
+| Tokyo Yushun | Tokyo | 2400 | yielding (稍重) | 18 | 15 | 147.8 | 37.1 | won 4 | Rice Shower |
+| Kyoto Shimbun Hai | Kyoto | 2200 | good | 10 | 10 | 132.0 | 35.9 | won 1½ | Rice Shower |
+| Kikuka Sho | Kyoto | 3000 | good | 18 | 7 | 185.2 | 35.2 | 2nd, 1¼ | Rice Shower, Kyoei Bowgun |
+
+**Motion model.** A pure module, `race-model.js`, turns those points into distance over time for each shown runner: a monotone curve through every known split, so finish time, 1,000 m split and last 600 m match to 0.05 s. Gaps use one length = 2.4 m. Between known points positions are estimated, and the page says so next to the controls: "Times at the marks are real. Everything between them is our estimate." Runners we know nothing about aren't drawn; the page gives the field size instead.
+
+**Course.** Turn direction, straight length, lap length and climbs come from JRA's course pages; the implementer records each number and URL here. If a 1991-92 layout differs or can't be confirmed, draw the modern one and say so on the page. Shape is a rounded oval with correct direction and lengths, not a survey map.
+
+**Also on the page.** A speed graph of the selected race with a playhead, and a fact line that changes at the known moments. Everything the 3D view shows is also in a plain table. No WebGL2: a flat 2D view of the same model. Reduced motion: opens paused at the finish, and play still works because the visitor asked for it.
+
+**Performance.** Draws only while playing, moving the camera or resizing; stops when hidden or off screen. Device pixel ratio capped at 2. At least 50 fps at 1280 px on this machine's software renderer is not required; record the frame time instead.
+
+## 2. Timeline: `timeline.html`
+Two tracks that run side by side on desktop and interleave on phones: the horse in pink, the character in neon blue. A line draws itself as you scroll. Filter buttons: both, him, her. Entries link to their source.
+
+- Him: foaled 25 Apr 1989; trained on the Ritto slope; eight races; Horse of the Year; injuries 1993; retired Jan 1994, ceremony 6 Feb 1994; stud until Nov 2012; 17th in the JRA's "20th century's great horses" vote in 2000 with 7,474 votes; died 22 Feb 2017.
+- Her: name quiz tweet 18 May 2017; anime Season 2 in 2021; game launch in Japan Feb 2021 and in English June 2025; each playable version and card by release date; "Absolute Faith" 9 Apr 2025.
+- The page's one line of commentary: her first announcement came less than three months after he died. State the dates, claim no connection.
+
+## 3. Gallery: `gallery.html`
+Every picture already on the site, plus the two official one-panel comics only if their source is official. Filters: outfits, support cards, small ones. Full-screen viewer in a `<dialog>` with arrow keys, swipe, zoom, caption and credit; the address updates (`gallery.html#fugue`) so one picture can be shared, and Back closes it. A before/after slider compares the concept art with the final racing outfit, lined up on her head, usable by keyboard. No download button. Pal-Assisted Training stays cropped.
+
+## Stages
+1. Shared header, transitions, workflow. 2. `race-model.js` with tests in `tests/race-model.test.mjs` (`node --test`). 3. Races page. 4. Timeline. 5. Gallery. 6. Links from the home page, README.
+
+## Verification
+- `node --test`: for all eight races, finish time, known splits and margins match the table; distance never decreases; no speed above 20 m/s; Bourbon leads only where the sources say so.
+- Real-time browser run at 320, 390, 768, 1280 and 1920 px on every page: no sideways scroll measured against the set width, no console errors, no third-party requests, no missing glyphs in the font subset.
+- Races: play, scrub, speed, camera and race change by pointer, touch and keyboard; WebGL2 off; reduced motion; tab hidden stops drawing.
+- Gallery: open, arrow, swipe, deep link, Back, focus returns to the thumbnail.
+- Home page: existing toys, outfits, contest, chart and clip still work.
+- Every new fact has a source URL on the page or in this file. New pages under 400 KB each on first load, not counting pictures opened later.
+
+## Open question for the owner
+Are these the right three pages?
