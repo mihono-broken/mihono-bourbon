@@ -293,3 +293,44 @@ details p { margin-top: 16px; }
 .player:fullscreen .controls {
   padding-inline: 16px;
 }
+
+/* The speed graph stays in view beside the longer table of details. */
+@media (min-width: 861px) {
+  .analysis section {
+    position: sticky;
+    top: 84px;
+    align-self: start;
+  }
+}
+.results {
+  width: 100%;
+  margin-block: 36px 32px;
+}
+.results caption { margin-bottom: 8px; }
+.results th, .results td {
+  width: auto;
+  padding: 11px 16px 11px 0;
+}
+.results thead th {
+  color: #f2d8df;
+  font-size: 14px;
+  font-weight: 500;
+}
+.results tbody th { color: white; }
+.results a { text-decoration-color: var(--pink); text-decoration-thickness: 2px; }
+.results a[aria-current="true"] {
+  color: var(--yellow);
+  text-decoration-color: currentColor;
+}
+.results small {
+  display: block;
+  color: #f2d8df;
+  font-size: 13px;
+  font-weight: 400;
+}
+.results tr > :last-child { padding-right: 0; }
+.results td:nth-child(3) { font-variant-numeric: tabular-nums; }
+@media (max-width: 730px) {
+  .results th, .results td { padding-right: 10px; font-size: 13px; line-height: 1.4; }
+  .results small { font-size: 12px; }
+}

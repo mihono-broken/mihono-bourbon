@@ -456,6 +456,7 @@ new ResizeObserver(resize).observe(scene);
 function choose(index) {
   select.selectedIndex = index;
   select.classList.toggle("long", index === 2);
+  links.forEach((link, i) => link.setAttribute("aria-current", String(i === index)));
   const race = races[index];
   replay = model(race);
   const { runners, course, duration, speed } = replay;
@@ -492,9 +493,9 @@ function choose(index) {
     ...events.slice(events[0][1] === start ? 1 : 0).map(([mark, text]) => [
       mark === metres ? "Result" : mark === 0 ? "Start" : split && mark === 1000 ? "1,000 m" : "In running", text]),
   ];
-  $("tbody").textContent = "";
+  $("#facts tbody").textContent = "";
   for (const [key, value] of rows) {
-    const row = $("tbody").insertRow();
+    const row = $("#facts tbody").insertRow();
     const th = document.createElement("th");
     th.scope = "row";
     th.textContent = key;
@@ -519,7 +520,25 @@ function choose(index) {
   scrub.value = time;
   toggle(false);
 }
+const slug = race => race.name.toLowerCase().split(" ").join("-");
+// The page arrives with the default race filled in, so nothing jumps when this runs.
+select.textContent = "";
 races.forEach(race => select.add(new Option(race.name)));
+// The table of results is plain text until there's a replay to open from it.
+const links = [...document.querySelectorAll(".results th span")].map((name, index) => {
+  const link = document.createElement("a");
+  link.href = "#" + slug(races[index]);
+  link.textContent = name.textContent;
+  link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    pick(index);
+    scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" });
+    play.focus({ preventScroll: true });
+  };
+  name.replaceWith(link);
+  return link;
+});
 function pick(index) {
   choose(index);
   history.replaceState(null, "", "#" + slug(replay.race));
@@ -557,7 +576,6 @@ document.addEventListener("fullscreenchange", () =>
   $("#full").textContent = document.fullscreenElement ? "Leave full screen" : "Full screen");
 
 // Addresses look like #kikuka-sho or #kikuka-sho@182.5, a race and a moment in it.
-const slug = race => race.name.toLowerCase().split(" ").join("-");
 $("#share").onclick = async event => {
   const button = event.currentTarget;
   const moment = time > 0 && time < replay.duration ? "@" + time.toFixed(1) : "";
@@ -590,3 +608,5 @@ addEventListener("keydown", event => {
   event.preventDefault();
 });
 address();
+// Start with the camera in place. Swinging into it would redraw the course many times while the page loads.
+[angle, zoom] = direct();

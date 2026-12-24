@@ -6,7 +6,7 @@
     var(--pink);
 }
 .silks h1 {
-  max-width: 9em;
+  max-width: 8em;
   font-size: clamp(42px, 8.4vw, 116px);
 }
 .silks p {

@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="races.css" />
     <link rel="modulepreload" href="race-model.js" />
     <script type="module" src="races.js"></script>
+    <noscript><style>.picker, #meeting, .player, .estimate, #moment, .analysis { display: none !important; }</style></noscript>
     <script type="speculationrules">{ "prerender": [{ "where": { "and": [{ "href_matches": "/*" }, { "selector_matches": "header a" }] }, "eagerness": "moderate" }], "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }</script>
   </head>
   <body class="dark">
@@ -40,13 +41,15 @@
         <div class="race-heading">
           <div>
             <h1>Race replay</h1>
+            <noscript><p>The replay needs JavaScript, but all eight results are below.</p></noscript>
             <div class="picker">
               <button id="previous" aria-label="Previous race">‹</button>
-              <select aria-label="Choose a race"></select>
+              <select aria-label="Choose a race"><option>Kikuka Sho</option></select>
               <button id="next" aria-label="Next race">›</button>
             </div>
           </div>
-          <p id="meeting"></p>
+          <p id="meeting">8 Nov 1992 · Kyoto
+3,000 m · 18 runners</p>
         </div>
         <div class="player">
         <div class="scene" role="img" aria-label="Race replay. The table below gives the times and positions.">
@@ -79,7 +82,7 @@
         </div>
         </div>
         <p class="estimate">Times at the marks are real. Everything between them is our estimate.</p>
-        <p id="moment" role="status"></p>
+        <p id="moment" role="status">Kyoei Bowgun led. Bourbon settled in second.</p>
         <div class="analysis">
           <section>
             <h2>Bourbon’s speed</h2>
@@ -93,11 +96,67 @@
               <circle id="dot" r="6" fill="var(--neon)" />
             </svg>
           </section>
-          <table>
+          <table id="facts">
             <caption>Race details</caption>
             <tbody></tbody>
           </table>
         </div>
+        <table class="results">
+          <caption>All eight races</caption>
+          <thead>
+            <tr><th scope="col">Race</th><th scope="col">Course</th><th scope="col">His time</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span>Debut</span> <small>7 Sep 1991</small></th>
+              <td>Chukyo, 1,000&nbsp;m <small>Good turf, 13&nbsp;runners</small></td>
+              <td>0:58.1 <small>Last 600&nbsp;m in&nbsp;33.1</small></td>
+              <td>Won by 1¼ lengths</td>
+            </tr>
+            <tr>
+              <th scope="row"><span>Allowance</span> <small>23 Nov 1991</small></th>
+              <td>Tokyo, 1,600&nbsp;m <small>Good turf, 11&nbsp;runners</small></td>
+              <td>1:35.1 <small>Last 600&nbsp;m in&nbsp;35.7</small></td>
+              <td>Won by 6 lengths</td>
+            </tr>
+            <tr>
+              <th scope="row"><span>Asahi Hai Sansai Stakes</span> <small>8 Dec 1991</small></th>
+              <td>Nakayama outer, 1,600&nbsp;m <small>Good turf, 8&nbsp;runners</small></td>
+              <td>1:34.5 <small>Last 600&nbsp;m in&nbsp;35.4</small></td>
+              <td>Won by a nose from Yamanin Miracle</td>
+            </tr>
+            <tr>
+              <th scope="row"><span>Spring Stakes</span> <small>29 Mar 1992</small></th>
+              <td>Nakayama, 1,800&nbsp;m <small>Heavy turf, 14&nbsp;runners</small></td>
+              <td>1:50.1 <small>Last 600&nbsp;m in&nbsp;37.6</small></td>
+              <td>Won by 7 lengths</td>
+            </tr>
+            <tr>
+              <th scope="row"><span>Satsuki Sho</span> <small>19 Apr 1992</small></th>
+              <td>Nakayama, 2,000&nbsp;m <small>Good turf, 17&nbsp;runners</small></td>
+              <td>2:01.4 <small>Last 600&nbsp;m in&nbsp;37.1</small></td>
+              <td>Won by 2½ lengths from Narita Taisei</td>
+            </tr>
+            <tr>
+              <th scope="row"><span>Tokyo Yushun</span> <small>31 May 1992</small></th>
+              <td>Tokyo, 2,400&nbsp;m <small>Yielding turf, 18&nbsp;runners</small></td>
+              <td>2:27.8 <small>Last 600&nbsp;m in&nbsp;37.1</small></td>
+              <td>Won by 4 lengths from Rice Shower</td>
+            </tr>
+            <tr>
+              <th scope="row"><span>Kyoto Shimbun Hai</span> <small>18 Oct 1992</small></th>
+              <td>Kyoto, 2,200&nbsp;m <small>Good turf, 10&nbsp;runners</small></td>
+              <td>2:12.0 <small>Last 600&nbsp;m in&nbsp;35.9</small></td>
+              <td>Won by 1½ lengths from Rice Shower</td>
+            </tr>
+            <tr>
+              <th scope="row"><span>Kikuka Sho</span> <small>8 Nov 1992</small></th>
+              <td>Kyoto, 3,000&nbsp;m <small>Good turf, 18&nbsp;runners</small></td>
+              <td>3:05.2 <small>Last 600&nbsp;m in&nbsp;35.2</small></td>
+              <td>Second, 1¼ lengths behind Rice Shower</td>
+            </tr>
+          </tbody>
+        </table>
         <details>
           <summary>How the replay works</summary>
           <p>Only some runners are shown. We use modern turf courses, simplified into ovals. Chukyo has changed since 1991. Its 1,000 m turf start is gone, so we count back from the finish.</p>
