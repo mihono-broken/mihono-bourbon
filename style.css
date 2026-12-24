@@ -1024,9 +1024,13 @@ main {
   background: transparent;
   color: white;
 }
-.crashed button:hover {
-  background: white;
-  color: #0067c0;
+/* It's the only control here, so its white border is enough without a focus ring. */
+.crashed button:hover:not([aria-disabled]),
+.crashed button:focus-visible {
+  background: transparent;
+  color: white;
+  outline: 0;
+  box-shadow: none;
 }
 @media (max-width: 760px), (max-height: 500px) {
   .crashed img {
