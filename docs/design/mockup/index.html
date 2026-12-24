@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Mihono Bourbon</title><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;700;900&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+.site{--pink:#ee60a1;--yellow:#f0ed41;--ink:#3a1420;--white:#fff;--steel:#e4e7ec;--ring:#5fd8ea;--rice:#3d3a8c;color:var(--ink);font:400 16px/1.6 "M PLUS 1",system-ui,sans-serif;background:var(--white);overflow:hidden;color-scheme:light}
+.site h1,.site h2,.site p,.site dl,.site dd,.site ol{margin:0;padding:0}
+.site h2{font-weight:900;font-size:clamp(28px,4.6vw,50px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1200px;margin:auto;padding-inline:clamp(18px,5vw,64px)}
+.hero{position:relative;background:var(--pink);height:clamp(560px,78vw,860px);overflow:hidden}
+.sun{position:absolute;width:clamp(400px,66vw,820px);aspect-ratio:1;border-radius:50%;background:var(--yellow);right:-7%;top:9%}
+.kana{position:absolute;left:clamp(10px,3.5vw,48px);top:clamp(16px,3vw,40px);writing-mode:vertical-rl;font-weight:900;font-size:clamp(66px,10.6vw,116px);line-height:.98;letter-spacing:-.04em;color:var(--white);height:7.1em;white-space:nowrap}
+.hero img{position:absolute;bottom:0;right:clamp(-70px,2vw,90px);height:94%;width:auto;max-width:none}
+.name{position:absolute;left:clamp(96px,17vw,220px);bottom:clamp(26px,5vw,64px);max-width:clamp(180px,25vw,330px)}
+.name h1{font-weight:900;font-size:clamp(34px,6vw,68px);line-height:.98;letter-spacing:-.03em}
+.name p{margin-top:14px;font-weight:500;line-height:1.5}
+.who{padding-block:clamp(48px,8vw,110px)}
+.who .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.44fr);gap:clamp(20px,5vw,80px);align-items:end}
+.who p.lead{margin-top:18px;max-width:58ch}
+.who img{width:100%;display:block;margin-bottom:calc(-1*clamp(48px,8vw,110px))}
+dl{margin-top:34px!important}
+dl div{display:grid;grid-template-columns:minmax(0,7.2em) minmax(0,1fr);gap:16px;padding:11px 0;border-top:2px solid var(--steel)}
+dt{font-weight:700}
+.run{background:var(--steel);padding-block:clamp(48px,7vw,96px)}
+.run .lead{max-width:60ch;margin:16px 0 34px}
+.run ol{list-style:none;display:grid;gap:15px}
+.run .t{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.35;margin-bottom:5px}
+.run .t b{font-weight:700}.run .t span:last-child{text-align:right}
+.track{height:18px;background:#fff;position:relative}
+.bar{height:100%;background:var(--pink);position:relative}
+.bar::after{content:"";position:absolute;right:-13px;top:-4px;width:26px;height:26px;border-radius:50%;background:var(--yellow);border:4px solid var(--ink)}
+.last .bar::after{right:13px}.last .bar{background:linear-gradient(90deg,var(--pink) calc(100% - 26px),transparent 0)}
+.last .bar::before{content:"";position:absolute;right:-13px;top:-4px;width:26px;height:26px;border-radius:50%;background:var(--rice);border:4px solid var(--ink)}
+.stare{background:var(--ink);color:#fff}
+.stare .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:24px}
+.stare .txt{padding-block:clamp(44px,7vw,96px)}
+.stare p{margin-top:14px;max-width:44ch}
+.stare img{width:100%;display:block}
+.clock{font-weight:900;font-size:clamp(46px,8vw,92px);line-height:1;margin-top:24px!important;font-variant-numeric:tabular-nums;color:var(--yellow)}
+button{margin-top:20px;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:var(--pink);color:var(--ink);font:700 17px "M PLUS 1",system-ui,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+@media(max-width:560px){.who .wrap,.stare .wrap{grid-template-columns:minmax(0,1fr)}.who img{width:62%;margin-inline:auto}.stare .txt{padding-bottom:0}.hero{height:640px}.hero img{height:80%;right:-120px;bottom:0}.sun{top:22%;right:-34%}.name{left:0;right:0;bottom:0;max-width:none;background:var(--pink);padding:16px 18px 24px}.kana{font-size:58px}}
+</style></head><body><div class="site">
+<section class="hero"><div class="sun"></div><div class="kana" lang="ja">ミホノブルボン</div><img src="hero.webp" alt="Mihono Bourbon in her racing outfit, one hand held out"><div class="name"><h1>Mihono Bourbon</h1><p>Follows every order. Still suspects that thunder wants her tail.</p></div></section>
+<section class="who"><div class="wrap"><div><h2>People call her the Cyborg. She does have feelings.</h2><p class="lead">Bourbon talks in objectives and status reports, and her face rarely gives anything away. She isn’t cold. She trained so hard as a child that she rarely got to talk to people.</p>
+<dl><div><dt>Good at</dt><dd>Staring contests</dd></div><div><dt>Bad at</dt><dd>Anything with a plug. Her family lives without appliances now because theirs kept breaking.</dd></div><div><dt>Phone wallpaper</dt><dd>None. It crashes when she tries to set one.</dd></div><div><dt>Ears</dt><dd>Hear an order even when she’s fast asleep</dd></div><div><dt>Thunder</dt><dd>Her father once joked that it steals tails. She’s still careful.</dd></div><div><dt>Personal rule</dt><dd>Never forget that some things can’t be measured</dd></div></dl></div>
+<img src="uniform.webp" alt="Bourbon in the Tracen Academy uniform"></div></section>
+<section class="run"><div class="wrap"><h2>He kept winning races people called too long</h2><p class="lead">She’s named after a real horse, born 25 April 1989. People took him for a sprinter, and his trainer kept entering him in longer races. Each bar below is drawn to the length of the race.</p><ol id="races"></ol></div></section>
+<section class="stare"><div class="wrap"><div class="txt"><h2>Staring contest</h2><p id="msg">Press start, then keep still. Moving the mouse, scrolling or touching anything counts as looking away.</p><p class="clock" id="clock">0.0 s</p><button id="go">Start</button></div><img src="face.webp" alt="Bourbon in her Starting Future outfit, looking straight at you"></div></section>
+</div><script>{
+const R=[["Debut","Sep 1991",1000,"Won by 1¼ lengths"],["Allowance race","Nov 1991",1600,"Won by 6"],["Asahi Hai Sansai Stakes","Dec 1991",1600,"Won by a nose"],["Spring Stakes","Mar 1992",1800,"Won by 7"],["Satsuki Sho","Apr 1992",2000,"Won by 2½"],["Tokyo Yushun, the Derby","May 1992",2400,"Won by 4"],["Kyoto Shimbun Hai","Oct 1992",2200,"Won by 1½, in record time"],["Kikuka Sho","Nov 1992",3000,"2nd. Rice Shower won by 1¼"]];
+document.getElementById("races").innerHTML=R.map((r,i)=>`<li class="${i==7?"last":""}"><div class="t"><span><b>${r[0]}</b>, ${r[1]}</span><span>${r[2].toLocaleString("en")} m. ${r[3]}</span></div><div class="track"><div class="bar" style="width:${r[2]/3000*97}%"></div></div></li>`).join("");
+const c=document.getElementById("clock"),m=document.getElementById("msg"),b=document.getElementById("go");let t0=0,armed=0,f;
+const tick=()=>{c.textContent=((performance.now()-t0)/1000).toFixed(1)+" s";f=requestAnimationFrame(tick)};
+b.onclick=e=>{e.stopPropagation();if(t0)return;t0=performance.now();armed=t0+700;m.textContent="She’s looking at you.";b.hidden=true;tick()};
+const end=()=>{if(!t0||performance.now()<armed)return;cancelAnimationFrame(f);const s=((performance.now()-t0)/1000).toFixed(1);t0=0;c.textContent=s+" s";m.textContent="You looked away after "+s+" seconds. She didn’t.";b.hidden=false;b.textContent="Try again"};
+["pointermove","pointerdown","wheel","keydown","scroll"].forEach(k=>addEventListener(k,end,{passive:true}));
+}</script></body></html>
