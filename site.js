@@ -63,7 +63,7 @@ function finish(event) {
   const seconds = (elapsed / 1000).toFixed(1);
   clock.textContent = seconds + " s";
   result.textContent =
-    "You lasted " + seconds + " s. Your best is " + (best / 1000).toFixed(1) + " s.";
+    "You looked away after " + seconds + " seconds. She didn’t. Best: " + (best / 1000).toFixed(1) + " s.";
   button.removeAttribute("aria-disabled");
   button.textContent = "Try again";
 }
