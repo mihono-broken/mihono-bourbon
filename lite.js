@@ -28,3 +28,11 @@
     requestAnimationFrame(frame);
   });
 })();
+// Pulling past the top of a page shows white, like the header. Past the end it shows the footer's pink.
+addEventListener("DOMContentLoaded", () => {
+  const footer = document.querySelector("footer");
+  if (!footer || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([entry]) => {
+    document.documentElement.classList.toggle("at-end", entry.isIntersecting);
+  }).observe(footer);
+});

@@ -13,7 +13,11 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 60px;
-  /* Seen when a tablet or phone scrolls past the end, so it matches the footer. */
+  background: #fff;
+}
+/* Safari shows this colour past both ends of the page. lite.js adds the class at the footer. */
+.at-end,
+.at-end body {
   background: #ee60a1;
 }
 body {
@@ -30,7 +34,7 @@ body {
     400 16px/1.6 "M PLUS 1",
     system-ui,
     sans-serif;
-  background: var(--pink);
+  background: var(--white);
   color-scheme: light;
 }
 main {
