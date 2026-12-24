@@ -87,7 +87,6 @@
 .grid a:focus-visible img { transform: scale(1.05); }
 .grid a[data-group="3"] > span { aspect-ratio: 1; }
 .grid a[data-group="3"] img { object-position: center; }
-.grid [data-key="face"] img { object-fit: cover; object-position: 45% center; }
 #compare {
   color: white;
   background: var(--rice);
