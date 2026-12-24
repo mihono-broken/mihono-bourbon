@@ -12,7 +12,7 @@
 }
 .pair {
   position: absolute;
-  bottom: -4%;
+  bottom: 0;
   right: 6%;
   width: 39%;
   display: flex;
@@ -208,4 +208,17 @@ dialog button {
   .viewer button { position: absolute; bottom: 0; left: 30%; z-index: 1; }
   #forward { left: auto; right: 30%; }
   .tools { font-size: 13px; }
+}
+.grid img:not([src]) { visibility: hidden; }
+#compare h2 { animation: none; }
+/* Keep both faces at the same height as the cut moves across the artwork. */
+.comparison img:first-child {
+  height: 107%;
+  top: auto;
+  object-fit: cover;
+  object-position: right center;
+}
+.comparison img + img {
+  object-fit: contain;
+  padding-left: 4%;
 }

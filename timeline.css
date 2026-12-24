@@ -21,7 +21,8 @@
 }
 .portrait img {
   position: absolute;
-  height: 138%;
+  height: 121%;
+  width: auto;
   left: 50%;
   top: 0;
   translate: -50%;
@@ -107,7 +108,7 @@ li p {
   .intro p { width: 100%; margin: 24px 0 18px; }
   .intro h1 { padding: 40px 0 16px; }
   .portrait {
-    inset: -10px -6% auto auto;
+    inset: -10px 0 auto auto;
     height: 110px;
     width: 43%;
     border-radius: 50%;

@@ -101,3 +101,13 @@ const nearby = new IntersectionObserver(([entry]) => {
   nearby.disconnect();
 }, { rootMargin: "300px" });
 nearby.observe(comparison);
+
+// Browser lazy-load thresholds can include the entire grid on a fast connection.
+const thumbnails = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
+    target.src = target.dataset.src;
+    thumbnails.unobserve(target);
+  }
+}, { rootMargin: "240px" });
+for (const image of document.querySelectorAll(".grid img[data-src]")) thumbnails.observe(image);
