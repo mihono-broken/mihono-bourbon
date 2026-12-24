@@ -226,7 +226,6 @@ nav a[aria-current] {
 .outfits [aria-pressed="true"] img {
   background: var(--yellow);
   border-color: var(--neon);
-  box-shadow: 0 0 0 3px var(--ink);
 }
 .outfits [aria-pressed="true"]::before {
   content: "";
@@ -1116,6 +1115,9 @@ main {
   }
   .line {
     min-height: 5.8em;
+  }
+  .outfits [aria-pressed="true"]::before {
+    width: 54px;
   }
   .outfits img {
     width: 54px;
