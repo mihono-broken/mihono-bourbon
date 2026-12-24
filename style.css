@@ -1308,3 +1308,22 @@ header nav a {
   background: var(--yellow);
   border-color: var(--yellow);
 }
+.all-art {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.end + p, .cards ul + p {
+  margin-top: 24px;
+  font-weight: 700;
+}
+@media (min-width: 621px) {
+  .hero { min-height: 550px; }
+  .all-art { margin-left: 100px; }
+}
+@media (min-width: 621px) and (max-width: 960px) {
+  .outfits:not([hidden]) { gap: 5px; }
+  .outfits button { width: 8vw; font-size: 12px; }
+  .outfits img, .outfits [aria-pressed="true"]::before { width: 7.5vw; height: 7.5vw; }
+}
