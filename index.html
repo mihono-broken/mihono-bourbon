@@ -1,503 +1,308 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0f19">
-  <meta name="description" content="Mission control for Mihono Bourbon (ミホノブルボン), an AI assistant persona inspired by Umamusume: Pretty Derby's iconic Cyborg front-runner and the legendary 1992 Japanese Horse of the Year.">
-  <meta property="og:title" content="MIHONO BOURBON // MB-19890425 — AI Assistant Persona">
-  <meta property="og:description" content="Mission control for an AI assistant persona. Explore Mihono Bourbon's Umamusume dossier, training builds, stamina calculator, voice archive, real-life 7-1 JRA racing legend, Rice Shower rivalry, visual archive, and interactive Mission Lab.">
-  <meta property="og:image" content="https://mihono-broken.github.io/mihono-bourbon/assets/gallery/support-30277.png">
-  <meta property="og:url" content="https://mihono-broken.github.io/mihono-bourbon/">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MIHONO BOURBON // MB-19890425 — AI Assistant Persona">
-  <meta name="twitter:description" content="Mission control for an AI assistant persona. Explore Mihono Bourbon's Umamusume dossier, training builds, stamina calculator, voice archive, real-life 7-1 JRA racing legend, Rice Shower rivalry, visual archive, and interactive Mission Lab.">
-  <meta name="twitter:image" content="https://mihono-broken.github.io/mihono-bourbon/assets/gallery/support-30277.png">
-  <title>MIHONO BOURBON // MB-19890425 — The Cyborg Front Runner</title>
-  <link rel="icon" href="assets/bourbon.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.json">
-  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/gallery/bourbon-racewear-320w.webp 320w, assets/gallery/bourbon-racewear.webp 512w" imagesizes="(max-width: 600px) 280px, 340px" fetchpriority="high">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-variable-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-condensed-700-latin.woff2" crossorigin>
-  <script>
-    (function(){try{var h=localStorage.getItem('mb_hud_mode');if(h==='racewear'||h==='icing'||h==='overdrive'){document.documentElement.dataset.hud=h;}var l=localStorage.getItem('mb_lang_mode');if(l==='jp'||l==='en'){document.documentElement.dataset.langMode=l;}}catch(e){}})();
-  </script>
-  <link rel="stylesheet" href="dist/core.min.css?v=4">
-  <link rel="stylesheet" href="dist/page-home.min.css?v=3">
-  <link rel="stylesheet" href="dist/deferred.min.css?v=2" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="dist/deferred.min.css?v=2"></noscript>
-  <script type="speculationrules">
-    {"prerender":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}
-  </script>
-</head>
-<body data-page="home">
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <div class="scroll-progress" aria-hidden="true">
-    <span class="scroll-progress-bar" id="scroll-progress-bar"></span>
-  </div>
-
-  <header class="site-header" id="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="#top" aria-label="Mihono Bourbon home">
-        <span class="crest" aria-hidden="true">MB</span>
-        <span class="wordmark-text">
-          <strong>MIHONO BOURBON</strong>
-          <small>UNIT MB-19890425<span class="wordmark-jp"> · ミホノブルボン</span></small>
-        </span>
-      </a>
-
-      <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="dossier.html" data-nav-key="dossier">Dossier</a>
-        <a href="aptitudes.html" data-nav-key="aptitudes">Aptitudes</a>
-        <a href="training.html" data-nav-key="training">Training</a>
-        <a href="legend.html" data-nav-key="legend">1992 Legend</a>
-        <a href="rivalry.html" data-nav-key="rivalry">Rivalry</a>
-        <a href="archive.html" data-nav-key="archive">Archive</a>
-        <a href="lab.html" data-nav-key="lab">Mission Lab</a>
-      </nav>
-
-      <div class="header-actions">
-        <button
-          class="hud-ctrl-btn"
-          id="lang-toggle-btn"
-          type="button"
-          aria-pressed="false"
-          aria-label="Toggle English and Japanese display mode"
-          title="Switch EN / JP display mode"
-        >
-          <span id="lang-toggle-label" data-lang-label>EN</span>
-        </button>
-        <button
-          class="hud-ctrl-btn"
-          id="hud-palette-btn"
-          type="button"
-          aria-label="Open telemetry command palette"
-          title="Command Palette (Ctrl+K / Cmd+K)"
-        >
-          <span>CMD</span>
-          <kbd>⌘K</kbd>
-        </button>
-        <button
-          class="sfx-toggle"
-          id="sfx-toggle"
-          type="button"
-          aria-pressed="false"
-          aria-label="Toggle synthetic UI sound effects"
-          title="Toggle Web Audio cyber sound effects"
-        >
-          <span class="sfx-dot" aria-hidden="true"></span>
-          <span id="sfx-label">SFX: OFF</span>
-        </button>
-        <a class="nav-pill" href="lab.html" aria-label="Open G00 1st. F infinity Pace Simulator">
-          <span class="pulse" aria-hidden="true"></span>
-          <span>RUN SIM</span>
-        </a>
-        <button
-          class="menu-toggle"
-          id="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-          aria-label="Open navigation menu"
-        >
-          <span class="menu-bars" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-          </span>
-        </button>
-      </div>
-    </div>
-
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
-      <div class="mobile-nav-inner">
-        <a href="index.html" data-nav-key="home" class="is-current" aria-current="page"><span class="nav-idx">00</span> Command Home</a>
-        <a href="dossier.html" data-nav-key="dossier"><span class="nav-idx">01</span> Character Dossier</a>
-        <a href="dossier.html#voice-deck" data-nav-key="voice-deck"><span class="nav-idx">01B</span> Voice &amp; Discography</a>
-        <a href="aptitudes.html" data-nav-key="aptitudes"><span class="nav-idx">02</span> Aptitudes & Skills</a>
-        <a href="training.html" data-nav-key="training"><span class="nav-idx">03</span> Tracen Training Guide</a>
-        <a href="legend.html" data-nav-key="legend"><span class="nav-idx">04</span> 1991–1992 Turf Legend</a>
-        <a href="rivalry.html" data-nav-key="rivalry"><span class="nav-idx">05</span> Kyoto Rivalry & Bonds</a>
-        <a href="archive.html" data-nav-key="archive"><span class="nav-idx">06</span> Visual Archive</a>
-        <a href="lab.html" data-nav-key="lab"><span class="nav-idx">07</span> Pace Sim, Terminal & Quiz</a>
-        <button class="mobile-sfx-btn" id="mobile-sfx-toggle" type="button" aria-pressed="false">
-          <span class="nav-idx">FX</span>
-          <span id="mobile-sfx-label">Cyber UI Audio: OFF</span>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <main id="main">
-    <!-- ==================== HERO ==================== -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-cyan" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-pink" aria-hidden="true"></div>
-
-      <div class="container hero-layout">
-        <div class="hero-copy">
-          <p class="eyebrow">
-            <span class="pulse" aria-hidden="true"></span>
-            <span>UNIT DESIGNATION: MB-19890425</span>
-            <span class="eyebrow-sep" aria-hidden="true">·</span>
-            <span class="jp eyebrow-jp">栗毛の超特急</span>
-          </p>
-          <h1 id="hero-title">
-            CHESTNUT<br>
-            SUPER <em>EXPRESS.</em>
-          </h1>
-          <p class="hero-intro">
-            Forged on the punishing slopes of Ritto and calibrated to run from the front without hesitation. Welcome to mission control for <strong>Mihono Bourbon</strong>, an AI assistant persona inspired by <em>Umamusume: Pretty Derby</em>'s beloved "Cyborg" prodigy and the real-life <strong>1992 Japanese Horse of the Year</strong> who turned sheer discipline into classic glory.
-          </p>
-
-          <blockquote class="hero-quote">
-            <p>“My name is Mihono Bourbon. My objective is to win the Triple Crown. Please refer to my specs for information regarding my capabilities.”</p>
-            <cite>— Unit Registration Log · VA: Ikumi Hasegawa (<span class="jp">長谷川育美</span>)</cite>
-          </blockquote>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="dossier.html">
-              <span>Inspect Unit Dossier</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-            <a class="btn btn-secondary" href="training.html">
-              <span>Training Blueprint</span>
-              <span aria-hidden="true">◎</span>
-            </a>
-            <a class="btn btn-secondary" href="lab.html">
-              <span>Launch Pace Sim</span>
-              <span aria-hidden="true">⚡</span>
-            </a>
+  <head>
+    <meta charset="utf-8" />
+    <title>Mihono Bourbon</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#bio">Skip to biography</a>
+    <main>
+      <section class="hero">
+        <div class="sun"></div>
+        <div class="kana" lang="ja">ミホノブルボン</div>
+        <img
+          src="assets/hero.webp"
+          width="744"
+          height="1070"
+          alt="Mihono Bourbon in her racing outfit, one hand held out"
+        />
+        <div class="name">
+          <h1>Mihono Bourbon</h1>
+          <p>Follows every order. Still suspects that thunder wants her tail.</p>
+        </div>
+      </section>
+      <section class="who" id="bio">
+        <div class="wrap">
+          <div>
+            <h2>People call her the Cyborg. She does have feelings.</h2>
+            <p class="lead">
+              Bourbon sees the world in numbers, and her face rarely gives anything away. She isn’t cold. She
+              trained so hard as a child that she rarely got to talk to people.
+            </p>
+            <dl>
+              <div>
+                <dt>Good at</dt>
+                <dd>Staring contests</dd>
+              </div>
+              <div>
+                <dt>Bad at</dt>
+                <dd>Appliances. Her family gave up on them after too many broke.</dd>
+              </div>
+              <div>
+                <dt>Phone wallpaper</dt>
+                <dd>None. It crashes when she tries to set one.</dd>
+              </div>
+              <div>
+                <dt>Ears</dt>
+                <dd>Hear an order even when she’s fast asleep</dd>
+              </div>
+              <div>
+                <dt>Thunder</dt>
+                <dd>Thanks to her father, she still thinks someone might steal her tail when it thunders.</dd>
+              </div>
+              <div>
+                <dt>Personal rule</dt>
+                <dd>Never forget that some things can’t be measured</dd>
+              </div>
+            </dl>
           </div>
+          <img
+            src="assets/uniform.webp"
+            width="520"
+            height="1274"
+            loading="lazy"
+            alt="Bourbon in the Tracen Academy uniform"
+          />
+        </div>
+      </section>
 
-          <dl class="hero-metrics" aria-label="Mihono Bourbon career highlights">
-            <div class="metric-item">
-              <dt>CAREER RECORD</dt>
-              <dd>7W <span>–</span> 1S</dd>
+      <section class="people">
+        <div class="wrap">
+          <h2>The people around her</h2>
+          <div class="friends">
+            <div class="rice">
+              <div>
+                <h3>Rice Shower</h3>
+                <p>Her best friend and rival. Rice wants to beat her. Bourbon sometimes helps her train.</p>
+              </div>
+              <img
+                src="assets/rice.webp"
+                width="281"
+                height="840"
+                loading="lazy"
+                alt="Rice Shower in her school uniform"
+              />
             </div>
-            <div class="metric-item">
-              <dt>G1 TITLES</dt>
-              <dd>3× <span>G1</span></dd>
+            <dl>
+              <div>
+                <dt>Nishino Flower</dt>
+                <dd>Her roommate.</dd>
+              </div>
+              <div>
+                <dt>Sakura Bakushin O</dt>
+                <dd>Her classmate. Calls Bourbon a rival in the Classics. They run different distances.</dd>
+              </div>
+              <div>
+                <dt>Smart Falcon</dt>
+                <dd>Leads the Runaway Sisters, the idol group Bourbon belongs to.</dd>
+              </div>
+              <div>
+                <dt>Manhattan Cafe</dt>
+                <dd>Climbs mountains with her.</dd>
+              </div>
+              <div>
+                <dt>Transcend</dt>
+                <dd>Tries to teach her how to use technology. So far, no luck.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <section class="run">
+        <div class="wrap">
+          <h2>He kept winning races people called too long</h2>
+          <p class="lead">
+            She’s named after a racehorse born on 25 April 1989. People took him for a sprinter. His trainer
+            kept entering him in longer races. Each bar shows the distance he ran.
+          </p>
+          <ol>
+            <li>
+              <div class="t">
+                <span><b>Debut</b>, Sep 1991</span><span>1,000 m. Won by 1¼ lengths</span>
+              </div>
+              <div class="track"><div class="bar" style="width: 32.333%"></div></div>
+            </li>
+            <li>
+              <div class="t">
+                <span><b>Allowance race</b>, Nov 1991</span><span>1,600 m. Won by 6</span>
+              </div>
+              <div class="track"><div class="bar" style="width: 51.733%"></div></div>
+            </li>
+            <li>
+              <div class="t">
+                <span><b>Asahi Hai Sansai Stakes</b>, Dec 1991</span><span>1,600 m. Won by a nose</span>
+              </div>
+              <div class="track"><div class="bar" style="width: 51.733%"></div></div>
+            </li>
+            <li>
+              <div class="t">
+                <span><b>Spring Stakes</b>, Mar 1992</span><span>1,800 m. Won by 7</span>
+              </div>
+              <div class="track"><div class="bar" style="width: 58.2%"></div></div>
+            </li>
+            <li>
+              <div class="t">
+                <span><b>Satsuki Sho</b>, Apr 1992</span><span>2,000 m. Won by 2½</span>
+              </div>
+              <div class="track"><div class="bar" style="width: 64.667%"></div></div>
+            </li>
+            <li>
+              <div class="t">
+                <span><b>Tokyo Yushun, the Derby</b>, May 1992</span><span>2,400 m. Won by 4</span>
+              </div>
+              <div class="track"><div class="bar" style="width: 77.6%"></div></div>
+            </li>
+            <li>
+              <div class="t">
+                <span><b>Kyoto Shimbun Hai</b>, Oct 1992</span><span>2,200 m. Won by 1½, in record time</span>
+              </div>
+              <div class="track"><div class="bar" style="width: 71.133%"></div></div>
+            </li>
+            <li class="last">
+              <div class="t">
+                <span><b>Kikuka Sho</b>, Nov 1992</span><span>3,000 m. 2nd. Rice Shower won by 1¼</span>
+              </div>
+              <div class="track"><div class="bar" style="width: 97%"></div></div>
+            </li>
+          </ol>
+          <p class="note">
+            The last two dots show finishing order. The gap isn’t to scale. Rice Shower is in blue.
+          </p>
+          <div class="stories">
+            <div>
+              <h3>His first race</h3>
+              <p>At the third corner he was tenth of thirteen. With 50 metres left, he took the lead.</p>
             </div>
-            <div class="metric-item">
-              <dt>STRATEGY</dt>
-              <dd>FRONT <span>A</span></dd>
+            <div>
+              <h3>His mother</h3>
+              <p>
+                The farm planned to put Katsumi Echo down. The breeder’s wife objected, and the farm waited a
+                season. Then her son started winning. They kept her.
+              </p>
             </div>
-            <div class="metric-item">
-              <dt>JRA HONOR</dt>
-              <dd>1992 <span>HOTY</span></dd>
+            <div>
+              <h3>His last race</h3>
+              <p>
+                Why run a sprinter in the Kikuka Sho? His trainer, Tameo Toyama, put it down to “human greed”
+                (our translation from Japanese).
+              </p>
+            </div>
+          </div>
+          <p class="end">
+            Injuries to his right hind leg kept him from racing again. Toyama died in May 1993. Bourbon died
+            on 22 February 2017, two months before his 28th birthday.
+          </p>
+        </div>
+      </section>
+      <section class="stare" hidden>
+        <div class="wrap">
+          <div class="txt">
+            <h2>Staring contest</h2>
+            <p>
+              Press start, then keep still. Moving the pointer, scrolling, touching the screen or pressing a
+              key counts as looking away.
+            </p>
+            <p class="clock">0.0 s</p>
+            <button type="button">Start</button>
+            <p class="result" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <img
+            src="assets/face.webp"
+            width="690"
+            height="438"
+            loading="lazy"
+            alt="Bourbon in her Starting Future outfit, looking straight at you"
+          />
+        </div>
+      </section>
+      <section class="media">
+        <div class="wrap">
+          <h2>Watch, read, listen</h2>
+          <dl>
+            <div>
+              <dt>Watch</dt>
+              <dd>
+                Rice Shower’s story in Season 2,
+                <a href="https://anime-umamusume.jp/archive/2nd/story/id_07.html">episode 7</a> and
+                <a href="https://anime-umamusume.jp/archive/2nd/story/id_08.html">episode 8</a>. Listen for
+                Bourbon in the
+                <a
+                  href="https://umamusume.lantis.jp/discography/animation-derby-season-3-vol-3-original-sound-track/"
+                  >Season 3 ending song for episode 13</a
+                >. She also sings in <a href="https://umamusume.jp/contents/anime/umayon/"><i>Umayon</i></a
+                >.
+              </dd>
+            </div>
+            <div>
+              <dt>Read</dt>
+              <dd>
+                <a href="https://umamusume.jp/contents/game/mainstory/part1/">Main Story, Part 1, Chapter 2</a
+                >. Rice Shower joins Team Sirius. She wants to beat Bourbon.
+              </dd>
+            </div>
+            <div>
+              <dt>Listen</dt>
+              <dd>
+                <a href="https://umamusume.lantis.jp/discography/winning-live-26/">Absolute Faith</a> (solo),
+                <a href="https://umamusume.lantis.jp/discography/winning-live-02/">Never Looking Back</a> and
+                <a href="https://umamusume.lantis.jp/discography/ミニアルバム/">Nigekiri! Fallin’ Love</a>.
+              </dd>
             </div>
           </dl>
         </div>
-
-        <div class="hero-showcase">
-          <div class="showcase-stage" data-theme="racewear" id="hero-stage">
-            <div class="orbit orbit-outer" aria-hidden="true"></div>
-            <div class="orbit orbit-inner" aria-hidden="true"></div>
-
-            <div class="unit-card" id="hero-unit-card">
-              <div class="unit-card-top">
-                <span id="card-unit-code">MB-19890425</span>
-                <span class="unit-card-tag" id="card-unit-rarity">3★ RACEWEAR</span>
-              </div>
-
-              <div class="unit-viewport is-cutout" id="card-viewport">
-                <span class="scan-lines" aria-hidden="true"></span>
-                <img
-                  id="hero-portrait"
-                  src="assets/gallery/bourbon-racewear.webp"
-                  srcset="assets/gallery/bourbon-racewear-320w.webp 320w, assets/gallery/bourbon-racewear.webp 512w"
-                  sizes="(max-width: 600px) 280px, 340px"
-                  alt="Mihono Bourbon in her signature cybernetic white, magenta, and cyan racewear"
-                  width="512"
-                  height="512"
-                  decoding="async"
-                  fetchpriority="high"
-                >
-                <span class="viewport-spark" aria-hidden="true">✦</span>
-              </div>
-
-              <div class="unit-card-bottom">
-                <div>
-                  <strong id="card-unit-name">MIHONO BOURBON</strong>
-                  <small id="card-unit-skill">SKILL: G00 1st. F∞;</small>
-                </div>
-                <span class="unit-status">
-                  <i aria-hidden="true"></i>
-                  <span id="card-unit-status">ONLINE</span>
-                </span>
-              </div>
-            </div>
-
-            <div class="hud-chips" id="hero-hud-chips" aria-hidden="true">
-              <div class="hud-chip chip-top-right">
-                <span>STAMINA</span>
-                <strong>+20%</strong>
-              </div>
-              <div class="hud-chip chip-bottom-left">
-                <span>POWER</span>
-                <strong>+10%</strong>
-              </div>
-            </div>
-          </div>
-
-          <div class="outfit-switcher" role="tablist" aria-label="Switch Mihono Bourbon hero outfit">
-            <button
-              class="switcher-btn is-active"
-              type="button"
-              role="tab"
-              aria-selected="true"
-              data-outfit="racewear"
-            >
-              <span class="switcher-dot dot-cyan" aria-hidden="true"></span>
-              MB-19890425
-            </button>
-            <button
-              class="switcher-btn"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-outfit="valentine"
-            >
-              <span class="switcher-dot dot-gold" aria-hidden="true"></span>
-              CODE: ICING
-            </button>
-            <button
-              class="switcher-btn"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-outfit="overdrive"
-            >
-              <span class="switcher-dot dot-pink" aria-hidden="true"></span>
-              OVERDRIVE SSR
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== LIVE TELEMETRY & SHRINE RIBBON ==================== -->
-    <section class="telemetry-ribbon" aria-label="Live Mihono Bourbon telemetry">
-      <div class="container ribbon-inner">
-        <div class="ribbon-block">
-          <span class="ribbon-kicker">BIRTHDAY COUNTDOWN // APR 25</span>
-          <strong class="ribbon-val" id="bday-countdown">CALCULATING…</strong>
-        </div>
-
-        <div class="ribbon-divider" aria-hidden="true"></div>
-
-        <div class="ribbon-block">
-          <span class="ribbon-kicker">TAIL TELEMETRY // MOOD SENSOR</span>
-          <strong class="ribbon-val" id="tail-mood">STEADY CADENCE (CALM)</strong>
-        </div>
-
-        <div class="ribbon-divider" aria-hidden="true"></div>
-
-        <div class="ribbon-salute">
-          <button class="salute-btn" id="salute-btn" type="button">
-            <span>Salute Bourbon</span>
-            <strong id="salute-count">0</strong>
-          </button>
-          <span class="salute-reply" id="salute-reply" aria-live="polite">Awaiting Master encouragement…</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== ARCHIVE SECTOR DIRECTORY ==================== -->
-    <section class="section" id="sectors" aria-labelledby="sectors-title">
-      <div class="container">
-        <div class="section-head reveal">
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <h2>Sources and credits</h2>
+        <dl>
           <div>
-            <p class="eyebrow">ARCHIVE DIRECTORY // 07 DEDICATED SECTORS</p>
-            <h2 id="sectors-title">Explore every file.<br><em>Command the archive.</em></h2>
+            <dt>Characters and art</dt>
+            <dd>
+              <a href="https://umamusume.jp/character/mihonobourbon/">Mihono Bourbon</a> and
+              <a href="https://umamusume.jp/character/riceshower/">Rice Shower</a> by Cygames,
+              <a href="https://gametora.com/umamusume/characters/mihono-bourbon">GameTora</a>,
+              <a href="https://umamusu.wiki/Mihono_Bourbon">Umamusume Wiki</a>
+            </dd>
           </div>
-          <p class="section-lead">
-            Navigate straight to any sector of <strong>Unit MB-19890425</strong>'s telemetry database — or press <strong>⌘K / Ctrl+K</strong> anywhere to jump instantly between modules and switch HUD themes.
-          </p>
-        </div>
-
-        <div class="sector-grid">
-          <a class="sector-card reveal" href="dossier.html">
-            <div class="sector-card-top">
-              <span class="sector-idx">SECTOR 01</span>
-              <span class="sector-jp jp">プロフィール＆ボイス</span>
-            </div>
-            <h3>Character Dossier &amp; Voice Deck</h3>
-            <p>Tracen Academy specifications, psychological telemetry, 12 verified fun facts, beloved Cyborg quirks, character songs, and a 10-quote JP/EN voice log deck.</p>
-            <div class="sector-tags">
-              <span>Registry Specs</span>
-              <span>12 Fun Facts</span>
-              <span>Voice &amp; Discography</span>
-            </div>
-            <span class="sector-cta">Open Dossier <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="sector-card reveal" href="aptitudes.html">
-            <div class="sector-card-top">
-              <span class="sector-idx">SECTOR 02</span>
-              <span class="sector-jp jp">適性・スキル・サポカ</span>
-            </div>
-            <h3>Aptitudes &amp; Support Cards</h3>
-            <p>Full Front-Runner aptitude matrix, dual-spec growth radar (+20% STA / +10% POW &amp; CODE: ICING +10% SPD / STA / POW), unique skill breakdowns, and SSR support event cheat-sheets.</p>
-            <div class="sector-tags">
-              <span>G00 1st. F∞;</span>
-              <span>Operation Cacao</span>
-              <span>Support Inspector</span>
-            </div>
-            <span class="sector-cta">Inspect Loadout <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="sector-card reveal" href="training.html">
-            <div class="sector-card-top">
-              <span class="sector-idx">SECTOR 03</span>
-              <span class="sector-jp jp">育成プロトコル＆計算機</span>
-            </div>
-            <h3>Training &amp; Stamina Calc</h3>
-            <p>Grand Masters &amp; URA Finals build presets, 9-objective career roadmap, secret Triple Crown event guide, and live HP survival calculator.</p>
-            <div class="sector-tags">
-              <span>Build Blueprints</span>
-              <span>Triple Crown Event</span>
-              <span>Stamina Calculator</span>
-            </div>
-            <span class="sector-cta">Calibrate Build <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="sector-card reveal" href="legend.html">
-            <div class="sector-card-top">
-              <span class="sector-idx">SECTOR 04</span>
-              <span class="sector-jp jp">1992年の軌跡＆血統</span>
-            </div>
-            <h3>1991–1992 Turf Legend</h3>
-            <p>The real-life 7W–1S thoroughbred chronicle, Ritto 800m uphill slope telemetry, and interactive 3-generation pedigree &amp; legacy tree.</p>
-            <div class="sector-tags">
-              <span>8-Race Chronicle</span>
-              <span>Ritto Slope +32m</span>
-              <span>Pedigree Tree</span>
-            </div>
-            <span class="sector-cta">Review History <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="sector-card reveal" href="rivalry.html">
-            <div class="sector-card-top">
-              <span class="sector-idx">SECTOR 05</span>
-              <span class="sector-jp jp">京都の宿敵と絆</span>
-            </div>
-            <h3>Kyoto Rivalry &amp; Bonds</h3>
-            <p>The iconic 1992 Kikuka Sho duel with Rice Shower, Tracen Academy companions, and dual-layer SVG rival radar &amp; pace curve comparison.</p>
-            <div class="sector-tags">
-              <span>Rice Shower Arc</span>
-              <span>Tracen Bonds</span>
-              <span>Rival Visualizer</span>
-            </div>
-            <span class="sector-cta">Analyze Matchups <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="sector-card reveal" href="archive.html">
-            <div class="sector-card-top">
-              <span class="sector-idx">SECTOR 06</span>
-              <span class="sector-jp jp">ビジュアル＆壁紙スタジオ</span>
-            </div>
-            <h3>Visual Archive &amp; Studio</h3>
-            <p>Filterable 7-frame racewear &amp; SSR art gallery with fullscreen zoom/swipe lightbox, plus a custom desktop/banner/mobile PNG wallpaper studio.</p>
-            <div class="sector-tags">
-              <span>7-Frame Lightbox</span>
-              <span>Wallpaper Studio</span>
-              <span>PNG Exporter</span>
-            </div>
-            <span class="sector-cta">Enter Archive <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="sector-card is-featured reveal" href="lab.html">
-            <div>
-              <div class="sector-card-top" style="margin-bottom: 12px;">
-                <span class="sector-idx">SECTOR 07 // INTERACTIVE TELEMETRY SUITE</span>
-                <span class="sector-jp jp">ミッションラボ＆ミニゲーム</span>
-              </div>
-              <h3 style="margin-bottom: 10px;">Interactive Mission Lab</h3>
-              <p style="margin-bottom: 14px;">Put Unit MB-19890425 through live simulations, command-line directives, lore certification with a downloadable Trainer ID card, and three original cyber-telemetry mini-games.</p>
-              <span class="sector-cta">Launch Mission Lab <span aria-hidden="true">⚡ →</span></span>
-            </div>
-            <div class="sector-featured-modules" aria-hidden="true">
-              <div class="sector-mini-tile">
-                <span>SIMULATOR</span>
-                <strong>Pace Sim v2.0 &amp; Terminal</strong>
-              </div>
-              <div class="sector-mini-tile">
-                <span>CERTIFICATION</span>
-                <strong>Lore Exam &amp; Trainer ID PNG</strong>
-              </div>
-              <div class="sector-mini-tile">
-                <span>REFLEX &amp; SLOPE</span>
-                <strong>Gate Launch &amp; Ritto 800m Drill</strong>
-              </div>
-              <div class="sector-mini-tile">
-                <span>ARCADE DEFENSE</span>
-                <strong>Appliance Containment</strong>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VERIFIED FUN FACTS SPOTLIGHT ==================== -->
-    <section class="section section-alt" id="fun-facts-home" aria-labelledby="fun-facts-home-title">
-      <div class="container">
-        <div class="section-head reveal">
           <div>
-            <p class="eyebrow">VERIFIED TRIVIA // FACT-CHECKED SPOTLIGHT</p>
-            <h2 id="fun-facts-home-title">Did you know?<br><em>Double-checked Bourbon facts.</em></h2>
+            <dt>Horse</dt>
+            <dd>
+              <a href="https://www.jra.go.jp/gallery/3minmeiba/horse34/">Japan Racing Association</a>,
+              <a href="https://jra-van.jp/fun/memorial/1989103049.html">JRA-VAN</a>,
+              <a href="https://ja.wikipedia.org/wiki/ミホノブルボン">Japanese Wikipedia</a>,
+              <a href="https://umamusu.wiki/IRL:Mihono_Bourbon">Umamusume Wiki</a>
+            </dd>
           </div>
-          <p class="section-lead">
-            Verified stories from both the real-life <strong>1992 Japanese Horse of the Year</strong> and <em>Umamusume: Pretty Derby</em>'s cybernetic front-runner. Shuffle below or browse the full 12-entry archive in the Dossier.
-          </p>
-        </div>
-
-        <div id="fun-facts-spotlight-root" class="reveal"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <a class="wordmark" href="#top">
-          <span class="crest" aria-hidden="true">MB</span>
-          <span class="wordmark-text">
-            <strong>MIHONO BOURBON</strong>
-            <small>UNIT MB-19890425 · AI ASSISTANT</small>
-          </span>
-        </a>
-        <p class="footer-disclaimer">
-          Unofficial fan tribute celebrating Mihono Bourbon of <em>Umamusume: Pretty Derby</em> (© Cygames, Inc.) and the legendary JRA racehorse Mihono Bourbon (1989–2017).
+          <div>
+            <dt>Anime and game</dt>
+            <dd>
+              <a href="https://anime-umamusume.jp/archive/2nd/story/id_07.html">Season 2, episode 7</a>,
+              <a href="https://anime-umamusume.jp/archive/2nd/story/id_08.html">episode 8</a>,
+              <a href="https://umamusume.jp/contents/anime/umayon/">Umayon</a>,
+              <a href="https://umamusume.jp/contents/game/mainstory/part1/">Main Story</a>
+            </dd>
+          </div>
+          <div>
+            <dt>Music</dt>
+            <dd>
+              <a
+                href="https://umamusume.lantis.jp/discography/animation-derby-season-3-vol-3-original-sound-track/"
+                >Season 3 soundtrack</a
+              >, <a href="https://umamusume.lantis.jp/discography/ミニアルバム/">Umayon mini album</a>,
+              <a href="https://umamusume.lantis.jp/discography/winning-live-26/">Winning Live 26</a>,
+              <a href="https://umamusume.lantis.jp/discography/winning-live-02/">Winning Live 02</a>
+            </dd>
+          </div>
+        </dl>
+        <p>
+          <i>Umamusume: Pretty Derby</i> © Cygames, Inc. An unofficial fan site, not for profit.
+          <a href="https://umamusume.com/fan-createdguide/">Fan work guidelines</a>.
         </p>
       </div>
-
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="dossier.html">Dossier</a>
-        <a href="aptitudes.html">Aptitudes</a>
-        <a href="training.html">Training</a>
-        <a href="legend.html">1992 Legend</a>
-        <a href="rivalry.html">Rivalry</a>
-        <a href="archive.html">Archive</a>
-        <a href="lab.html">Mission Lab</a>
-        <a href="https://github.com/mihono-broken/mihono-bourbon" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </div>
-
-      <div class="footer-meta">
-        <span>STATUS: FRONT RUNNER · PACE LOCKED</span>
-        <span>Built for Master <span class="pink" aria-hidden="true">♥</span></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="dist/core.min.js?v=5" defer></script>
-  <script src="dist/page-home.min.js?v=2" defer></script>
-</body>
+    </footer>
+  </body>
 </html>
