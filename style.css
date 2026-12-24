@@ -1019,7 +1019,8 @@ main {
 }
 .crashed button {
   margin-top: 24px;
-  border: 2px solid white;
+  border: 4px solid white;
+  border-radius: 0;
   background: transparent;
   color: white;
 }
