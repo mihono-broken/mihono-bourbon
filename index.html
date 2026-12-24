@@ -20,7 +20,7 @@
     <link rel="preload" href="assets/mplus1.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <script defer src="site.js"></script>
-    <script type="speculationrules">{ "prefetch": [{ "where": { "selector_matches": "nav a" }, "eagerness": "moderate" }] }</script>
+    <script type="speculationrules">{ "prerender": [{ "where": { "and": [{ "href_matches": "/*" }, { "selector_matches": "header a" }] }, "eagerness": "moderate" }], "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }</script>
   </head>
   <body>
     <a class="skip" href="#bio">Skip to biography</a>
@@ -38,13 +38,13 @@
     <main>
       <section class="hero">
         <div class="sun"></div>
-        <img
+        <picture><source type="image/avif" srcset="assets/hero-racing-820.avif 820w, assets/hero-racing.avif 1140w" sizes="(max-width: 620px) min(103vw, 485px), min(60vw, 832px)" /><img class="art"
           src="assets/hero-racing.webp"
           fetchpriority="high"
           width="1140"
           height="1070"
           alt="Mihono Bourbon in her racing outfit, one hand held out"
-        />
+        /></picture>
         <div class="name">
           <p class="kana" lang="ja">ミホノブルボン</p>
           <h1>Mihono<br />Bourbon</h1>
@@ -81,13 +81,13 @@
 
         <div class="wrap">
           <h2>She wants to win the Triple Crown.</h2>
-          <img
+          <picture><source type="image/avif" srcset="assets/uniform.avif" /><img class="uniform"
             src="assets/uniform.webp"
             width="520"
             height="1274"
             loading="lazy"
             alt="Bourbon in the Tracen Academy uniform"
-          />
+          /></picture>
           <p>
             That means three races in one year, over 2,000, 2,400 and 3,000 metres. In
             <i>Umamusume: Pretty Derby</i>, people think Mihono Bourbon is a sprinter and doubt
@@ -159,25 +159,25 @@
             <button type="button">Start</button>
             <p class="result" aria-live="polite" aria-atomic="true"></p>
           </div>
-          <img
+          <picture><source type="image/avif" srcset="assets/face.avif" /><img loading="lazy"
             src="assets/face.webp"
             width="707"
             height="438"
             alt="Bourbon in her Starting Future outfit, looking straight at you"
-          />
+          /></picture>
         </div>
       </section>
       <section class="people" id="rice">
         <div class="wrap">
           <div class="rice">
             <h2>Rice Shower</h2>
-            <img
+            <picture><source type="image/avif" srcset="assets/rice.avif" /><img class="portrait"
               src="assets/rice.webp"
               width="400"
               height="1197"
               loading="lazy"
               alt="Rice Shower in her school uniform"
-            />
+            /></picture>
             <p>
               Bourbon’s best friend is the one who beats her in the last race of the Triple Crown.
             </p>
@@ -326,13 +326,13 @@
           </div>
           <h3>Support cards</h3>
           <ul>
-            <li><span class="tags"><img src="assets/rarity-r.webp" width="88" height="36" alt="R" title="R" /> <img src="assets/type-power.webp" width="70" height="70" alt="Power" title="Power" /></span><img src="assets/card-academy.webp" width="600" height="800" loading="lazy" alt="Bourbon in her school uniform, reaching out in a gym" />Tracen Academy</li>
-            <li><span class="tags"><img src="assets/rarity-sr.webp" width="88" height="36" alt="SR" title="SR" /> <img src="assets/type-power.webp" width="70" height="70" alt="Power" title="Power" /></span><img src="assets/card-pal.webp" width="600" height="800" loading="lazy" alt="Bourbon lifting a barbell and watching herself in the gym mirror" />Pal-Assisted Training</li>
-            <li><span class="tags"><img src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img src="assets/type-stamina.webp" width="70" height="70" alt="Stamina" title="Stamina" /></span><img src="assets/card-fugue.webp" width="600" height="800" loading="lazy" alt="Bourbon and Rice Shower in evening dresses, sitting together on a sofa" />Fugue of Fortune</li>
-            <li><span class="tags"><img src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img src="assets/type-wit.webp" width="70" height="70" alt="Wit" title="Wit" /></span><img src="assets/card-halloween.webp" width="600" height="800" loading="lazy" alt="Bourbon in a hooded ghost costume with a pumpkin hat" />The Ghost Finds Halloween Magic</li>
-            <li><span class="tags"><img src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img src="assets/type-speed.webp" width="70" height="70" alt="Speed" title="Speed" /></span><img src="assets/card-party.webp" width="600" height="800" loading="lazy" alt="Bourbon at a party with six friends, around balloons that read 1.5" />U &amp; Me</li>
-            <li><span class="tags"><img src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img src="assets/type-wit.webp" width="70" height="70" alt="Wit" title="Wit" /></span><img src="assets/card-picnic.webp" width="600" height="800" loading="lazy" alt="Bourbon eating a rice ball at a picnic with Sakura Bakushin O" />Mission: Nourishing the Soul</li>
-            <li><span class="tags"><img src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img src="assets/type-power.webp" width="70" height="70" alt="Power" title="Power" /></span><img src="assets/card-spirit.webp" width="600" height="800" loading="lazy" alt="Bourbon at night, surrounded by blue flames" /><span lang="ja">無機の闘志</span></li>
+            <li><span class="tags"><img src="assets/rarity-r.webp" width="88" height="36" alt="R" title="R" /> <img src="assets/type-power.webp" width="70" height="70" alt="Power" title="Power" /></span><picture><source type="image/avif" srcset="assets/card-academy-360.avif 360w, assets/card-academy.avif 600w" sizes="(max-width: 760px) 45vw, 250px" /><img src="assets/card-academy.webp" width="600" height="800" loading="lazy" alt="Bourbon in her school uniform, reaching out in a gym" /></picture>Tracen Academy</li>
+            <li><span class="tags"><img src="assets/rarity-sr.webp" width="88" height="36" alt="SR" title="SR" /> <img src="assets/type-power.webp" width="70" height="70" alt="Power" title="Power" /></span><picture><source type="image/avif" srcset="assets/card-pal-360.avif 360w, assets/card-pal.avif 600w" sizes="(max-width: 760px) 45vw, 250px" /><img src="assets/card-pal.webp" width="600" height="800" loading="lazy" alt="Bourbon lifting a barbell and watching herself in the gym mirror" /></picture>Pal-Assisted Training</li>
+            <li><span class="tags"><img src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img src="assets/type-stamina.webp" width="70" height="70" alt="Stamina" title="Stamina" /></span><picture><source type="image/avif" srcset="assets/card-fugue-360.avif 360w, assets/card-fugue.avif 600w" sizes="(max-width: 760px) 45vw, 250px" /><img src="assets/card-fugue.webp" width="600" height="800" loading="lazy" alt="Bourbon and Rice Shower in evening dresses, sitting together on a sofa" /></picture>Fugue of Fortune</li>
+            <li><span class="tags"><img src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img src="assets/type-wit.webp" width="70" height="70" alt="Wit" title="Wit" /></span><picture><source type="image/avif" srcset="assets/card-halloween-360.avif 360w, assets/card-halloween.avif 600w" sizes="(max-width: 760px) 45vw, 250px" /><img src="assets/card-halloween.webp" width="600" height="800" loading="lazy" alt="Bourbon in a hooded ghost costume with a pumpkin hat" /></picture>The Ghost Finds Halloween Magic</li>
+            <li><span class="tags"><img src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img src="assets/type-speed.webp" width="70" height="70" alt="Speed" title="Speed" /></span><picture><source type="image/avif" srcset="assets/card-party-360.avif 360w, assets/card-party.avif 600w" sizes="(max-width: 760px) 45vw, 250px" /><img src="assets/card-party.webp" width="600" height="800" loading="lazy" alt="Bourbon at a party with six friends, around balloons that read 1.5" /></picture>U &amp; Me</li>
+            <li><span class="tags"><img src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img src="assets/type-wit.webp" width="70" height="70" alt="Wit" title="Wit" /></span><picture><source type="image/avif" srcset="assets/card-picnic-360.avif 360w, assets/card-picnic.avif 600w" sizes="(max-width: 760px) 45vw, 250px" /><img src="assets/card-picnic.webp" width="600" height="800" loading="lazy" alt="Bourbon eating a rice ball at a picnic with Sakura Bakushin O" /></picture>Mission: Nourishing the Soul</li>
+            <li><span class="tags"><img src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img src="assets/type-power.webp" width="70" height="70" alt="Power" title="Power" /></span><picture><source type="image/avif" srcset="assets/card-spirit-360.avif 360w, assets/card-spirit.avif 600w" sizes="(max-width: 760px) 45vw, 250px" /><img src="assets/card-spirit.webp" width="600" height="800" loading="lazy" alt="Bourbon at night, surrounded by blue flames" /></picture><span lang="ja">無機の闘志</span></li>
           </ul>
           <p><a href="gallery.html#fugue">Look through the cards in the gallery</a>.</p>
         </div>
@@ -424,8 +424,8 @@
       </div>
     </footer>
     <div class="chase" aria-hidden="true" hidden>
-      <img class="b" src="assets/chibi-racing.webp" width="64" height="64" alt="" />
-      <img class="r" src="assets/chibi-rice.webp" width="64" height="64" alt="" />
+      <img class="b" src="assets/chibi-racing-s.webp" width="64" height="64" loading="lazy" alt="" />
+      <img class="r" src="assets/chibi-rice-s.webp" width="64" height="64" loading="lazy" alt="" />
     </div>
     <div class="flash" aria-hidden="true"></div>
     <div class="crashed" role="status"></div>

@@ -95,22 +95,26 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
 }
 
 // Change her outfit in the hero.
-const hero = document.querySelector(".hero > img");
+let hero = document.querySelector(".hero .art");
 const outfits = document.querySelector(".outfits");
 outfits.addEventListener("click", async (event) => {
   const pick = event.target.closest("button");
   if (!pick || pick.getAttribute("aria-pressed") === "true") return;
   for (const other of outfits.children) other.setAttribute("aria-pressed", String(other === pick));
-  const next = new Image();
-  next.src = "assets/hero-" + pick.dataset.art + ".webp";
-  await next.decode().catch(() => {});
+  // Load the next picture in full before showing it.
+  const art = "assets/hero-" + pick.dataset.art;
+  const picture = hero.parentElement;
+  const next = picture.cloneNode(true);
+  const [source, img] = next.children;
+  source.srcset = art + "-820.avif 820w, " + art + ".avif 1140w";
+  img.src = art + ".webp";
+  img.alt = pick.dataset.alt;
+  img.classList.add("in");
+  await img.decode().catch(() => {});
   // A later pick may have finished loading first.
   if (pick.getAttribute("aria-pressed") !== "true") return;
-  hero.classList.remove("in");
-  hero.src = next.src;
-  hero.alt = pick.dataset.alt;
-  void hero.offsetWidth;
-  hero.classList.add("in");
+  hero.parentElement.replaceWith(next);
+  hero = img;
   play(sun, "pulse");
 });
 outfits.hidden = false;
@@ -162,7 +166,7 @@ order.addEventListener("click", () => {
 });
 
 const thunder = document.querySelector(".thunder");
-const uniform = document.querySelector(".who .wrap > img");
+const uniform = document.querySelector(".who .uniform");
 thunder.addEventListener("click", () => {
   play(document.querySelector(".flash"), "on");
   play(uniform, "startle");
@@ -202,8 +206,8 @@ if (!calm.matches) {
     if (caught !== chase.classList.contains("caught")) {
       chase.classList.toggle("caught", caught);
       const mood = caught ? "-happy" : "";
-      bourbon.src = "assets/chibi-racing" + mood + ".webp";
-      rice.src = "assets/chibi-rice" + mood + ".webp";
+      bourbon.src = "assets/chibi-racing" + mood + "-s.webp";
+      rice.src = "assets/chibi-rice" + mood + "-s.webp";
     }
     chase.classList.add("running");
     clearTimeout(resting);

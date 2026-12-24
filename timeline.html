@@ -14,10 +14,11 @@
     <meta property="og:image" content="https://mihono-broken.github.io/mihono-bourbon/assets/preview.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/mplus1.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="timeline.css" />
     <script type="module" src="timeline.js"></script>
-    <script type="speculationrules">{ "prefetch": [{ "where": { "selector_matches": "nav a" }, "eagerness": "moderate" }] }</script>
+    <script type="speculationrules">{ "prerender": [{ "where": { "and": [{ "href_matches": "/*" }, { "selector_matches": "header a" }] }, "eagerness": "moderate" }], "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }</script>
   </head>
   <body class="dark">
     <a class="skip" href="#main">Skip to timeline</a>
@@ -42,7 +43,7 @@
             <button aria-pressed="false">Him</button>
             <button aria-pressed="false">Her</button>
           </div>
-          <div class="portrait"><div class="sun"></div><img src="assets/hero-racing.webp" width="1140" height="1070" alt="Bourbon reaching out in her racing outfit" /></div>
+          <div class="portrait"><div class="sun"></div><picture><source type="image/avif" srcset="assets/hero-racing-480.avif 480w, assets/hero-racing-820.avif 820w" sizes="(max-width: 760px) 130px, 380px" /><img src="assets/hero-racing.webp" width="1140" height="1070" alt="Bourbon reaching out in her racing outfit" /></picture></div>
         </div>
         <div class="lives">
           <section class="him">

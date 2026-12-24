@@ -14,10 +14,12 @@
     <meta property="og:image" content="https://mihono-broken.github.io/mihono-bourbon/assets/preview-races.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/mplus1.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="races.css" />
+    <link rel="modulepreload" href="race-model.js" />
     <script type="module" src="races.js"></script>
-    <script type="speculationrules">{ "prefetch": [{ "where": { "selector_matches": "nav a" }, "eagerness": "moderate" }] }</script>
+    <script type="speculationrules">{ "prerender": [{ "where": { "and": [{ "href_matches": "/*" }, { "selector_matches": "header a" }] }, "eagerness": "moderate" }], "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }</script>
   </head>
   <body class="dark">
     <a class="skip" href="#main">Skip to races</a>

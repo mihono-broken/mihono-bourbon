@@ -96,3 +96,10 @@ The first and third corners start the bends. The second and fourth are halfway r
 - **Full screen** and keyboard control (Space, arrow keys), a `404.html`, link previews for each page and prefetching between pages.
 - Test 3D in headless Chromium with `--enable-unsafe-swiftshader --use-angle=swiftshader`. Without them the page shows the flat fallback.
 - **The horse** (`horse.html`): his background as a long read with numbered references, a family tree, the slope in real time, the five meetings with Rice Shower and a race-by-race chart. Sound was tried on the race page and removed at the owner’s request.
+
+## Speed
+- Budget: on a phone with slow 4G (1.6 Mbps, 150 ms, 4x slower CPU), every page paints within a second and its main picture within 1.5 seconds.
+- Pictures are AVIF with a WebP fallback in `<picture>`, sized for where they're shown. `picture` is `display: contents` and `source` is `display: none`, or `source` becomes a grid item.
+- The font is split: everyday characters in `mplus1.woff2` (preloaded), kanji in `mplus1-kanji.woff2`. Weights 400 to 900 only. Subset from visible text, not from code.
+- `scripts/optimize.mjs` runs in the deploy only. Compare the live site with its output, not with the source.
+- Links in the header prerender on hover or touch.

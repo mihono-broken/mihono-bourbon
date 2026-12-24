@@ -8,7 +8,7 @@ The optional staring contest brings Bourbon into view before timing starts. Pres
 
 [Races](races.html) uses WebGL2 or a flat canvas to replay the race model. Run `node --test` on Node 22 to check the eight results and interpolation. [Timeline](timeline.html) links to each source. [Gallery](gallery.html) uses local thumbnails and supports links such as `gallery.html#fugue`. See the [page designs and course notes](docs/design/more-pages.md).
 
-The Pages workflow stages the four pages, their scripts and styles, `race-model.js`, `sw.js` and `assets/`. The service worker removes old archive caches and unregisters itself. The [design notes](docs/design/site-redesign.md) and original mockup stay out of the published files.
+The Pages workflow stages the four pages, their scripts and styles, `race-model.js`, `sw.js` and `assets/`. The deploy also runs `scripts/optimize.mjs`, which inlines each page’s styles, versions the scripts and switches on the service worker. The source files work without it, so there’s still no build step while editing. The service worker keeps pictures, fonts and scripts on the visitor’s device; pages always come from the network first. The [design notes](docs/design/site-redesign.md) and original mockup stay out of the published files.
 
 ## Credits
 

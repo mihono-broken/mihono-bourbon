@@ -14,10 +14,11 @@
     <meta property="og:image" content="https://mihono-broken.github.io/mihono-bourbon/assets/preview-races.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/mplus1.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="horse.css" />
     <script type="module" src="horse.js"></script>
-    <script type="speculationrules">{ "prefetch": [{ "where": { "selector_matches": "nav a" }, "eagerness": "moderate" }] }</script>
+    <script type="speculationrules">{ "prerender": [{ "where": { "and": [{ "href_matches": "/*" }, { "selector_matches": "header a" }] }, "eagerness": "moderate" }], "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }</script>
   </head>
   <body>
     <a class="skip" href="#story">Skip to the story</a>
@@ -87,7 +88,7 @@
           </div>
           <div class="hill">
             <svg viewBox="0 0 600 300" role="img" aria-label="A slope rising from left to right"><path d="M0 268 L560 78 L600 78 V300 H0Z" fill="var(--pink)" /><path d="M0 268 L560 78 H600" fill="none" stroke="var(--yellow)" stroke-width="6" /></svg>
-            <img src="assets/chibi-racing.webp" width="96" height="96" alt="" />
+            <img loading="lazy" src="assets/chibi-racing.webp" width="96" height="96" alt="" />
             <output id="metres">500 m in 29.4 seconds</output>
           </div>
         </div>
@@ -97,11 +98,11 @@
           <h2>Five meetings</h2>
           <p class="lead">Rice Shower chased him all year, and got closer every time.<sup><a href="#ref-2" aria-label="Reference 2">2</a></sup></p>
           <ol>
-            <li style="--gap: 9"><p><b>Spring Stakes</b>, 29 Mar. Rice was fourth, nine lengths behind.</p><div class="lane"><img src="assets/chibi-rice.webp" width="64" height="64" loading="lazy" alt="" /><img class="him" src="assets/chibi-racing.webp" width="64" height="64" loading="lazy" alt="" /></div></li>
-            <li style="--gap: 8"><p><b>Satsuki Sho</b>, 19 Apr. Rice was eighth, eight lengths behind.</p><div class="lane"><img src="assets/chibi-rice.webp" width="64" height="64" loading="lazy" alt="" /><img class="him" src="assets/chibi-racing.webp" width="64" height="64" loading="lazy" alt="" /></div></li>
-            <li style="--gap: 4"><p><b>Tokyo Yushun</b>, 31 May. Rice was second, four lengths behind, at 16th in the betting.</p><div class="lane"><img src="assets/chibi-rice.webp" width="64" height="64" loading="lazy" alt="" /><img class="him" src="assets/chibi-racing.webp" width="64" height="64" loading="lazy" alt="" /></div></li>
-            <li style="--gap: 1.5"><p><b>Kyoto Shimbun Hai</b>, 18 Oct. Rice was second, a length and a half behind.</p><div class="lane"><img src="assets/chibi-rice.webp" width="64" height="64" loading="lazy" alt="" /><img class="him" src="assets/chibi-racing.webp" width="64" height="64" loading="lazy" alt="" /></div></li>
-            <li style="--gap: -1.25"><p><b>Kikuka Sho</b>, 8 Nov. Rice won by a length and a quarter.</p><div class="lane"><img src="assets/chibi-rice-happy.webp" width="64" height="64" loading="lazy" alt="" /><img class="him" src="assets/chibi-racing.webp" width="64" height="64" loading="lazy" alt="" /></div></li>
+            <li style="--gap: 9"><p><b>Spring Stakes</b>, 29 Mar. Rice was fourth, nine lengths behind.</p><div class="lane"><img src="assets/chibi-rice-s.webp" width="64" height="64" loading="lazy" alt="" /><img class="him" src="assets/chibi-racing-s.webp" width="64" height="64" loading="lazy" alt="" /></div></li>
+            <li style="--gap: 8"><p><b>Satsuki Sho</b>, 19 Apr. Rice was eighth, eight lengths behind.</p><div class="lane"><img src="assets/chibi-rice-s.webp" width="64" height="64" loading="lazy" alt="" /><img class="him" src="assets/chibi-racing-s.webp" width="64" height="64" loading="lazy" alt="" /></div></li>
+            <li style="--gap: 4"><p><b>Tokyo Yushun</b>, 31 May. Rice was second, four lengths behind, at 16th in the betting.</p><div class="lane"><img src="assets/chibi-rice-s.webp" width="64" height="64" loading="lazy" alt="" /><img class="him" src="assets/chibi-racing-s.webp" width="64" height="64" loading="lazy" alt="" /></div></li>
+            <li style="--gap: 1.5"><p><b>Kyoto Shimbun Hai</b>, 18 Oct. Rice was second, a length and a half behind.</p><div class="lane"><img src="assets/chibi-rice-s.webp" width="64" height="64" loading="lazy" alt="" /><img class="him" src="assets/chibi-racing-s.webp" width="64" height="64" loading="lazy" alt="" /></div></li>
+            <li style="--gap: -1.25"><p><b>Kikuka Sho</b>, 8 Nov. Rice won by a length and a quarter.</p><div class="lane"><img src="assets/chibi-rice-happy-s.webp" width="64" height="64" loading="lazy" alt="" /><img class="him" src="assets/chibi-racing-s.webp" width="64" height="64" loading="lazy" alt="" /></div></li>
           </ol>
           <p class="fine">The gaps are to scale with each other. <a href="races.html#kikuka-sho@168">Watch the last 300 metres in 3D</a>.</p>
         </div>

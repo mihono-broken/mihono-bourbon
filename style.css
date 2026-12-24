@@ -4,6 +4,14 @@
   font-weight: 400 900;
   font-display: swap;
 }
+/* The few kanji live apart, so the first screen doesn't wait for them. */
+@font-face {
+  font-family: "M PLUS 1";
+  src: url("assets/mplus1-kanji.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+3040-309F, U+3400-9FFF;
+}
 *,
 *::before,
 *::after {
@@ -52,6 +60,13 @@ h2 {
   margin: auto;
   padding-inline: clamp(18px, 5vw, 64px);
 }
+picture {
+  display: contents;
+}
+/* Otherwise it would count as an item in grids. */
+source {
+  display: none;
+}
 img {
   display: block;
   height: auto;
@@ -95,7 +110,8 @@ p {
 }
 p + p,
 h2 + p,
-img + p {
+img + p,
+picture + p {
   margin-top: 1em;
 }
 
@@ -165,7 +181,7 @@ nav a[aria-current] {
   left: calc(50% - min(1vw, 18px));
   top: 8%;
 }
-.hero > img {
+.hero .art {
   position: absolute;
   z-index: -1;
   bottom: 0;
@@ -176,7 +192,7 @@ nav a[aria-current] {
   /* Every outfit shares one wide canvas, centred on her head. */
   translate: -17.4% 0;
 }
-.hero > img.in {
+.hero .art.in {
   animation:
     in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
     breathe 4.5s ease-in-out infinite;
@@ -590,7 +606,7 @@ button[aria-disabled="true"] {
 .tags [src*="type"] {
   width: 42px;
 }
-.cards li > img {
+.cards li > picture img {
   width: 100%;
   margin-bottom: 10px;
   border: 5px solid white;
@@ -832,8 +848,8 @@ main {
 }
 /* Pictures slide in as they reach the screen. Browsers without this feature just show them. */
 @supports (animation-timeline: view()) {
-  .who .wrap > img:not(.startle),
-  .rice > img,
+  .who .uniform:not(.startle),
+  .rice .portrait,
   .cards li,
   .versions > div,
   .picks > div,
@@ -843,11 +859,11 @@ main {
     animation-timeline: view();
     animation-range: entry 0% entry 90%;
   }
-  .who .wrap > img:not(.startle) {
+  .who .uniform:not(.startle) {
     --from: 160px 0;
     animation-range: entry 0% entry 45%;
   }
-  .rice > img {
+  .rice .portrait {
     --from: 0 130px;
     animation-range: entry 0% entry 60%;
   }
@@ -869,7 +885,7 @@ main {
 }
 
 /* Toys. Nothing here moves for visitors who ask for reduced motion. */
-.hero > img {
+.hero .art {
   transform-origin: bottom;
   animation: breathe 4.5s ease-in-out infinite;
 }
@@ -1099,7 +1115,7 @@ main {
   .mark {
     font-size: 0 !important;
   }
-  .hero > img.in {
+  .hero .art.in {
     animation-name: in-phone, breathe;
   }
   .outfits:not([hidden]) {
@@ -1146,7 +1162,7 @@ main {
     max-width: 34ch;
     margin-top: 16px;
   }
-  .hero > img {
+  .hero .art {
     left: 50%;
     translate: -50% 0;
     height: min(97vw, 455px);
