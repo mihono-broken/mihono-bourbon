@@ -229,8 +229,8 @@ document.querySelector(".clip").addEventListener("click", (event) => {
   video.focus();
 });
 
-// Mark the section being read in the header.
-const links = [...document.querySelectorAll("nav a")];
+// Mark the section being read.
+const links = [...document.querySelectorAll(".sections a")];
 if ("IntersectionObserver" in window) {
   const reading = new IntersectionObserver(
     (entries) => {
