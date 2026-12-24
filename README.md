@@ -12,6 +12,6 @@ The Pages workflow stages the four pages, their scripts and styles, `race-model.
 
 ## Credits
 
-- Character art © Cygames, Inc. [Mihono Bourbon](https://umamusume.jp/character/mihonobourbon/) and [Rice Shower](https://umamusume.jp/character/riceshower/). See the [fan work guidelines](https://umamusume.com/fan-createdguide/). The artwork remains the property of its rights holders.
+- Character art © Cygames, Inc. [Mihono Bourbon](https://umamusume.jp/character/mihonobourbon/) and [Rice Shower](https://umamusume.jp/character/riceshower/). See the [fan work guidelines](https://umamusume.com/fan-createdguide/). The running chibis on Races are our edit of the standing ones (`scripts/run-cycle.py`). The artwork remains the property of its rights holders.
 - [M PLUS 1](https://github.com/google/fonts/tree/main/ofl/mplus1) includes the English alphabet and the symbols used in the page and contest. When adding characters, regenerate the variable WOFF2 with FontTools from the original font. The [SIL Open Font License](assets/OFL.txt) is included.
 - The page lists the sources for the character, race record, stories and music.

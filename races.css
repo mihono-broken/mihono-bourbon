@@ -101,6 +101,20 @@ canvas {
   transform-origin: center bottom;
   filter: drop-shadow(0 2px 0 #ffffff7a);
 }
+.striding {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-size: 1200% 100%;
+  /* The frames leave room above the ears, so they're drawn a little smaller. */
+  transform: scale(1.136);
+  transform-origin: 46% 100%;
+  filter: drop-shadow(0 2px 0 #ffffff7a);
+}
+.striding[hidden] { display: none; }
+.lite .striding { filter: none; }
 .runner b {
   top: auto;
   bottom: 104%;

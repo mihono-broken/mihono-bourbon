@@ -338,6 +338,23 @@ const styles = {
   "Yamanin Miracle": ["#983914", "", "square"],
 };
 
+// Twelve running frames side by side, drawn by scripts/run-cycle.py. Until they arrive the
+// standing picture bobs along instead.
+const strides = {};
+let stride = 0;
+function fetchStrides() {
+  for (const { name } of replay.runners) {
+    const art = styles[name][1];
+    if (!art || strides[art]) continue;
+    const sheet = strides[art] = new Image();
+    sheet.onload = () => {
+      sheet.ready = true;
+      schedule();
+    };
+    sheet.src = "assets/run-" + art + ".webp";
+  }
+}
+
 function sprite({ name }) {
   const [colour, art, shape] = styles[name];
   const element = document.createElement("div");
@@ -346,10 +363,17 @@ function sprite({ name }) {
   if (art === "racing") element.style.setProperty("--type", "#3a1420");
   const label = document.createElement("b");
   label.textContent = name;
-  const body = document.createElement(art ? "img" : "i");
+  const body = document.createElement(art ? "div" : "i");
   if (art) {
-    body.alt = name + " marker";
-    body.src = "assets/chibi-" + art + ".webp";
+    const standing = new Image();
+    standing.alt = name + " marker";
+    standing.src = "assets/chibi-" + art + ".webp";
+    element.run = document.createElement("div");
+    element.run.className = "striding";
+    element.run.style.backgroundImage = "url(assets/run-" + art + ".webp)";
+    element.run.hidden = true;
+    element.art = art;
+    body.append(standing, element.run);
   }
   element.append(label, body);
   return element;
@@ -393,7 +417,17 @@ function draw() {
     if (Math.abs(size - (el.size || 0)) > 0.4) el.style.width = (el.size = size) + "px";
     el.style.transform = "translate(" + pos.x.toFixed(1) + "px," + (pos.y + (map ? 14 : 0)).toFixed(1) + "px) translate(-50%,-100%)";
     el.style.zIndex = Math.round(size);
-    const bob = reduce.matches || map || time >= runner.finish ? 0 : sin(metres * 1.2 + i) * 3;
+    const { art, run } = el;
+    const running = art && strides[art] && strides[art].ready && !reduce.matches && !map && time > 0 && time < runner.finish;
+    if (art && run.hidden === running) {
+      run.hidden = !running;
+      run.previousSibling.style.visibility = running ? "hidden" : "";
+    }
+    if (running) {
+      const step = Math.floor((stride + i * 0.37) * 12) % 12;
+      if (step !== el.step) run.style.backgroundPosition = (el.step = step) / 11 * 100 + "% 0";
+    }
+    const bob = running || reduce.matches || map || time >= runner.finish ? 0 : sin(metres * 1.2 + i) * 3;
     el.lastChild.style.transform = "translateY(" + (-Math.abs(bob)) + "%) rotate(" + (bob + (el.classList.contains("diamond") ? 45 : 0)) + "deg)";
   });
   $(".infield").hidden = !map;
@@ -437,6 +471,8 @@ function tick(now) {
   $("#slow").hidden = !slow;
   if (playing) {
     if (dt) adapt(dt);
+    // Faster replays take quicker steps, but never so quick that the legs blur.
+    stride += dt * 1.3 * (rate * pace) ** 0.3;
     time = Math.min(replay.duration, time + dt * rate * pace);
     if (time === replay.duration) toggle(false);
   }
@@ -451,6 +487,7 @@ function tick(now) {
 }
 function toggle(value) {
   playing = value;
+  if (playing && !reduce.matches) fetchStrides();
   play.textContent = playing ? "Pause" : time >= replay.duration ? "Replay" : "Play";
   lastFrame = null;
   schedule();
@@ -578,6 +615,8 @@ function pick(index) {
 select.onchange = () => pick(select.selectedIndex);
 $("#previous").onclick = () => pick((select.selectedIndex + 7) % 8);
 $("#next").onclick = () => pick((select.selectedIndex + 1) % 8);
+// Fetch the running pictures as someone reaches for the button, not while the page loads.
+for (const sign of ["pointerenter", "focus"]) play.addEventListener(sign, () => reduce.matches || fetchStrides());
 play.onclick = () => {
   if (time >= replay.duration) time = 0;
   toggle(!playing);
@@ -646,6 +685,7 @@ async function start() {
   const made = picture = renderer(gl);
   if (!await made.prepare(replay.course, replay.race.metres) || made !== picture) return;
   ready = true;
+  if (time > 0 && !reduce.matches) fetchStrides();
   scene.classList.remove("waiting");
   schedule();
 }
