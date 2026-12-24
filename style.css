@@ -616,6 +616,79 @@ button[aria-disabled="true"] {
   border: 5px solid white;
   border-radius: 10px;
 }
+/* Foil on SSR cards. The colors slide with the pointer, and a band of light crosses on a click. */
+.foil,
+.foil:hover:not([aria-disabled]) {
+  --x: 0.35;
+  --y: 0.3;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 5px solid white;
+  border-radius: 10px;
+  background: white;
+  overflow: hidden;
+}
+.foil img {
+  width: 100%;
+}
+.foil::before,
+.foil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.foil::before {
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(
+      115deg,
+      #ff3d9a 0%,
+      #ffd23d 9%,
+      #4dff9e 18%,
+      #38ccff 27%,
+      #9a78ff 36%,
+      #ff3d9a 45%
+    );
+  background-size: auto, 220% 220%;
+  background-position: 0 0, calc(var(--x) * 100%) calc(var(--y) * 100%);
+  mix-blend-mode: hard-light;
+  opacity: 0.3;
+  transition: opacity 0.25s;
+}
+.foil:hover::before,
+.foil:focus-visible::before {
+  opacity: 0.42;
+}
+.foil::after {
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    rgba(120, 235, 255, 0.45) 42%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 170, 225, 0.45) 58%,
+    transparent 68%
+  );
+  transform: translateX(-130%);
+}
+.foil.shine::after {
+  animation: shine 0.9s cubic-bezier(0.3, 0.1, 0.3, 1);
+}
+@keyframes shine {
+  to {
+    transform: translateX(130%);
+  }
+}
+.cards .tags {
+  z-index: 1;
+  pointer-events: none;
+}
 .cards .lead {
   max-width: 62ch;
 }

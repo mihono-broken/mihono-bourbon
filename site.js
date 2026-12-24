@@ -211,6 +211,39 @@ for (const poke of document.querySelectorAll(".poke")) {
     timer = setTimeout(() => (small.src = usual), 1400);
   });
 }
+// SSR cards are foil. Light runs over one when it's clicked, and again when it's left.
+let held;
+for (const badge of document.querySelectorAll('.cards [src*="rarity-ssr"]')) {
+  const card = badge.closest("li");
+  const picture = card.querySelector("picture");
+  const foil = document.createElement("button");
+  foil.type = "button";
+  foil.className = "foil";
+  foil.setAttribute("aria-label", "Make " + card.lastChild.textContent + " shine");
+  picture.replaceWith(foil);
+  foil.append(picture);
+  const shine = () => play(foil, "shine");
+  let keyboard;
+  foil.addEventListener("click", shine);
+  foil.addEventListener("pointermove", (event) => {
+    const box = foil.getBoundingClientRect();
+    foil.style.setProperty("--x", ((event.clientX - box.left) / box.width).toFixed(3));
+    foil.style.setProperty("--y", ((event.clientY - box.top) / box.height).toFixed(3));
+  });
+  foil.addEventListener("pointerleave", (event) => event.pointerType !== "touch" && shine());
+  foil.addEventListener("focus", () => (keyboard = foil.matches(":focus-visible")));
+  foil.addEventListener("blur", () => keyboard && shine());
+  // A finger doesn't leave a card until it taps somewhere else.
+  foil.addEventListener("pointerup", (event) => {
+    if (event.pointerType === "touch") held = { foil, shine };
+  });
+}
+addEventListener("pointerdown", (event) => {
+  if (!held || held.foil.contains(event.target)) return;
+  held.shine();
+  held = null;
+});
+
 for (const toy of [order, thunder]) toy.hidden = false;
 crash.hidden = !crashed.showModal;
 
