@@ -10,13 +10,15 @@ Keep the page in English. Leave out the old games, training guides, calculators,
 
 ## Reading order
 
-1. The hero sets her Japanese name in white above the larger English one, clear of the yellow circle, with her father’s joke about thunderstorms. On phones the name sits above the art.
+0. A sticky header links to four sections and always says “Unofficial fan site”. The page should look as polished as an official one without passing for one: no Cygames or game logos, and the notice stays visible.
+1. The hero opens with her official catchphrase and lets visitors switch between three outfits. A strip below it lists her profile. It sets her Japanese name in white above the larger English one, clear of the yellow circle, and the thunder joke sits with her other habits. On phones the name sits above the art.
 2. The biography covers the distance problem, her father and her training. Only the four short habits use a ruled list.
 3. The staring contest belongs beside those habits. Hide it when JavaScript is unavailable.
 4. Rice Shower gets the larger blue panel and a scene from season two. Five other friends follow in short paragraphs.
 5. The horse’s debut introduces the eight races. Tags mark the three Triple Crown races. The bars run once at one speed when the chart scrolls into view, and Rice Shower passes at 2,900 of 3,000 metres. Without JavaScript or with reduced motion they show the results straight away. End with the final encounter with Rice Shower and the margin that cost him the Triple Crown.
-6. Recommend one episode, one chapter and one solo. Tell readers that the linked guides are in Japanese.
-7. Keep the unofficial status and copyright visible. Put supporting sources in native `details` so they work without scripts.
+6. Four support card illustrations, with the titles GameTora lists.
+7. Recommend one episode, one chapter and one solo. Tell readers that the linked guides are in Japanese.
+8. Keep the unofficial status and copyright visible. Put supporting sources in native `details` so they work without scripts.
 
 ## Visuals and interaction
 

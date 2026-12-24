@@ -21,22 +21,44 @@
   </head>
   <body>
     <a class="skip" href="#bio">Skip to biography</a>
+    <header>
+      <a class="mark" href="./"><img src="assets/icon.svg" width="28" height="28" alt="" />Mihono Bourbon</a>
+      <span>Unofficial fan site</span>
+      <nav aria-label="Sections">
+        <a href="#bio">Profile</a>
+        <a href="#rice">Rival</a>
+        <a href="#races">Races</a>
+        <a href="#watch">Watch</a>
+      </nav>
+    </header>
     <main>
       <section class="hero">
         <div class="sun"></div>
         <img
-          src="assets/hero.webp"
-          width="744"
+          src="assets/hero-racing.webp"
+          width="1140"
           height="1070"
           alt="Mihono Bourbon in her racing outfit, one hand held out"
         />
         <div class="name">
           <p class="kana" lang="ja">ミホノブルボン</p>
           <h1>Mihono<br />Bourbon</h1>
-          <p>Her father once joked that she could lose her tail in a thunderstorm. She still believes him.</p>
+          <p>“Target acquired. Commencing Operation: Triple Crown.”</p>
+          <div class="outfits" role="group" aria-label="Change her outfit" hidden>
+            <button type="button" data-art="racing" data-alt="Mihono Bourbon in her racing outfit, one hand held out" aria-pressed="true"><img src="assets/pick-racing.webp" width="56" height="56" alt="" />Racing</button>
+            <button type="button" data-art="school" data-alt="Mihono Bourbon in the Tracen Academy uniform, one hand held out" aria-pressed="false"><img src="assets/pick-school.webp" width="56" height="56" alt="" />School</button>
+            <button type="button" data-art="future" data-alt="Mihono Bourbon in her Starting Future outfit, one hand at her collar" aria-pressed="false"><img src="assets/pick-future.webp" width="56" height="56" alt="" />Starting Future</button>
+          </div>
         </div>
       </section>
       <section class="who" id="bio">
+        <dl class="spec">
+          <div><dt>Birthday</dt><dd>25 April</dd></div>
+          <div><dt>Height</dt><dd>160 cm</dd></div>
+          <div><dt>Weight</dt><dd>No change</dd></div>
+          <div><dt>Dorm</dt><dd>Ritto</dd></div>
+          <div><dt>Voice</dt><dd>Ikumi Hasegawa <span lang="ja">長谷川育美</span></dd></div>
+        </dl>
         <div class="wrap">
           <h2>She wants to win the Triple Crown.</h2>
           <img
@@ -64,6 +86,10 @@
             <div>
               <dt>Her ears</dt>
               <dd>They perk up at a command even when she’s fast asleep.</dd>
+            </div>
+            <div>
+              <dt>Thunder</dt>
+              <dd>Her father once joked that it steals tails. She still believes him.</dd>
             </div>
             <div>
               <dt>Appliances</dt>
@@ -101,7 +127,7 @@
           />
         </div>
       </section>
-      <section class="people">
+      <section class="people" id="rice">
         <div class="wrap">
           <div class="rice">
             <h2>Rice Shower</h2>
@@ -143,7 +169,7 @@
           </div>
         </div>
       </section>
-      <section class="run">
+      <section class="run" id="races">
         <div class="wrap">
           <h2>The horse she’s named after</h2>
           <p class="lead">
@@ -219,7 +245,18 @@
           </div>
         </div>
       </section>
-      <section class="media">
+      <section class="cards">
+        <div class="wrap">
+          <h2>On the game’s support cards</h2>
+          <ul>
+            <li><img src="assets/card-academy.webp" width="450" height="600" loading="lazy" alt="Bourbon in her school uniform, reaching out in a gym" />Tracen Academy</li>
+            <li><img src="assets/card-fugue.webp" width="450" height="600" loading="lazy" alt="Bourbon and Rice Shower in evening dresses, sitting together on a sofa" />Fugue of Fortune</li>
+            <li><img src="assets/card-halloween.webp" width="450" height="600" loading="lazy" alt="Bourbon in a hooded ghost costume with a pumpkin hat" />The Ghost Finds Halloween Magic</li>
+            <li><img src="assets/card-spirit.webp" width="450" height="600" loading="lazy" alt="Bourbon at night, surrounded by blue flames" /><span lang="ja">無機の闘志</span></li>
+          </ul>
+        </div>
+      </section>
+      <section class="media" id="watch">
         <div class="wrap">
           <h2>Watch, read, listen</h2>
           <p>All three links open official pages in Japanese.</p>
@@ -256,7 +293,8 @@
           <p>
             The official Cygames artwork comes from the profiles of
             <a href="https://umamusume.jp/character/mihonobourbon/">Mihono Bourbon</a> and
-            <a href="https://umamusume.jp/character/riceshower/">Rice Shower</a> (both in Japanese).
+            <a href="https://umamusume.jp/character/riceshower/">Rice Shower</a> (both in Japanese), and from the
+            game’s support cards.
             For Bourbon’s habits and friendships, see
             <a href="https://gametora.com/umamusume/characters/mihono-bourbon">GameTora</a> and
             <a href="https://umamusu.wiki/Mihono_Bourbon">Umamusume Wiki</a>.

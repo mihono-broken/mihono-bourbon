@@ -91,3 +91,23 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   );
   observer.observe(races);
 }
+
+// Change her outfit in the hero.
+const hero = document.querySelector(".hero > img");
+const outfits = document.querySelector(".outfits");
+outfits.addEventListener("click", async (event) => {
+  const pick = event.target.closest("button");
+  if (!pick || pick.getAttribute("aria-pressed") === "true") return;
+  for (const other of outfits.children) other.setAttribute("aria-pressed", String(other === pick));
+  const next = new Image();
+  next.src = "assets/hero-" + pick.dataset.art + ".webp";
+  await next.decode().catch(() => {});
+  // A later pick may have finished loading first.
+  if (pick.getAttribute("aria-pressed") !== "true") return;
+  hero.classList.remove("in");
+  hero.src = next.src;
+  hero.alt = pick.dataset.alt;
+  void hero.offsetWidth;
+  hero.classList.add("in");
+});
+outfits.hidden = false;
