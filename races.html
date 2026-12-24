@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Races | Mihono Bourbon</title>
+    <meta name="theme-color" content="#ee60a1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Watch Mihono Bourbon’s eight races on a 3D course and follow his last 100 metres against Rice Shower." />
+    <link rel="canonical" href="https://mihono-broken.github.io/mihono-bourbon/races.html" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="races.css" />
+    <script type="module" src="races.js"></script>
+  </head>
+  <body class="dark">
+    <a class="skip" href="#main">Skip to races</a>
+    <header>
+      <a class="mark" href="./"><img src="assets/icon.svg" width="28" height="28" alt="" />Mihono Bourbon</a>
+      <span>Unofficial fan site</span>
+      <nav aria-label="Pages">
+        <a href="./">Home</a>
+        <a href="races.html" aria-current="page">Races</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="gallery.html">Gallery</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="wrap subpage">
+        <div class="race-heading">
+          <div>
+            <h1>Race replay</h1>
+            <div class="picker">
+              <button id="previous" aria-label="Previous race">‹</button>
+              <select aria-label="Choose a race"></select>
+              <button id="next" aria-label="Next race">›</button>
+            </div>
+          </div>
+          <p id="meeting"></p>
+        </div>
+        <div class="scene" role="img" aria-label="Race replay. The table below gives the times and positions.">
+          <canvas></canvas>
+          <div class="infield" hidden></div>
+          <div class="sprites"></div>
+          <span id="remaining"></span>
+          <span id="elapsed"></span>
+        </div>
+        <div class="controls">
+          <button id="play">Play</button>
+          <input id="scrub" type="range" min="0" step="0.01" value="0" aria-label="Race time" />
+          <div class="choices" id="speed" role="group" aria-label="Replay speed">
+            <button aria-pressed="false">1×</button>
+            <button aria-pressed="true">4×</button>
+            <button aria-pressed="false">10×</button>
+          </div>
+          <div class="choices" id="camera" role="group" aria-label="Camera">
+            <button aria-pressed="true">Follow</button>
+            <button aria-pressed="false">Side</button>
+            <button aria-pressed="false">Overhead</button>
+          </div>
+        </div>
+        <p class="estimate">Times at the marks are real. Everything between them is our estimate.</p>
+        <p id="moment" role="status"></p>
+        <div class="analysis">
+          <section>
+            <h2>Bourbon’s speed</h2>
+            <p>The curve estimates his speed in metres per second.</p>
+            <svg viewBox="0 0 420 170" role="img" aria-label="Estimated speed over time, with the replay position marked">
+              <path d="M32 12H416 M32 77H416 M32 142H416" stroke="#976274" />
+              <text y="17">20</text><text y="82">10</text><text y="147">0</text>
+              <text x="32" y="165">0:00</text><text id="final" x="416" y="165" text-anchor="end"></text>
+              <path id="curve" stroke="var(--yellow)" stroke-width="3" fill="none" />
+              <path id="cursor" d="M0 8V142" stroke="var(--neon)" stroke-width="3" />
+              <circle id="dot" r="6" fill="var(--neon)" />
+            </svg>
+          </section>
+          <table>
+            <caption>Race details</caption>
+            <tbody></tbody>
+          </table>
+        </div>
+        <details>
+          <summary>How the replay works</summary>
+          <p>Only some runners are shown. We use modern turf courses, simplified into ovals. Chukyo has changed since 1991. Its 1,000 m turf start is gone, so we count back from the finish.</p>
+          <p>We estimate an early gap of three lengths and count a length as 2.4 metres and a nose as 20 centimetres. We use Bourbon’s estimated finishing speed to turn margins into times, except in the Kikuka Sho, where we have all three times. Each runner stops at the line.</p>
+          <p>The results and accounts are from <a href="https://www.jra.go.jp/gallery/3minmeiba/horse34/">JRA</a>,
+            <a href="https://jra-van.jp/fun/memorial/1989103049.html">JRA-VAN</a>,
+            <a href="https://ja.wikipedia.org/wiki/ミホノブルボン">Wikipedia</a> and
+            <a href="https://www.jbis.or.jp/race/result/19921108/108/10/">JBIS</a> (Japanese).</p>
+          <p>JRA course guides (Japanese) cover <a href="https://www.jra.go.jp/facilities/race/chukyo/course/">Chukyo</a>,
+            <a href="https://www.jra.go.jp/facilities/race/tokyo/course/">Tokyo</a>,
+            <a href="https://www.jra.go.jp/facilities/race/nakayama/course/">Nakayama</a> and
+            <a href="https://www.jra.go.jp/facilities/race/kyoto/course/">Kyoto</a>.</p>
+        </details>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>
+          This is an unofficial, noncommercial fan site. <i>Umamusume: Pretty Derby</i> and character art
+          © Cygames, Inc. <a href="https://umamusume.com/fan-createdguide/">Fan work guidelines</a>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
