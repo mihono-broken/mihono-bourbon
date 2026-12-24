@@ -1,6 +1,6 @@
 # Three new pages
 
-Status: draft, waiting for the owner's approval. The look, copy rules and art rules in [site-redesign.md](site-redesign.md) still apply.
+Status: approved by the owner on 2026-12-23. The look, copy rules and art rules in [site-redesign.md](site-redesign.md) still apply.
 
 ## Goal
 Give the fan site depth worth coming back for: a 3D replay of the horse's eight races, a timeline of two lives, and a proper gallery. The home page stays the introduction.
@@ -60,5 +60,17 @@ Every picture already on the site, plus the two official one-panel comics only i
 - Home page: existing toys, outfits, contest, chart and clip still work.
 - Every new fact has a source URL on the page or in this file. New pages under 400 KB each on first load, not counting pictures opened later.
 
-## Open question for the owner
-Are these the right three pages?
+## Decisions after review
+These override anything above that conflicts.
+
+1. **Race data.** Times and last-600 m figures are always Bourbon's own. Kikuka Sho: Rice Shower 185.0, Bourbon 185.2. In the other races the rival's finish is the margin behind Bourbon, turned into time at his finishing speed. A nose is 0.2 m. Debut and allowance show Bourbon alone, so "who leads" isn't tested there.
+2. **Rivals between known points** use the same curve shape as Bourbon, offset by a gap that moves smoothly between the known gaps. With no known gap before the finish, the gap starts at 3 lengths and is marked as estimated. Rice Shower: within 1 length at the third corner's downhill in the Kyoto Shimbun Hai; level with Bourbon 100 m out in the Kikuka Sho. Kyoei Bowgun: 59.7 at 1,000 m, passed by Bourbon halfway between the third and last corners, then he fades out of the drawing with a line that says so, because we have no finish for him unless a source is found.
+3. **Markers.** Only Bourbon and Rice Shower have chibis. Yamanin Miracle, Narita Taisei and Kyoei Bowgun are plain coloured markers with name labels, each a different shape as well as colour.
+4. **Course geometry.** Record lap, straight, direction, start position and climbs per course with a JRA URL. Corner marks come from the geometry: two equal straights and two equal half circles, four corners at the start and midpoint of each half circle, the finish on the home straight. If the race is longer than the distance from its start to the finish, it laps. Chukyo's 1,000 m turf start no longer exists: draw the modern outline, start 1,000 m back from the finish along it, and say the 1991 course was different.
+5. **Scripts** are ES modules. "Opened directly" means its own address over HTTP, not `file://`. Update the README.
+6. **Header.** `<nav>` in the header holds only page links, with `aria-current="page"`. The home page's section links move to their own `<nav class="sections">` with the existing scroll marker, and `site.js` selects links there only. Drop the rule that hides the last link on small phones; let the page links wrap to their own row if they need it.
+7. **Release dates** (GameTora, support and character pages). MB-19890425: Japan 2021-03-09, English 2025-07-02. CODE: ICING: 2022-01-28, 2026-02-18. Tracen Academy and Pal-Assisted Training: 2021-02-24, 2025-06-26. Fugue of Fortune: 2021-06-23. The Ghost Finds Halloween Magic: 2021-09-29, 2025-11-24. U & Me: 2022-08-24, 2026-07-22. Mission: Nourishing the Soul: 2023-04-28. 無機の闘志: 2025-11-10. Cards without a second date aren't out in English.
+8. **Comics are dropped.** The gallery holds only what's already on the site.
+9. **Font.** Re-subset from the original in google/fonts (`ofl/mplus1`) with FontTools in a throwaway venv outside the repo, covering all four pages and all script strings. Write "heavy" and "yielding" in English only. `∞` and `☆` may fall back to the system font.
+10. **Colour.** Neon blue is never text or a thin line on white. The timeline and race pages use the dark ink ground, where it passes.
+11. **Gallery weight.** Thumbnails (WebP, about 320 px wide) load in the grid, lazily below the fold; full pictures load when opened. The slider loads its two pictures when it nears the screen. The 400 KB limit counts what loads before any scrolling at 1280 × 800.
