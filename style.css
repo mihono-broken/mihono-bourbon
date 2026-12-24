@@ -152,6 +152,7 @@ h1 {
 .who .wrap {
   display: grid;
   grid-template-columns: 1fr 30%;
+  grid-template-rows: repeat(4, auto) 1fr;
   column-gap: 7%;
 }
 .who p {
@@ -254,6 +255,7 @@ button[aria-disabled="true"] {
   color: white;
   display: grid;
   grid-template-columns: 1fr 28%;
+  grid-template-rows: repeat(3, auto) 1fr;
   column-gap: 5%;
 }
 .rice,
@@ -311,6 +313,8 @@ button[aria-disabled="true"] {
   position: relative;
 }
 .bar {
+  width: calc(var(--m) / 30 * 1%);
+  min-width: 26px;
   height: 100%;
   background: var(--pink);
   position: relative;
@@ -318,7 +322,7 @@ button[aria-disabled="true"] {
 .bar::after {
   content: "";
   position: absolute;
-  right: -13px;
+  right: 0;
   top: -4px;
   width: 26px;
   height: 26px;
@@ -327,15 +331,16 @@ button[aria-disabled="true"] {
   border: 4px solid var(--ink);
 }
 .last .bar::after {
-  right: 13px;
+  right: 26px;
 }
 .last .bar {
+  min-width: 78px;
   background: linear-gradient(90deg, var(--pink) calc(100% - 26px), transparent 0);
 }
 .last .bar::before {
   content: "";
   position: absolute;
-  right: -13px;
+  right: 0;
   top: -4px;
   width: 26px;
   height: 26px;
@@ -343,13 +348,54 @@ button[aria-disabled="true"] {
   background: var(--rice);
   border: 4px solid var(--ink);
 }
+/* The bars run at one speed, so a longer race takes longer. */
+.wait .bar {
+  width: 0;
+}
+.wait .last .bar::before {
+  right: 52px;
+}
+.go .bar {
+  animation: run calc(var(--m) * 1ms) linear;
+}
+/* Rice Shower follows him and gets past with 100 of the 3,000 metres to go. */
+.go .last .bar::before {
+  animation: pass 3s linear;
+}
+@keyframes run {
+  from {
+    width: 0;
+  }
+}
+@keyframes pass {
+  0%,
+  93% {
+    right: 52px;
+  }
+  96.7% {
+    right: 26px;
+  }
+}
+.run .t i {
+  display: inline-block;
+  margin-left: 6px;
+  padding-inline: 8px;
+  background: var(--yellow);
+  font-style: normal;
+}
 .note {
   font-size: 14px;
   margin-top: 18px;
 }
 .end {
   margin-top: 36px;
-  max-width: 65ch;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  align-items: start;
+}
+.end p {
+  margin: 0;
 }
 .end p:last-child {
   font-size: clamp(21px, 2.1vw, 28px);
@@ -406,7 +452,8 @@ details p {
   }
 }
 @media (max-width: 760px) {
-  .picks {
+  .picks,
+  .end {
     grid-template-columns: 1fr;
     gap: 28px;
   }
@@ -423,6 +470,11 @@ details p {
   }
 }
 @media (max-width: 620px) {
+  .run .t i {
+    display: block;
+    width: fit-content;
+    margin: 3px 0;
+  }
   .hero {
     height: auto;
     display: block;

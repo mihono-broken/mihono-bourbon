@@ -76,3 +76,18 @@ for (const type of ["pointermove", "pointerdown", "wheel", "scroll", "touchstart
   window.addEventListener(type, finish, { passive: true });
 }
 contest.hidden = false;
+
+// Run the races once, when the chart scrolls into view. Without this they just show their results.
+const races = document.querySelector(".run ol");
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  races.className = "wait";
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      races.className = "go";
+    },
+    { rootMargin: "0px 0px -35% 0px" },
+  );
+  observer.observe(races);
+}

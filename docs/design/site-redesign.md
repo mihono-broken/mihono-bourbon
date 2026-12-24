@@ -14,7 +14,7 @@ Keep the page in English. Leave out the old games, training guides, calculators,
 2. The biography covers the distance problem, her father and her training. Only the four short habits use a ruled list.
 3. The staring contest belongs beside those habits. Hide it when JavaScript is unavailable.
 4. Rice Shower gets the larger blue panel and a scene from season two. Five other friends follow in short paragraphs.
-5. The horse’s debut introduces the eight races. End with the final encounter with Rice Shower and the margin that cost him the Triple Crown.
+5. The horse’s debut introduces the eight races. Tags mark the three Triple Crown races. The bars run once at one speed when the chart scrolls into view, and Rice Shower passes at 2,900 of 3,000 metres. Without JavaScript or with reduced motion they show the results straight away. End with the final encounter with Rice Shower and the margin that cost him the Triple Crown.
 6. Recommend one episode, one chapter and one solo. Tell readers that the linked guides are in Japanese.
 7. Keep the unofficial status and copyright visible. Put supporting sources in native `details` so they work without scripts.
 
