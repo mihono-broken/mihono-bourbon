@@ -133,7 +133,7 @@ canvas {
   flex-wrap: wrap;
 }
 .controls input {
-  flex: 1;
+  flex: 1 1 calc(100% - 150px);
   margin: 0 4px;
   height: 38px;
   accent-color: var(--neon);
@@ -268,4 +268,25 @@ details p { margin-top: 16px; }
 .legend .diamond::before { rotate: 45deg; }
 @media (max-width: 480px) {
   .map .legend { font-size: clamp(10px, 2.95vw, 13px); gap: 0.65em; padding-inline: 8px; }
+}
+
+#slow {
+  left: 50%;
+  translate: -50% 0;
+  background: var(--neon);
+  color: var(--ink);
+}
+.player:fullscreen {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 8px;
+  background: var(--ink);
+}
+.player:fullscreen .scene {
+  flex: 1;
+  height: auto;
+  border-radius: 0;
+}
+.player:fullscreen .controls {
+  padding-inline: 16px;
 }

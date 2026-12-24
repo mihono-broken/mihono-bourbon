@@ -17,8 +17,10 @@
     <meta property="og:image" content="https://mihono-broken.github.io/mihono-bourbon/assets/preview.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/mplus1.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <script defer src="site.js"></script>
+    <script type="speculationrules">{ "prefetch": [{ "where": { "selector_matches": "nav a" }, "eagerness": "moderate" }] }</script>
   </head>
   <body>
     <a class="skip" href="#bio">Skip to biography</a>
@@ -37,6 +39,7 @@
         <div class="sun"></div>
         <img
           src="assets/hero-racing.webp"
+          fetchpriority="high"
           width="1140"
           height="1070"
           alt="Mihono Bourbon in her racing outfit, one hand held out"
@@ -217,56 +220,56 @@
           <ol>
             <li>
               <div class="t">
-                <span><b>Debut</b>, Sep 1991</span><span>1,000 m. Won by 1¼ lengths</span>
+                <span><a href="races.html#debut"><b>Debut</b></a>, Sep 1991</span><span>1,000 m. Won by 1¼ lengths</span>
               </div>
               <div class="track"><div class="bar" style="--m: 1000"></div></div>
             </li>
             <li>
               <div class="t">
-                <span><b>Allowance race</b>, Nov 1991</span><span>1,600 m. Won by 6</span>
+                <span><a href="races.html#allowance"><b>Allowance race</b></a>, Nov 1991</span><span>1,600 m. Won by 6</span>
               </div>
               <div class="track"><div class="bar" style="--m: 1600"></div></div>
             </li>
             <li>
               <div class="t">
-                <span><b>Asahi Hai Sansai Stakes</b>, Dec 1991</span><span>1,600 m. Won by a nose</span>
+                <span><a href="races.html#asahi-hai-sansai-stakes"><b>Asahi Hai Sansai Stakes</b></a>, Dec 1991</span><span>1,600 m. Won by a nose</span>
               </div>
               <div class="track"><div class="bar" style="--m: 1600"></div></div>
             </li>
             <li>
               <div class="t">
-                <span><b>Spring Stakes</b>, Mar 1992</span><span>1,800 m. Won by 7</span>
+                <span><a href="races.html#spring-stakes"><b>Spring Stakes</b></a>, Mar 1992</span><span>1,800 m. Won by 7</span>
               </div>
               <div class="track"><div class="bar" style="--m: 1800"></div></div>
             </li>
             <li>
               <div class="t">
-                <span><b>Satsuki Sho</b>, Apr 1992 <i>Triple Crown, first race</i></span><span>2,000 m. Won by 2½</span>
+                <span><a href="races.html#satsuki-sho"><b>Satsuki Sho</b></a>, Apr 1992 <i>Triple Crown, first race</i></span><span>2,000 m. Won by 2½</span>
               </div>
               <div class="track"><div class="bar" style="--m: 2000"></div></div>
             </li>
             <li>
               <div class="t">
-                <span><b>Tokyo Yushun, the Derby</b>, May 1992 <i>Triple Crown, second race</i></span><span>2,400 m. Won by 4</span>
+                <span><a href="races.html#tokyo-yushun"><b>Tokyo Yushun, the Derby</b></a>, May 1992 <i>Triple Crown, second race</i></span><span>2,400 m. Won by 4</span>
               </div>
               <div class="track"><div class="bar" style="--m: 2400"></div></div>
             </li>
             <li>
               <div class="t">
-                <span><b>Kyoto Shimbun Hai</b>, Oct 1992</span><span>2,200 m. Won by 1½, in record time</span>
+                <span><a href="races.html#kyoto-shimbun-hai"><b>Kyoto Shimbun Hai</b></a>, Oct 1992</span><span>2,200 m. Won by 1½, in record time</span>
               </div>
               <div class="track"><div class="bar" style="--m: 2200"></div></div>
             </li>
             <li class="last">
               <div class="t">
-                <span><b>Kikuka Sho</b>, Nov 1992 <i>Triple Crown, last race</i></span><span>3,000 m. 2nd. Rice Shower won by 1¼</span>
+                <span><a href="races.html#kikuka-sho"><b>Kikuka Sho</b></a>, Nov 1992 <i>Triple Crown, last race</i></span><span>3,000 m. 2nd. Rice Shower won by 1¼</span>
               </div>
               <div class="track"><div class="bar" style="--m: 3000"></div></div>
             </li>
           </ol>
           <p class="note">
             Each bar shows the race distance. Bourbon is in yellow and Rice Shower is in blue.
-            The gap between them isn’t to scale. <a href="races.html">Replay the eight races</a>.
+            The gap between them isn’t to scale. <a href="races.html">Replay the eight races in 3D</a>.
           </p>
           <div class="end">
             <p>

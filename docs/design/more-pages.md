@@ -89,3 +89,10 @@ Modern turf A courses, in metres. Starts count forward from the finish modulo on
 | [Kyoto](https://www.jra.go.jp/facilities/race/kyoto/course/) | right | 1894.3 outer | 403.7 | 1588.6 (2200), 788.6 (3000) | 4.3 up from mid-backstretch to turn three and back down towards turn four. |
 
 The first and third corners start the bends. The second and fourth are halfway round them. Kyoto’s downhill mark is halfway from the third to the fourth on the last lap. The three-length estimate opens smoothly from a standing start. Each runner stops at the line.
+
+## Added after launch
+- **Director camera**, on by default: opens on the runners, rises over the course, follows them, then stands by the rail for the straight. It slows the last 110 metres. The other cameras never change the speed.
+- **Sound**, off until asked for: hoofbeats and a crowd made from noise with Web Audio. No recordings.
+- **Addresses** such as `races.html#kikuka-sho@182.5` open a race at a moment. The home chart and the timeline link to each race.
+- **Full screen** and keyboard control (Space, arrow keys), a `404.html`, link previews for each page and prefetching between pages.
+- Test 3D in headless Chromium with `--enable-unsafe-swiftshader --use-angle=swiftshader`. Without them the page shows the flat fallback.
