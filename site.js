@@ -1,4 +1,5 @@
 const contest = document.querySelector(".stare");
+const portrait = contest.querySelector("img");
 const button = contest.querySelector("button");
 const clock = contest.querySelector(".clock");
 const result = contest.querySelector(".result");
@@ -27,8 +28,13 @@ button.addEventListener("pointerdown", () => {
 button.addEventListener("click", (event) => {
   if (start !== null || (ignoreClick && event.detail)) return;
   button.focus({ preventScroll: true });
+  // Bring both players into view before the clock starts, even from a partial scroll.
+  const stage = contest.querySelector(".wrap");
+  const target = stage.offsetHeight <= window.innerHeight ? stage : portrait;
+  target.scrollIntoView({ block: "center", behavior: "instant" });
   start = performance.now();
   button.setAttribute("aria-disabled", "true");
+  button.textContent = "Playing";
   result.textContent = "She’s looking at you.";
   tick();
 });
@@ -39,7 +45,11 @@ function finish(event) {
   if (event.type === "keydown" && event.target === button && (event.key === "Enter" || event.key === " "))
     event.preventDefault();
   const elapsed = performance.now() - start;
-  if (elapsed < 700) return;
+  // Allow the initial scroll and incidental movement, but never play offscreen.
+  if (elapsed < 700) {
+    const face = portrait.getBoundingClientRect();
+    if (face.top >= -1 && face.bottom <= window.innerHeight + 1) return;
+  }
   cancelAnimationFrame(frame);
   start = null;
   if (elapsed > best) {
@@ -53,7 +63,7 @@ function finish(event) {
   const seconds = (elapsed / 1000).toFixed(1);
   clock.textContent = seconds + " s";
   result.textContent =
-    "You looked away after " + seconds + " seconds. She didn’t. Best: " + (best / 1000).toFixed(1) + " s.";
+    "You lasted " + seconds + " s. Your best is " + (best / 1000).toFixed(1) + " s.";
   button.removeAttribute("aria-disabled");
   button.textContent = "Try again";
 }
@@ -62,7 +72,7 @@ window.addEventListener("keydown", (event) => {
   if (event.repeat && event.target === button && event.key === "Enter") event.preventDefault();
   finish(event);
 });
-for (const type of ["pointermove", "pointerdown", "wheel", "scroll", "touchstart", "touchmove"]) {
+for (const type of ["pointermove", "pointerdown", "wheel", "scroll", "touchstart", "touchmove", "resize"]) {
   window.addEventListener(type, finish, { passive: true });
 }
 contest.hidden = false;
