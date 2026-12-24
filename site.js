@@ -178,10 +178,26 @@ thunder.addEventListener("click", () => {
 
 const crash = document.querySelector(".crash");
 const crashed = document.querySelector(".crashed");
+const restart = crashed.querySelector(".restart span");
+let restarting;
 crash.addEventListener("click", () => {
-  crashed.textContent = "The phone has crashed.";
-  crash.textContent = "It crashed. Try again?";
-  setTimeout(() => (crashed.textContent = ""), 1600);
+  let done = calm.matches ? 100 : 0;
+  restart.textContent = done;
+  crashed.showModal();
+  clearInterval(restarting);
+  if (done < 100)
+    restarting = setInterval(() => {
+      // It gets there in uneven jumps, like the real thing.
+      if (Math.random() < 0.35) return;
+      done = Math.min(100, done + 1 + Math.floor(Math.random() * 14));
+      restart.textContent = done;
+      if (done === 100) clearInterval(restarting);
+    }, 260);
+});
+crashed.addEventListener("click", () => crashed.close());
+crashed.addEventListener("close", () => {
+  clearInterval(restarting);
+  crash.textContent = "Still no wallpaper. Try again?";
 });
 
 for (const poke of document.querySelectorAll(".poke")) {
@@ -195,7 +211,8 @@ for (const poke of document.querySelectorAll(".poke")) {
     timer = setTimeout(() => (small.src = usual), 1400);
   });
 }
-for (const toy of [order, thunder, crash]) toy.hidden = false;
+for (const toy of [order, thunder]) toy.hidden = false;
+crash.hidden = !crashed.showModal;
 
 // Bourbon chases Rice along the bottom. It waits until the page has finished loading.
 const chase = document.querySelector(".chase");

@@ -101,6 +101,7 @@ The first and third corners start the bends. The second and fourth are halfway r
 - **Running chibis.** Bourbon and Rice Shower run in 12 frames while the replay plays. No official running art was found, so `scripts/run-cycle.py` makes `assets/run-*.webp` from the standing chibis: it swings the legs and paints in the tail behind them. They stand still at the start, the finish, on the map and for reduced motion. The game’s pixel sprites aren’t wanted.
 - From 761 px wide, Home’s section links stick under the header. The bar is a direct child of `main` so it lasts the whole page.
 - The Valentine picture is cut from the wiki’s [full-body art](https://umamusu.wiki/File:Mihono_Bourbon_Alt_Full.png), which has a white background. It’s used at its own size.
+- **The phone crash** on Home is a blue screen in the style of Windows. `assets/sad-bourbon.png` is our own white pixel drawing, a sideways “:(” with horse ears. Keep it plain and one colour; a detailed colour portrait was turned down.
 - Test 3D in headless Chromium with `--enable-unsafe-swiftshader --use-angle=swiftshader`. Without them the page shows the flat fallback.
 - **The horse** (`horse.html`): his background as a long read with numbered references, a family tree, the slope in real time, the five meetings with Rice Shower and a race-by-race chart. Sound was tried on the race page and removed at the owner’s request.
 
