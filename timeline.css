@@ -25,13 +25,16 @@
   width: auto;
   left: 50%;
   top: 0;
-  translate: -50%;
+  transform: translateX(-50%);
 }
 .portrait .sun {
   width: min(75%, 315px);
+  height: auto;
+  aspect-ratio: 1;
+  animation: none;
   background: var(--pink);
   left: 50%;
-  translate: -50%;
+  transform: translateX(-50%);
   top: 22%;
 }
 .lives {
@@ -63,8 +66,26 @@ ol::before {
   top: 10px;
   bottom: 0;
   width: 4px;
-  background: linear-gradient(var(--colour) var(--progress, 100%), #784757 0);
+  background: #784757;
   z-index: -1;
+}
+/* The coloured part of the line. A script stretches it as the page scrolls. */
+.drawn {
+  position: absolute;
+  top: 10px;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  padding: 0;
+  background: var(--colour);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.18s linear;
+  will-change: transform;
+  z-index: -1;
+}
+.drawn::before {
+  display: none;
 }
 li {
   position: relative;
@@ -116,4 +137,10 @@ li p {
   .portrait .sun { width: 65%; }
   .portrait .sun::before { inset: -9px; }
   li { padding-left: 24px; }
+}
+@supports not (aspect-ratio: 1) {
+  .portrait .sun {
+    height: 0;
+    padding-bottom: 65%;
+  }
 }

@@ -8,8 +8,9 @@ for (const button of family) button.onclick = () => {
   const ref = $("#note sup");
   ref.firstChild.textContent = button.dataset.ref;
   ref.firstChild.href = "#ref-" + button.dataset.ref;
-  ref.firstChild.ariaLabel = "Reference " + button.dataset.ref;
-  $("#note").replaceChildren(button.dataset.note, ref);
+  ref.firstChild.setAttribute("aria-label", "Reference " + button.dataset.ref);
+  $("#note").textContent = button.dataset.note;
+  $("#note").append(ref);
 };
 
 // The slope, in real time: 500 metres in 29.4 seconds
@@ -18,7 +19,7 @@ const runner = $(".hill img");
 const metres = $("#metres");
 let began, frame;
 function rise(now) {
-  began ??= now;
+  if (began === undefined) began = now;
   const t = Math.min(29.4, (now - began) / 1000);
   const up = t / 29.4;
   runner.style.setProperty("--up", up);

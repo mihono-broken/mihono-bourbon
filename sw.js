@@ -1,10 +1,23 @@
-// Keeps pictures, fonts and scripts on the visitor's device, so later visits hardly use the network.
-// Pages always come from the network first and are only taken from the cache when offline.
-// scripts/optimize.mjs fills in the build and registers this file; local copies don't use it.
+// Keeps the site on the visitor's device. A page seen before opens from here at once, and a
+// newer copy is fetched in the background. Each published build has its own cache, so a page
+// always gets the scripts and pictures it was made with.
+// scripts/optimize.mjs fills in the build and the list, and registers this file. When a new
+// build arrives, a page nobody has touched yet reloads itself once. Local copies don't use this.
 const build = "dev";
 const name = "mb-" + build;
+const first = [];
 
-self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("install", (event) => {
+  self.skipWaiting();
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(name);
+      // "no-cache" checks with the server, in case the browser still holds the previous build.
+      const list = navigator.connection?.saveData ? ["./"] : first;
+      await cache.addAll(list.map((address) => new Request(address, { cache: "no-cache" })));
+    })(),
+  );
+});
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
@@ -18,13 +31,21 @@ self.addEventListener("activate", (event) => {
 
 async function page(event) {
   const cache = await caches.open(name);
-  try {
+  const saved = await cache.match(event.request, { ignoreSearch: true });
+  const fresh = (async () => {
     const response = (await event.preloadResponse) || (await fetch(event.request));
-    if (response.ok) event.waitUntil(cache.put(event.request, response.clone()));
+    if (response.ok) await cache.put(event.request, response.clone());
     return response;
+  })();
+  if (saved) {
+    event.waitUntil(fresh.catch(() => {}));
+    return saved;
+  }
+  try {
+    return await fresh;
   } catch (error) {
-    const saved = (await cache.match(event.request, { ignoreSearch: true })) || (await cache.match("./"));
-    if (saved) return saved;
+    const home = await cache.match("./");
+    if (home) return home;
     throw error;
   }
 }

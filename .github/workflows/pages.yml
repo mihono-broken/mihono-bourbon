@@ -28,7 +28,7 @@ jobs:
       - name: Stage public files
         run: |
           mkdir _site
-          cp -R index.html 404.html style.css site.js sw.js horse.{html,css,js} races.{html,css,js} race-model.js timeline.{html,css,js} gallery.{html,css,js} assets _site/
+          cp -R index.html 404.html style.css site.js lite.js sw.js horse.{html,css,js} races.{html,css,js} race-model.js timeline.{html,css,js} gallery.{html,css,js} assets _site/
       - name: Inline styles and version files
         run: node scripts/optimize.mjs _site
       - name: Upload site

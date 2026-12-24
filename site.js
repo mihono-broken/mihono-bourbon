@@ -81,7 +81,8 @@ contest.hidden = false;
 
 // Run the races once, when the chart scrolls into view. Without this they just show their results.
 const races = document.querySelector(".run ol");
-if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+const lite = document.documentElement.classList.contains("lite");
+if (!lite && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   races.className = "wait";
   const observer = new IntersectionObserver(
     ([entry]) => {
@@ -102,14 +103,16 @@ outfits.addEventListener("click", async (event) => {
   if (!pick || pick.getAttribute("aria-pressed") === "true") return;
   for (const other of outfits.children) other.setAttribute("aria-pressed", String(other === pick));
   // Load the next picture in full before showing it.
-  const art = "assets/hero-" + pick.dataset.art;
-  const picture = hero.parentElement;
-  const next = picture.cloneNode(true);
-  const [source, img] = next.children;
-  source.srcset = art + "-820.avif 820w, " + art + ".avif 1140w";
-  img.src = art + ".webp";
+  const next = hero.parentElement.cloneNode(true);
+  const old = "hero-" + hero.dataset.art;
+  const art = "hero-" + pick.dataset.art;
+  for (const part of next.children)
+    for (const name of ["srcset", "src"])
+      if (part.hasAttribute(name)) part.setAttribute(name, part.getAttribute(name).split(old).join(art));
+  const img = next.lastElementChild;
+  img.dataset.art = pick.dataset.art;
   img.alt = pick.dataset.alt;
-  img.classList.add("in");
+  next.classList.add("in");
   await img.decode().catch(() => {});
   // A later pick may have finished loading first.
   if (pick.getAttribute("aria-pressed") !== "true") return;
@@ -194,13 +197,16 @@ for (const poke of document.querySelectorAll(".poke")) {
 }
 for (const toy of [order, thunder, crash]) toy.hidden = false;
 
+// Bourbon chases Rice along the bottom. It waits until the page has finished loading.
 const chase = document.querySelector(".chase");
-if (!calm.matches) {
+function startChase() {
   const [bourbon, rice] = chase.children;
-  let resting;
+  let room, resting, waiting;
+  const measure = () => (room = document.documentElement.clientWidth - 2.3 * bourbon.offsetWidth);
   const run = () => {
-    const far = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    chase.style.setProperty("--p", Math.min(1, Math.max(0, far)).toFixed(4));
+    waiting = false;
+    const far = Math.min(1, Math.max(0, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+    chase.style.transform = "translateX(" + (far * room).toFixed(1) + "px)";
     // Bourbon catches up with her at the end of the page.
     const caught = far > 0.98;
     if (caught !== chase.classList.contains("caught")) {
@@ -209,14 +215,30 @@ if (!calm.matches) {
       bourbon.src = "assets/chibi-racing" + mood + "-s.webp";
       rice.src = "assets/chibi-rice" + mood + "-s.webp";
     }
-    chase.classList.add("running");
-    clearTimeout(resting);
-    resting = setTimeout(() => chase.classList.remove("running"), 180);
   };
-  addEventListener("scroll", run, { passive: true });
-  addEventListener("resize", run);
-  run();
+  const later = () => {
+    if (!resting) chase.classList.add("running");
+    clearTimeout(resting);
+    resting = setTimeout(() => {
+      resting = 0;
+      chase.classList.remove("running");
+    }, 180);
+    // A few updates a second are enough. The transition in the styles fills in between.
+    if (!waiting) waiting = setTimeout(run, 120);
+  };
   chase.hidden = false;
+  measure();
+  run();
+  addEventListener("scroll", later, { passive: true });
+  addEventListener("resize", () => {
+    measure();
+    run();
+  });
+}
+if (!calm.matches) {
+  const soon = window.requestIdleCallback || ((start) => setTimeout(start, 200));
+  if (document.readyState === "complete") soon(startChase);
+  else addEventListener("load", () => soon(startChase));
 }
 
 // YouTube loads only once someone asks for the clip. Without JavaScript this is a plain link.

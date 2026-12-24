@@ -34,7 +34,7 @@ function between(points, x) {
     const [b, z] = points[i];
     if (x <= b) return y + (z - y) * smooth((x - a) / (b - a));
   }
-  return points.at(-1)[1];
+  return points[points.length - 1][1];
 }
 
 export function courseFor(race) {
@@ -70,9 +70,9 @@ function curve(marks) {
   const v = marks[0][1] / (marks[0][0] - 1.5);
   const knots = [[3, 1.5 * v], ...marks];
   const slopes = marks.map(([t, d], i) => (d - knots[i][1]) / (t - knots[i][0]));
-  const end = slopes.at(-1);
+  const end = slopes[slopes.length - 1];
   const speeds = slopes.map((s, i) => i ? (s + slopes[i - 1]) / 2 : v).concat(end);
-  const [finish, length] = marks.at(-1);
+  const [finish, length] = marks[marks.length - 1];
   function distance(t) {
     if (t < 3) return v * t * t / 6;
     for (let i = 0; i < marks.length; i++) {

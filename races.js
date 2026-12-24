@@ -13,14 +13,36 @@ function clock(t) {
   return Math.floor(tenths / 600) + ":" + ((tenths % 600) / 10).toFixed(1).padStart(4, "0");
 }
 const { sin, cos, PI } = Math;
+// Set in the page's head, for phones with little memory or an old Android.
+const weak = document.documentElement.classList.contains("lite");
+function fill(element, children) {
+  element.textContent = "";
+  element.append(...children);
+}
 
 // Build the static scenery once per course. Positions and colours are interleaved.
 // Material 1 adds grass grain, 2 fills the stands, 3 shades the sky.
 function landscape({ point, lap, straight, turn, radius }, finish) {
-  const vertices = [];
+  let vertices = new Float32Array(1 << 19);
+  let n = 0;
+  function vertex(p, colour, material) {
+    vertices[n++] = p[0];
+    vertices[n++] = p[1];
+    vertices[n++] = p[2];
+    vertices[n++] = colour >> 16;
+    vertices[n++] = (colour >> 8) & 255;
+    vertices[n++] = colour & 255;
+    vertices[n++] = material;
+  }
   function triangle(a, b, c, colour, material = 0) {
-    const rgb = [colour >> 16, (colour >> 8) & 255, colour & 255];
-    for (const p of [a, b, c]) vertices.push(...p, ...rgb, material);
+    if (n + 50 > vertices.length) {
+      const larger = new Float32Array(vertices.length * 2);
+      larger.set(vertices);
+      vertices = larger;
+    }
+    vertex(a, colour, material);
+    vertex(b, colour, material);
+    vertex(c, colour, material);
   }
   function panel(a, b, c, d, colour, material) {
     triangle(a, b, c, colour, material);
@@ -33,8 +55,9 @@ function landscape({ point, lap, straight, turn, radius }, finish) {
   function band(s, t, w, h, v, k, colour, material) {
     panel(at(s, w, h), at(t, w, h), at(t, v, k), at(s, v, k), colour, material);
   }
-  for (let s = 0; s < lap; s += 5) {
-    const t = Math.min(s + 5, lap);
+  const stride = weak ? 10 : 5;
+  for (let s = 0; s < lap; s += stride) {
+    const t = Math.min(s + stride, lap);
     band(s, t, -10, 0, 10, 0, s % 20 < 10 ? 0x8acd51 : 0x80c44c, 1);
     for (const side of [-1, 1]) {
       const w = side * 10;
@@ -87,7 +110,7 @@ function landscape({ point, lap, straight, turn, radius }, finish) {
         [x, y + h, z], colours[i % colours.length]);
     }
   }
-  for (let s = 0; s < lap; s += 6) {
+  for (let s = 0; s < lap; s += weak ? 12 : 6) {
     const [x, y, z] = at(s, 36 + rand() * 24, -4);
     const h = 8 + rand() * 12;
     crown(x, y, z, 8, h, [0x25766b, 0x369368, 0x4ba264]);
@@ -104,7 +127,9 @@ function landscape({ point, lap, straight, turn, radius }, finish) {
   }
   const ground = -0.6;
   panel([-1600, ground, -1600], [-1600, ground, 1600], [1600, ground, 1600], [1600, ground, -1600], 0x78b262, 1);
-  return new Float32Array(vertices);
+  // The sky: one triangle over the whole screen, drawn last.
+  for (const corner of [[-1, -1, 0], [3, -1, 0], [-1, 3, 0]]) vertex(corner, 0, 3);
+  return vertices.subarray(0, n);
 }
 
 function renderer(gl) {
@@ -193,10 +218,7 @@ function renderer(gl) {
   let previous, count;
   return (course, finish, view) => {
     if (previous !== course) {
-      const mesh = landscape(course, finish);
-      const data = new Float32Array(mesh.length + 21);
-      data.set(mesh);
-      data.set([-1,-1,0,0,0,0,3, 3,-1,0,0,0,0,3, -1,3,0,0,0,0,3], mesh.length);
+      const data = landscape(course, finish);
       gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
       count = data.length / 7;
       previous = course;
@@ -209,12 +231,13 @@ function renderer(gl) {
   };
 }
 
-const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+const gl = canvas.getContext("webgl2", { antialias: !weak, alpha: false });
 const paint = gl && renderer(gl);
 const flat = !gl && canvas.getContext("2d");
 let replay, width, height, sprites, events;
 let time = 0, rate = 4, camera = 0, angle = 0, zoom = 0;
 let pace = 1;
+let frames = 0;
 let playing = false, visible = false, frame, lastFrame;
 
 // Use the same camera for the mesh and the screen-facing artwork.
@@ -334,14 +357,16 @@ function draw() {
       labels.push({ x, bottom });
       label.style.bottom = "calc(100% + " + (top - bottom) + "px)";
     }
-    el.style.width = size + "px";
-    el.style.left = pos.x + "px";
-    el.style.top = pos.y + (map ? 14 : 0) + "px";
+    // Moving with a transform spares the browser a layout on every frame.
+    if (Math.abs(size - (el.size || 0)) > 0.4) el.style.width = (el.size = size) + "px";
+    el.style.transform = "translate(" + pos.x.toFixed(1) + "px," + (pos.y + (map ? 14 : 0)).toFixed(1) + "px) translate(-50%,-100%)";
     el.style.zIndex = Math.round(size);
     const bob = reduce.matches || map || time >= runner.finish ? 0 : sin(metres * 1.2 + i) * 3;
-    el.lastChild.style.transform = "translateY(" + (-Math.abs(bob)) + "%) rotate(" + bob + "deg)";
+    el.lastChild.style.transform = "translateY(" + (-Math.abs(bob)) + "%) rotate(" + (bob + (el.classList.contains("diamond") ? 45 : 0)) + "deg)";
   });
   $(".infield").hidden = !map;
+  // The picture moves every frame. The clock and the graph can wait for every third.
+  if (playing && ++frames % 3) return;
   $("#remaining").textContent = number(Math.ceil(race.metres - d)) + " m to go";
   $("#elapsed").textContent = clock(time);
   scrub.value = time;
@@ -350,7 +375,7 @@ function draw() {
   $("#cursor").setAttribute("transform", "translate(" + x + ")");
   $("#dot").setAttribute("cx", x);
   $("#dot").setAttribute("cy", 142 - 6.5 * speed(Math.min(time, race.time)));
-  const fact = events.findLast(([mark]) => d >= mark)[1];
+  const fact = events.filter(([mark]) => d >= mark).pop()[1];
   if ($("#moment").textContent !== fact) $("#moment").textContent = fact;
 }
 
@@ -379,6 +404,7 @@ function tick(now) {
   pace += ((slow ? Math.min(1, 0.6 / rate) : 1) - pace) * (1 - Math.exp(-dt * 5));
   $("#slow").hidden = !slow;
   if (playing) {
+    if (dt) adapt(dt);
     time = Math.min(replay.duration, time + dt * rate * pace);
     if (time === replay.duration) toggle(false);
   }
@@ -408,14 +434,24 @@ new IntersectionObserver(([entry]) => {
   observe();
 }).observe(scene);
 document.addEventListener("visibilitychange", observe);
-new ResizeObserver(() => {
+// Start sharp where that's cheap. If frames keep arriving late, draw fewer pixels.
+let quality = weak ? 1 : Math.min(devicePixelRatio, 2);
+let late = 0;
+function resize() {
   width = canvas.clientWidth;
   height = canvas.clientHeight;
-  const scale = Math.min(devicePixelRatio, 2);
-  canvas.width = width * scale;
-  canvas.height = height * scale;
+  canvas.width = Math.round(width * quality);
+  canvas.height = Math.round(height * quality);
   schedule();
-}).observe(scene);
+}
+function adapt(dt) {
+  late = dt > 0.028 && dt < 0.4 ? late + 1 : Math.max(0, late - 0.5);
+  if (late < 8 || quality < 0.6) return;
+  late = 0;
+  quality *= 0.75;
+  resize();
+}
+new ResizeObserver(resize).observe(scene);
 
 function choose(index) {
   select.selectedIndex = index;
@@ -456,7 +492,7 @@ function choose(index) {
     ...events.slice(events[0][1] === start ? 1 : 0).map(([mark, text]) => [
       mark === metres ? "Result" : mark === 0 ? "Start" : split && mark === 1000 ? "1,000 m" : "In running", text]),
   ];
-  $("tbody").replaceChildren();
+  $("tbody").textContent = "";
   for (const [key, value] of rows) {
     const row = $("tbody").insertRow();
     const th = document.createElement("th");
@@ -466,8 +502,8 @@ function choose(index) {
     row.insertCell().textContent = value;
   }
   sprites = runners.map(sprite);
-  $(".sprites").replaceChildren(...sprites);
-  $(".legend").replaceChildren(...runners.map(({ name }) => {
+  fill($(".sprites"), sprites);
+  fill($(".legend"), runners.map(({ name }) => {
     const key = document.createElement("span");
     const [colour, , shape] = styles[name];
     key.className = shape || "disc";
@@ -521,7 +557,7 @@ document.addEventListener("fullscreenchange", () =>
   $("#full").textContent = document.fullscreenElement ? "Leave full screen" : "Full screen");
 
 // Addresses look like #kikuka-sho or #kikuka-sho@182.5, a race and a moment in it.
-const slug = race => race.name.toLowerCase().replaceAll(" ", "-");
+const slug = race => race.name.toLowerCase().split(" ").join("-");
 $("#share").onclick = async event => {
   const button = event.currentTarget;
   const moment = time > 0 && time < replay.duration ? "@" + time.toFixed(1) : "";

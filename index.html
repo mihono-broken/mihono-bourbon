@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <title>Mihono Bourbon, an Umamusume fan page</title>
+    <script src="lite.js"></script>
     <meta name="theme-color" content="#ee60a1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
@@ -38,7 +39,7 @@
     <main>
       <section class="hero">
         <div class="sun"></div>
-        <picture><source type="image/avif" srcset="assets/hero-racing-820.avif 820w, assets/hero-racing.avif 1140w" sizes="(max-width: 620px) min(103vw, 485px), min(60vw, 832px)" /><img class="art"
+        <picture><source type="image/avif" media="(max-width: 620px)" srcset="assets/hero-racing-640.avif" /><source type="image/avif" srcset="assets/hero-racing-820.avif 820w, assets/hero-racing.avif 1140w" sizes="min(60vw, 832px)" /><source type="image/webp" media="(max-width: 620px)" srcset="assets/hero-racing-640.webp" /><img class="art" data-art="racing"
           src="assets/hero-racing.webp"
           fetchpriority="high"
           width="1140"
@@ -81,7 +82,7 @@
 
         <div class="wrap">
           <h2>She wants to win the Triple Crown.</h2>
-          <picture><source type="image/avif" srcset="assets/uniform.avif" /><img class="uniform"
+          <picture><source type="image/avif" media="(max-width: 760px)" srcset="assets/uniform-300.avif" /><source type="image/avif" srcset="assets/uniform.avif" /><img class="uniform"
             src="assets/uniform.webp"
             width="520"
             height="1274"
@@ -171,7 +172,7 @@
         <div class="wrap">
           <div class="rice">
             <h2>Rice Shower</h2>
-            <picture><source type="image/avif" srcset="assets/rice.avif" /><img class="portrait"
+            <picture><source type="image/avif" media="(max-width: 620px)" srcset="assets/rice-260.avif" /><source type="image/avif" srcset="assets/rice.avif" /><img class="portrait"
               src="assets/rice.webp"
               width="400"
               height="1197"
@@ -326,13 +327,13 @@
           </div>
           <h3>Support cards</h3>
           <ul>
-            <li><span class="tags"><img src="assets/rarity-r.webp" width="88" height="36" alt="R" title="R" /> <img src="assets/type-power.webp" width="70" height="70" alt="Power" title="Power" /></span><picture><source type="image/avif" srcset="assets/card-academy-360.avif 360w, assets/card-academy.avif 600w" sizes="(max-width: 760px) 45vw, 250px" /><img src="assets/card-academy.webp" width="600" height="800" loading="lazy" alt="Bourbon in her school uniform, reaching out in a gym" /></picture>Tracen Academy</li>
-            <li><span class="tags"><img src="assets/rarity-sr.webp" width="88" height="36" alt="SR" title="SR" /> <img src="assets/type-power.webp" width="70" height="70" alt="Power" title="Power" /></span><picture><source type="image/avif" srcset="assets/card-pal-360.avif 360w, assets/card-pal.avif 600w" sizes="(max-width: 760px) 45vw, 250px" /><img src="assets/card-pal.webp" width="600" height="800" loading="lazy" alt="Bourbon lifting a barbell and watching herself in the gym mirror" /></picture>Pal-Assisted Training</li>
-            <li><span class="tags"><img src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img src="assets/type-stamina.webp" width="70" height="70" alt="Stamina" title="Stamina" /></span><picture><source type="image/avif" srcset="assets/card-fugue-360.avif 360w, assets/card-fugue.avif 600w" sizes="(max-width: 760px) 45vw, 250px" /><img src="assets/card-fugue.webp" width="600" height="800" loading="lazy" alt="Bourbon and Rice Shower in evening dresses, sitting together on a sofa" /></picture>Fugue of Fortune</li>
-            <li><span class="tags"><img src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img src="assets/type-wit.webp" width="70" height="70" alt="Wit" title="Wit" /></span><picture><source type="image/avif" srcset="assets/card-halloween-360.avif 360w, assets/card-halloween.avif 600w" sizes="(max-width: 760px) 45vw, 250px" /><img src="assets/card-halloween.webp" width="600" height="800" loading="lazy" alt="Bourbon in a hooded ghost costume with a pumpkin hat" /></picture>The Ghost Finds Halloween Magic</li>
-            <li><span class="tags"><img src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img src="assets/type-speed.webp" width="70" height="70" alt="Speed" title="Speed" /></span><picture><source type="image/avif" srcset="assets/card-party-360.avif 360w, assets/card-party.avif 600w" sizes="(max-width: 760px) 45vw, 250px" /><img src="assets/card-party.webp" width="600" height="800" loading="lazy" alt="Bourbon at a party with six friends, around balloons that read 1.5" /></picture>U &amp; Me</li>
-            <li><span class="tags"><img src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img src="assets/type-wit.webp" width="70" height="70" alt="Wit" title="Wit" /></span><picture><source type="image/avif" srcset="assets/card-picnic-360.avif 360w, assets/card-picnic.avif 600w" sizes="(max-width: 760px) 45vw, 250px" /><img src="assets/card-picnic.webp" width="600" height="800" loading="lazy" alt="Bourbon eating a rice ball at a picnic with Sakura Bakushin O" /></picture>Mission: Nourishing the Soul</li>
-            <li><span class="tags"><img src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img src="assets/type-power.webp" width="70" height="70" alt="Power" title="Power" /></span><picture><source type="image/avif" srcset="assets/card-spirit-360.avif 360w, assets/card-spirit.avif 600w" sizes="(max-width: 760px) 45vw, 250px" /><img src="assets/card-spirit.webp" width="600" height="800" loading="lazy" alt="Bourbon at night, surrounded by blue flames" /></picture><span lang="ja">無機の闘志</span></li>
+            <li><span class="tags"><img loading="lazy" src="assets/rarity-r.webp" width="88" height="36" alt="R" title="R" /> <img loading="lazy" src="assets/type-power.webp" width="70" height="70" alt="Power" title="Power" /></span><picture><source type="image/avif" media="(max-width: 760px)" srcset="assets/card-academy-360.avif" /><source type="image/avif" srcset="assets/card-academy.avif" /><img src="assets/card-academy.webp" width="600" height="800" loading="lazy" alt="Bourbon in her school uniform, reaching out in a gym" /></picture>Tracen Academy</li>
+            <li><span class="tags"><img loading="lazy" src="assets/rarity-sr.webp" width="88" height="36" alt="SR" title="SR" /> <img loading="lazy" src="assets/type-power.webp" width="70" height="70" alt="Power" title="Power" /></span><picture><source type="image/avif" media="(max-width: 760px)" srcset="assets/card-pal-360.avif" /><source type="image/avif" srcset="assets/card-pal.avif" /><img src="assets/card-pal.webp" width="600" height="800" loading="lazy" alt="Bourbon lifting a barbell and watching herself in the gym mirror" /></picture>Pal-Assisted Training</li>
+            <li><span class="tags"><img loading="lazy" src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img loading="lazy" src="assets/type-stamina.webp" width="70" height="70" alt="Stamina" title="Stamina" /></span><picture><source type="image/avif" media="(max-width: 760px)" srcset="assets/card-fugue-360.avif" /><source type="image/avif" srcset="assets/card-fugue.avif" /><img src="assets/card-fugue.webp" width="600" height="800" loading="lazy" alt="Bourbon and Rice Shower in evening dresses, sitting together on a sofa" /></picture>Fugue of Fortune</li>
+            <li><span class="tags"><img loading="lazy" src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img loading="lazy" src="assets/type-wit.webp" width="70" height="70" alt="Wit" title="Wit" /></span><picture><source type="image/avif" media="(max-width: 760px)" srcset="assets/card-halloween-360.avif" /><source type="image/avif" srcset="assets/card-halloween.avif" /><img src="assets/card-halloween.webp" width="600" height="800" loading="lazy" alt="Bourbon in a hooded ghost costume with a pumpkin hat" /></picture>The Ghost Finds Halloween Magic</li>
+            <li><span class="tags"><img loading="lazy" src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img loading="lazy" src="assets/type-speed.webp" width="70" height="70" alt="Speed" title="Speed" /></span><picture><source type="image/avif" media="(max-width: 760px)" srcset="assets/card-party-360.avif" /><source type="image/avif" srcset="assets/card-party.avif" /><img src="assets/card-party.webp" width="600" height="800" loading="lazy" alt="Bourbon at a party with six friends, around balloons that read 1.5" /></picture>U &amp; Me</li>
+            <li><span class="tags"><img loading="lazy" src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img loading="lazy" src="assets/type-wit.webp" width="70" height="70" alt="Wit" title="Wit" /></span><picture><source type="image/avif" media="(max-width: 760px)" srcset="assets/card-picnic-360.avif" /><source type="image/avif" srcset="assets/card-picnic.avif" /><img src="assets/card-picnic.webp" width="600" height="800" loading="lazy" alt="Bourbon eating a rice ball at a picnic with Sakura Bakushin O" /></picture>Mission: Nourishing the Soul</li>
+            <li><span class="tags"><img loading="lazy" src="assets/rarity-ssr.webp" width="88" height="36" alt="SSR" title="SSR" /> <img loading="lazy" src="assets/type-power.webp" width="70" height="70" alt="Power" title="Power" /></span><picture><source type="image/avif" media="(max-width: 760px)" srcset="assets/card-spirit-360.avif" /><source type="image/avif" srcset="assets/card-spirit.avif" /><img src="assets/card-spirit.webp" width="600" height="800" loading="lazy" alt="Bourbon at night, surrounded by blue flames" /></picture><span lang="ja">無機の闘志</span></li>
           </ul>
           <p><a href="gallery.html#fugue">Look through the cards in the gallery</a>.</p>
         </div>

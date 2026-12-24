@@ -100,6 +100,11 @@ The first and third corners start the bends. The second and fourth are halfway r
 ## Speed
 - Budget: on a phone with slow 4G (1.6 Mbps, 150 ms, 4x slower CPU), every page paints within a second and its main picture within 1.5 seconds.
 - Pictures are AVIF with a WebP fallback in `<picture>`, sized for where they're shown. `picture` is `display: contents` and `source` is `display: none`, or `source` becomes a grid item.
-- The font is split: everyday characters in `mplus1.woff2` (preloaded), kanji in `mplus1-kanji.woff2`. Weights 400 to 900 only. Subset from visible text, not from code.
+- One font file with everyday characters. The few kanji use the device’s own Japanese font. Weights 400 to 900 only. Subset from visible text, not from code.
 - `scripts/optimize.mjs` runs in the deploy only. Compare the live site with its output, not with the source.
 - Links in the header prerender on hover or touch.
+- Weak phones get the class `lite` from `lite.js`: two gigabytes of memory or less, data saving, Android 8 or older, or a median frame over 25 ms once loaded. It drops everything that moves all the time, and the 3D starts at one pixel per CSS pixel with half the scenery. The 3D also lowers its resolution by itself when frames run late, on any device.
+- Oldest browser that works: Chrome 81. So no individual `translate` or `rotate` in base styles, no `mask`, and no `findLast`, `at` or `replaceAll` in scripts. The deploy expands `inset` and the inline and block shorthands. Test with a Chromium snapshot (95 is base position 920003).
+- Don't animate or restyle on every scrolled frame. The chase and the timeline update eight times a second with a transition between.
+- The service worker opens saved pages at once and refreshes them behind the scenes. Every build has its own cache, and an untouched page reloads itself once when a new build arrives.
+- github.io uses a Let's Encrypt certificate, which Android before 7.1.1 doesn't trust. Chrome on such phones blocks the site. Firefox carries its own certificates.
