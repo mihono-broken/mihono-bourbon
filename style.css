@@ -546,41 +546,22 @@ button[aria-disabled="true"] {
   position: absolute;
   inset: 13px 13px auto;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 6px;
 }
-.tags b {
-  padding: 3px 12px;
-  border-radius: 20px;
-  background: white;
-  color: var(--ink);
-  font-size: 15px;
-  line-height: 1.5;
+.tags [src*="rarity"] {
+  width: 76px;
 }
-.tags .ssr {
-  background: linear-gradient(100deg, #ff9ccb, #fff27a 50%, #8be6f2);
-  font-weight: 900;
+.tags [src*="type"] {
+  width: 42px;
 }
-.tags .r {
-  background: #cfd4dd;
-  font-weight: 900;
+.cards .note img {
+  display: inline-block;
+  width: auto;
+  height: 22px;
+  vertical-align: -5px;
 }
-.tags .speed {
-  background: #1766c9;
-  color: white;
-}
-.tags .stamina {
-  background: #c62f3b;
-  color: white;
-}
-.tags .power {
-  background: #ffa62b;
-}
-.tags .wit {
-  background: #0c7d57;
-  color: white;
-}
-.cards li img {
+.cards li > img {
   width: 100%;
   margin-bottom: 10px;
   border: 5px solid white;
@@ -894,9 +875,11 @@ details p {
   .tags {
     inset: 9px 9px auto;
   }
-  .tags b {
-    padding: 2px 8px;
-    font-size: 13px;
+  .tags [src*="rarity"] {
+    width: 54px;
+  }
+  .tags [src*="type"] {
+    width: 32px;
   }
   .picks,
   .end,
