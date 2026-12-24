@@ -33,8 +33,6 @@ function landscape({ point, lap, straight, turn, radius }, finish) {
   function band(s, t, w, h, v, k, colour, material) {
     panel(at(s, w, h), at(t, w, h), at(t, v, k), at(s, v, k), colour, material);
   }
-  const ground = -0.6;
-  panel([-1600, ground, -1600], [-1600, ground, 1600], [1600, ground, 1600], [1600, ground, -1600], 0x78b262, 1);
   for (let s = 0; s < lap; s += 5) {
     const t = Math.min(s + 5, lap);
     band(s, t, -10, 0, 10, 0, s % 20 < 10 ? 0x8acd51 : 0x80c44c, 1);
@@ -104,6 +102,8 @@ function landscape({ point, lap, straight, turn, radius }, finish) {
     crown(-straight / 2 + 920 * cos(a), -35, turn * radius + 920 * sin(a),
       140 + 160 * rand(), 68 + 76 * rand(), [0x427d89, 0x5ca8a2, 0x539595]);
   }
+  const ground = -0.6;
+  panel([-1600, ground, -1600], [-1600, ground, 1600], [1600, ground, 1600], [1600, ground, -1600], 0x78b262, 1);
   return new Float32Array(vertices);
 }
 
@@ -403,6 +403,7 @@ new ResizeObserver(() => {
 
 function choose(index) {
   select.selectedIndex = index;
+  select.classList.toggle("long", index === 2);
   const race = races[index];
   replay = model(race);
   const { runners, course, duration, speed } = replay;
@@ -450,11 +451,20 @@ function choose(index) {
   }
   sprites = runners.map(sprite);
   $(".sprites").replaceChildren(...sprites);
+  $(".legend").replaceChildren(...runners.map(({ name }) => {
+    const key = document.createElement("span");
+    const [colour, , shape] = styles[name];
+    key.className = shape || "disc";
+    key.style.setProperty("--silk", colour);
+    key.textContent = name;
+    return key;
+  }));
   $("#curve").setAttribute("d", Array.from({ length: 385 }, (_, i) =>
     (i ? "L" : "M") + (32 + i) + " " + (142 - 6.5 * speed(race.time * i / 384))).join(""));
   $("#final").textContent = clock(race.time);
   scrub.max = duration;
   time = reduce.matches ? duration : 0;
+  scrub.value = time;
   toggle(false);
 }
 races.forEach(race => select.add(new Option(race.name)));
