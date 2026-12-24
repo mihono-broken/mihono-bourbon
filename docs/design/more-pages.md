@@ -74,3 +74,18 @@ These override anything above that conflicts.
 9. **Font.** Re-subset from the original in google/fonts (`ofl/mplus1`) with FontTools in a throwaway venv outside the repo, covering all four pages and all script strings. Write "heavy" and "yielding" in English only. `∞` and `☆` may fall back to the system font.
 10. **Colour.** Neon blue is never text or a thin line on white. The timeline and race pages use the dark ink ground, where it passes.
 11. **Gallery weight.** Thumbnails (WebP, about 320 px wide) load in the grid, lazily below the fold; full pictures load when opened. The slider loads its two pictures when it nears the screen. The 400 KB limit counts what loads before any scrolling at 1280 × 800.
+
+## Replay sources and geometry
+
+The [JRA record](https://www.jra.go.jp/gallery/3minmeiba/horse34/), [JRA-VAN](https://jra-van.jp/fun/memorial/1989103049.html) and the [Japanese biography and results table](https://ja.wikipedia.org/wiki/ミホノブルボン) give the dates, fields, horse numbers, going, times, margins, splits and race descriptions above. [JBIS](https://www.jbis.or.jp/race/result/19921108/108/10/) supplies the other two Kikuka Sho times, including Kyoei Bowgun in 16th at 3:07.8. He stays in the model. His late gap is interpolated to that time. Rice Shower meets Bourbon at 2,900 m and finishes in 3:05.0. Their published margin is reported separately because the two times are rounded to tenths.
+
+Modern turf A courses, in metres. Starts count forward from the finish modulo one lap, derived from race distance. The finish is at the end of the straight in the simplified geometry. Heights interpolate between the features described by JRA. The locations between them, scenery and lateral spacing are illustrative.
+
+| JRA | Direction | Lap | Straight | Start | Elevation |
+|---|---|---:|---:|---|---|
+| [Chukyo](https://www.jra.go.jp/facilities/race/chukyo/course/) | left | 1705.9 | 412.5 | 705.9 | 3.5 range, highest mid-backstretch, about 2 up the straight. The old lap was 1600 with a 313.8 straight. |
+| [Tokyo](https://www.jra.go.jp/facilities/race/tokyo/course/) | left | 2083.1 | 525.9 | 483.1 (1600), 1766.2 (2400) | 2.7 range, down 1.9 then up 1.5 before turn three, up 2 from 460 to 300 out. |
+| [Nakayama](https://www.jra.go.jp/facilities/race/nakayama/course/) | right | 1839.7 outer, 1667.1 inner | 310 | 239.7 outer (1600), 1534.2 (1800), 1334.2 (2000) | 5.3 range, highest before turn two, up 2.2 from 180 to 70 out. |
+| [Kyoto](https://www.jra.go.jp/facilities/race/kyoto/course/) | right | 1894.3 outer | 403.7 | 1588.6 (2200), 788.6 (3000) | 4.3 up from mid-backstretch to turn three and back down towards turn four. |
+
+The first and third corners start the bends. The second and fourth are halfway round them. Kyoto’s downhill mark is halfway from the third to the fourth on the last lap. The three-length estimate opens smoothly from a standing start. Each runner stops at the line.
