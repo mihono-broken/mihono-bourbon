@@ -1,0 +1,259 @@
+.silks {
+  padding-block: clamp(48px, 8vw, 120px);
+  background:
+    radial-gradient(circle at 92% 30%, var(--yellow) 0 clamp(70px, 13vw, 190px), transparent 0),
+    radial-gradient(circle at 70% 115%, var(--yellow) 0 clamp(50px, 9vw, 130px), transparent 0),
+    var(--pink);
+}
+.silks h1 {
+  max-width: 9em;
+  font-size: clamp(42px, 8.4vw, 116px);
+}
+.silks p {
+  max-width: 36ch;
+  margin-top: 24px;
+  font-size: clamp(17px, 1.8vw, 22px);
+  font-weight: 500;
+}
+main > section:not(.silks) {
+  padding-block: clamp(48px, 7vw, 96px);
+}
+main section p {
+  max-width: 62ch;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+.narrow > * {
+  max-width: 760px;
+  margin-inline: auto;
+}
+.tint {
+  background: var(--steel);
+}
+.ink {
+  background: var(--ink);
+  color: white;
+}
+sup {
+  line-height: 0;
+}
+sup a {
+  padding: 4px 3px;
+  font-weight: 700;
+  text-decoration: none;
+}
+sup a:hover {
+  text-decoration: underline;
+}
+.tree {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  grid-auto-flow: column;
+  gap: 5px;
+}
+.tree button {
+  min-width: 0;
+  min-height: 38px;
+  margin: 0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--steel);
+  font-size: 14px;
+  line-height: 1.2;
+}
+.tree .g0 {
+  grid-column: 1;
+  grid-row: 1 / 9;
+}
+.tree .g1 {
+  grid-column: 2;
+  grid-row: span 4;
+}
+.tree .g2 {
+  grid-column: 3;
+  grid-row: span 2;
+}
+.tree .g3 {
+  grid-column: 4;
+}
+.tree button:hover {
+  background: var(--yellow);
+}
+.tree [aria-pressed="true"] {
+  background: var(--pink);
+}
+#note {
+  min-height: 5em;
+  margin-top: 16px;
+}
+.hill {
+  position: relative;
+}
+.hill svg {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background: var(--rice);
+}
+.hill img {
+  --up: 0;
+  position: absolute;
+  width: 16%;
+  height: auto;
+  left: calc(var(--up) * 80%);
+  bottom: calc(12.5% + var(--up) * 58%);
+}
+.hill output {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  color: var(--ink);
+  font-size: clamp(16px, 2vw, 24px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.rivals ol {
+  display: grid;
+  gap: 22px;
+  margin-top: 32px;
+  list-style: none;
+}
+.lane {
+  --unit: calc((100% - 150px) / 10.25);
+  position: relative;
+  height: 74px;
+  margin-top: 6px;
+  border-bottom: 6px solid #9bd265;
+  background: linear-gradient(90deg, #dff1c8, #c6e6a2);
+}
+.lane img {
+  position: absolute;
+  bottom: -2px;
+  width: 68px;
+  height: 68px;
+  left: calc(var(--unit) * (9 - var(--gap)));
+}
+.lane .him {
+  left: calc(var(--unit) * 9);
+}
+.fine {
+  margin-top: 18px;
+  font-size: 15px;
+}
+.dots {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+.dots caption {
+  text-align: start;
+  font-weight: 700;
+}
+.dots th {
+  width: 34%;
+  padding: 9px 12px 9px 0;
+  text-align: start;
+  font-weight: 500;
+}
+.dots td {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 0;
+}
+.plot {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  margin-inline: 9px;
+  background: #cfd4dd;
+}
+.plot i {
+  position: absolute;
+  top: -8px;
+  left: calc(var(--at, 0) * 100%);
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  transition: left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dots b {
+  width: 5.4em;
+  font-variant-numeric: tabular-nums;
+}
+.dots tr:hover {
+  background: #f3f5f8;
+}
+#reading {
+  min-height: 3.2em;
+  margin-top: 20px;
+}
+.references {
+  background: var(--steel);
+}
+.references ol {
+  columns: 2;
+  column-gap: 7%;
+  margin-top: 24px;
+  padding-left: 1.6em;
+}
+.references li {
+  margin-bottom: 14px;
+  padding-left: 6px;
+  break-inside: avoid;
+}
+.references li:target {
+  background: var(--yellow);
+}
+@supports (animation-timeline: view()) {
+  .lane img:first-child {
+    animation: chase linear both;
+    animation-timeline: view();
+    animation-range: entry 40% cover 38%;
+  }
+}
+@keyframes chase {
+  from {
+    left: 0;
+  }
+}
+@media (max-width: 860px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+  .references ol {
+    columns: 1;
+  }
+}
+@media (max-width: 480px) {
+  .tree button {
+    padding-inline: 3px;
+    font-size: 12px;
+  }
+  .dots th {
+    width: 40%;
+    font-size: 14px;
+  }
+  .dots td {
+    gap: 6px;
+  }
+  .lane {
+    --unit: calc((100% - 82px) / 10.25);
+    height: 56px;
+  }
+  .lane img {
+    width: 50px;
+    height: 50px;
+  }
+}
+main .choices:not([hidden]) {
+  margin-top: 20px;
+}

@@ -364,51 +364,6 @@ function direct() {
   return [[0, 0.7, 0.25][Math.floor(d / 420) % 3], 0, 1.8];
 }
 
-// Hoofbeats and a crowd, built from noise the first time someone asks for sound.
-let audio;
-function listen() {
-  const context = new AudioContext();
-  const buffer = context.createBuffer(1, context.sampleRate * 2, context.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-  const master = new GainNode(context, { gain: 0 });
-  master.connect(context.destination);
-  const crowd = new AudioBufferSourceNode(context, { buffer, loop: true });
-  const roar = new GainNode(context, { gain: 0 });
-  crowd.connect(new BiquadFilterNode(context, { type: "bandpass", frequency: 720, Q: 0.6 })).connect(roar).connect(master);
-  crowd.start();
-  return { context, buffer, master, roar, strides: [] };
-}
-function hoof(at, strength, pan) {
-  const { context, buffer, master } = audio;
-  const source = new AudioBufferSourceNode(context, { buffer });
-  const gain = new GainNode(context, { gain: strength });
-  gain.gain.setTargetAtTime(0, at + 0.012, 0.035);
-  source.connect(new BiquadFilterNode(context, { type: "lowpass", frequency: 210 + Math.random() * 90, Q: 2.5 }))
-    .connect(gain).connect(new StereoPannerNode(context, { pan })).connect(master);
-  source.start(at, Math.random(), 0.22);
-}
-function hear(on) {
-  if (!audio) return;
-  const { context, master, roar, strides } = audio;
-  const now = context.currentTime;
-  master.gain.setTargetAtTime(on && sound ? 0.9 : 0, now, 0.08);
-  if (!on || !sound) return;
-  const { runners, race } = replay;
-  const left = race.metres - runners[0].at(time);
-  roar.gain.setTargetAtTime(0.03 + 0.3 * Math.max(0, 1 - left / 550) ** 2, now, 0.3);
-  runners.forEach((runner, i) => {
-    if (time >= runner.finish) return;
-    // A racing stride covers about seven metres. Fast playback keeps a believable rhythm.
-    const beat = 7 / (17 * Math.min(1.5, Math.max(0.75, rate * pace)));
-    if (now < (strides[i] ?? 0)) return;
-    strides[i] = now + beat;
-    for (const [k, part] of [0, 0.17, 0.32, 0.47].entries())
-      hoof(now + 0.02 + beat * part, [0.8, 1, 1, 0.7][k] * (i ? 0.45 : 0.9), [0, -0.5, 0.5][i]);
-  });
-}
-let sound = false;
-
 function schedule() {
   if (visible && !document.hidden && !frame) frame = requestAnimationFrame(tick);
 }
@@ -433,7 +388,6 @@ function tick(now) {
   angle = ease(angle, side);
   zoom = ease(zoom, overhead);
   draw();
-  hear(playing && !document.hidden);
   if (playing || angle !== side || zoom !== overhead) schedule();
   else lastFrame = null;
 }
@@ -441,12 +395,10 @@ function toggle(value) {
   playing = value;
   play.textContent = playing ? "Pause" : time >= replay.duration ? "Replay" : "Play";
   lastFrame = null;
-  if (!playing) hear(false);
   schedule();
 }
 function observe() {
   if (!visible || document.hidden) {
-    hear(false);
     cancelAnimationFrame(frame);
     frame = lastFrame = null;
   } else schedule();
@@ -562,13 +514,6 @@ else {
   $("#camera").hidden = true;
 }
 
-$("#sound").onclick = event => {
-  sound = !sound;
-  audio ??= listen();
-  audio.context.resume();
-  event.currentTarget.setAttribute("aria-pressed", String(sound));
-  schedule();
-};
 const player = $(".player");
 $("#full").hidden = !document.fullscreenEnabled;
 $("#full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : player.requestFullscreen();

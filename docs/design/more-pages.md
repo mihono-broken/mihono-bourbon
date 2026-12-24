@@ -92,7 +92,7 @@ The first and third corners start the bends. The second and fourth are halfway r
 
 ## Added after launch
 - **Director camera**, on by default: opens on the runners, rises over the course, follows them, then stands by the rail for the straight. It slows the last 110 metres. The other cameras never change the speed.
-- **Sound**, off until asked for: hoofbeats and a crowd made from noise with Web Audio. No recordings.
 - **Addresses** such as `races.html#kikuka-sho@182.5` open a race at a moment. The home chart and the timeline link to each race.
 - **Full screen** and keyboard control (Space, arrow keys), a `404.html`, link previews for each page and prefetching between pages.
 - Test 3D in headless Chromium with `--enable-unsafe-swiftshader --use-angle=swiftshader`. Without them the page shows the flat fallback.
+- **The horse** (`horse.html`): his background as a long read with numbered references, a family tree, the slope in real time, the five meetings with Rice Shower and a race-by-race chart. Sound was tried on the race page and removed at the owner’s request.
