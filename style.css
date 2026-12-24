@@ -627,15 +627,19 @@ button[aria-disabled="true"] {
   width: 100%;
   min-width: 0;
   min-height: 0;
-  margin: 0 0 10px;
-  padding: 0;
-  border: 5px solid white;
-  border-radius: 10px;
-  background: white;
+  margin: 0 0 11px;
+  padding: 5px;
+  border: 2px solid transparent;
+  border-radius: 11px;
+  /* The game's own frame colors: a bright band inside a darker edge. */
+  background:
+    linear-gradient(to bottom right, #f27af0 10%, #e85bf9 20%, #d456ff 30%, #a37afe 40%, #79ceff 50%, #4aeafe 60%, #61fbdc 70%, #90ffac 80%, #b7ff82 90%) padding-box,
+    linear-gradient(to bottom right, #e048e0 10%, #cf3deb 20%, #bc3df0 30%, #9251f0 40%, #27b0ee 60%, #30bcac 70%, #52c37a 80%, #6cc723 90%) border-box;
   overflow: hidden;
 }
 .foil img {
   width: 100%;
+  border-radius: 5px;
 }
 .foil::before,
 .foil::after {
@@ -645,6 +649,8 @@ button[aria-disabled="true"] {
   pointer-events: none;
 }
 .foil::before {
+  inset: 5px;
+  border-radius: 5px;
   background:
     repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 4px),
     repeating-linear-gradient(

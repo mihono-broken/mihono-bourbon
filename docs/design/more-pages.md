@@ -104,6 +104,7 @@ The first and third corners start the bends. The second and fourth are halfway r
 - **The phone crash** on Home is a blue screen in the style of Windows. `assets/sad-bourbon.png` is our own white pixel drawing, a sideways “:(” with horse ears. Keep it plain and one colour; a detailed colour portrait was turned down.
 - **Spelling** on the site is American (meters, counterclockwise). Names inside the code stay as they are.
 - The chibis face right, so they’re mirrored on counterclockwise courses.
+- **SSR cards** on Home have a rainbow frame, drawn in CSS with colors sampled from the game’s card icons, and a foil layer. Light crosses a card when it’s clicked and when it’s left. R and SR stay plain.
 - Test 3D in headless Chromium with `--enable-unsafe-swiftshader --use-angle=swiftshader`. Without them the page shows the flat fallback.
 - **The horse** (`horse.html`): his background as a long read with numbered references, a family tree, the slope in real time, the five meetings with Rice Shower and a race-by-race chart. Sound was tried on the race page and removed at the owner’s request.
 
