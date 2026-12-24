@@ -16,8 +16,8 @@ Keep the page in English. Leave out the old games, training guides, calculators,
 3. The staring contest belongs beside those habits. Hide it when JavaScript is unavailable.
 4. Rice Shower gets the larger blue panel and a scene from season two. Five other friends follow in short paragraphs.
 5. The horse’s debut introduces the eight races. Tags mark the three Triple Crown races. The bars run once at one speed when the chart scrolls into view, and Rice Shower passes at 2,900 of 3,000 metres. Without JavaScript or with reduced motion they show the results straight away. End with the final encounter with Rice Shower and the margin that cost him the Triple Crown.
-6. The two playable versions with their skills, then six support card illustrations with the titles GameTora lists. Tapping a small Bourbon makes her hop.
-7. Recommend one episode, one chapter and one solo. Tell readers that the linked guides are in Japanese.
+6. The two playable versions with their skills, then six support card illustrations with the titles, rarities and types GameTora lists. Tapping a small Bourbon makes her hop.
+7. Recommend one episode, one chapter and one solo. Link to English pages on the Umamusume Wiki and say that it’s fan-run; the official Japanese pages are in the sources.
 8. A small Bourbon chases a small Rice along the bottom edge as the page scrolls, as in the episode 7 clip, and catches up at the end. Thunder, the phone crash and the staring contest’s slow lean are the other toys. Nothing moves with reduced motion.
 9. The Crunchyroll clip is a link that becomes a youtube-nocookie player when clicked, so nothing third-party loads before that.
 10. Keep the unofficial status and copyright visible. Put supporting sources in native `details` so they work without scripts.
