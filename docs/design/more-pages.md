@@ -99,6 +99,8 @@ The first and third corners start the bends. The second and fourth are halfway r
 - The 3D course is built in small steps after the page has painted, and rebuilt if a phone takes the graphics memory back.
 - The Android emulator (Chrome 133 on SwiftShader) shows every WebGL canvas as black, even a bare test page. Use a real phone to check the 3D.
 - **Running chibis.** Bourbon and Rice Shower run in 12 frames while the replay plays. No official running art was found, so `scripts/run-cycle.py` makes `assets/run-*.webp` from the standing chibis: it swings the legs and paints in the tail behind them. They stand still at the start, the finish, on the map and for reduced motion. The game’s pixel sprites aren’t wanted.
+- From 761 px wide, Home’s section links stick under the header. The bar is a direct child of `main` so it lasts the whole page.
+- The Valentine picture is cut from the wiki’s [full-body art](https://umamusu.wiki/File:Mihono_Bourbon_Alt_Full.png), which has a white background. It’s used at its own size.
 - Test 3D in headless Chromium with `--enable-unsafe-swiftshader --use-angle=swiftshader`. Without them the page shows the flat fallback.
 - **The horse** (`horse.html`): his background as a long read with numbered references, a family tree, the slope in real time, the five meetings with Rice Shower and a race-by-race chart. Sound was tried on the race page and removed at the owner’s request.
 

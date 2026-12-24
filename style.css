@@ -294,7 +294,7 @@ h1 {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 18px 24px;
-  margin: calc(-1 * clamp(48px, 7vw, 96px)) 0 clamp(48px, 7vw, 96px);
+  margin: 0;
   padding: 22px max(18px, 5vw, 50% - 536px);
   background: var(--ink);
   color: white;
@@ -1249,7 +1249,7 @@ header nav a {
 }
 .sections {
   justify-content: center;
-  margin: calc(-1 * clamp(48px, 7vw, 96px)) auto clamp(48px, 7vw, 96px);
+  margin: 0;
   background: var(--ink);
   color: white;
   gap: clamp(12px, 4vw, 52px);
@@ -1259,6 +1259,17 @@ header nav a {
   text-decoration: none;
   padding: 8px 0 12px;
   font-weight: 700;
+}
+/* On wide screens the section links stay under the header all the way down the page. */
+@media (min-width: 761px) and (min-height: 500px) {
+  .sections {
+    position: sticky;
+    top: 60px;
+    z-index: 1;
+  }
+  main > section[id] {
+    scroll-margin-top: 44px;
+  }
 }
 @media (max-width: 700px) {
   header nav {
