@@ -1,0 +1,118 @@
+.intro {
+  position: relative;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #865267;
+  isolation: isolate;
+}
+.intro p {
+  width: 58%;
+  max-width: 30em;
+  margin-block: 22px;
+  font-size: clamp(18px, 2vw, 24px);
+}
+.choices button {
+  min-width: 80px;
+}
+.portrait {
+  position: absolute;
+  inset: 0 0 0 60%;
+  overflow: hidden;
+  z-index: -1;
+}
+.portrait img {
+  position: absolute;
+  height: 138%;
+  left: 50%;
+  top: 0;
+  translate: -50%;
+}
+.portrait .sun {
+  width: min(75%, 315px);
+  background: var(--pink);
+  left: 50%;
+  translate: -50%;
+  top: 22%;
+}
+.lives {
+  display: flex;
+  gap: 8%;
+  margin: 44px 0;
+}
+.lives section {
+  flex: 1;
+  max-width: 40em;
+  --colour: var(--pink);
+}
+.lives .her { --colour: var(--neon); }
+h2 {
+  color: var(--colour);
+  font-size: clamp(26px, 3.2vw, 40px);
+  margin-bottom: 32px;
+  animation: none;
+}
+ol {
+  position: relative;
+  list-style: none;
+  margin-left: 10px;
+  isolation: isolate;
+}
+ol::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(var(--colour) var(--progress, 100%), #784757 0);
+  z-index: -1;
+}
+li {
+  position: relative;
+  padding: 0 0 28px 32px;
+}
+li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: -8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 5px solid var(--colour);
+}
+li:hover::before, li:focus-within::before {
+  background: var(--yellow);
+}
+li:last-child {
+  padding-bottom: 0;
+  background: var(--ink);
+}
+li a {
+  color: var(--colour);
+  font-weight: 800;
+  text-decoration-thickness: 1px;
+}
+li a + a {
+  margin-left: 10px;
+  font-weight: 500;
+  font-size: 14px;
+}
+li p {
+  margin-top: 5px;
+}
+.lives + p { color: #f2d8df; font-size: 14px; }
+@media (max-width: 700px) {
+  .lives { display: grid; gap: 42px; }
+  .intro { padding-bottom: 24px; }
+  .intro p { width: 100%; margin: 24px 0 18px; }
+  .intro h1 { padding: 40px 0 16px; }
+  .portrait {
+    inset: -10px -6% auto auto;
+    height: 110px;
+    width: 43%;
+    border-radius: 50%;
+  }
+  .portrait .sun { width: 65%; }
+  .portrait .sun::before { inset: -9px; }
+  li { padding-left: 24px; }
+}
