@@ -491,10 +491,11 @@ button[aria-disabled="true"] {
   background: var(--pink);
   position: relative;
 }
+/* Each circle is 26px wide and centered on the tip of its bar. */
 .bar::after {
   content: "";
   position: absolute;
-  right: 0;
+  right: -13px;
   top: -4px;
   width: 26px;
   height: 26px;
@@ -503,7 +504,7 @@ button[aria-disabled="true"] {
   border: 4px solid var(--ink);
 }
 .last .bar::after {
-  right: 26px;
+  right: 13px;
 }
 .last .bar {
   min-width: 78px;
@@ -512,7 +513,7 @@ button[aria-disabled="true"] {
 .last .bar::before {
   content: "";
   position: absolute;
-  right: 0;
+  right: -13px;
   top: -4px;
   width: 26px;
   height: 26px;
@@ -525,7 +526,7 @@ button[aria-disabled="true"] {
   width: 0;
 }
 .wait .last .bar::before {
-  right: 52px;
+  right: 39px;
 }
 .go .bar {
   animation: run calc(var(--m) * 1ms) linear;
@@ -542,10 +543,10 @@ button[aria-disabled="true"] {
 @keyframes pass {
   0%,
   93% {
-    right: 52px;
+    right: 39px;
   }
   96.7% {
-    right: 26px;
+    right: 13px;
   }
 }
 .run .t i {
