@@ -340,7 +340,8 @@ footer {
 .rice img {
   flex-shrink: 0;
   width: 42%;
-  max-width: 141px;
+  max-width: 200px;
+  margin-top: -130px;
   align-self: end;
 }
 .rice div {
@@ -409,7 +410,8 @@ footer p {
     padding-block: 30px;
   }
   .rice img {
-    max-width: 105px;
+    max-width: 130px;
+    margin-top: 0;
   }
   .friends,
   .stories {
