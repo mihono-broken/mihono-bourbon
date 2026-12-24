@@ -111,8 +111,11 @@ outfits.addEventListener("click", async (event) => {
   hero.alt = pick.dataset.alt;
   void hero.offsetWidth;
   hero.classList.add("in");
+  play(sun, "pulse");
 });
 outfits.hidden = false;
+
+const sun = document.querySelector(".sun");
 
 // Toys. Every line she says here is from the English version of the game.
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -131,9 +134,26 @@ const lines = [
 ];
 const line = document.querySelector(".line");
 const order = document.querySelector(".order");
+const heard = document.querySelector(".heard");
 let said = 0;
+let typing;
 order.addEventListener("click", () => {
-  line.textContent = "“" + lines[said++ % lines.length] + "”";
+  const words = "“" + lines[said++ % lines.length] + "”";
+  heard.textContent = words;
+  clearInterval(typing);
+  if (calm.matches) line.textContent = words;
+  else {
+    // She answers one character at a time.
+    let shown = 0;
+    line.classList.add("typing");
+    typing = setInterval(() => {
+      line.textContent = words.slice(0, ++shown);
+      if (shown < words.length) return;
+      clearInterval(typing);
+      line.classList.remove("typing");
+    }, 16);
+  }
+  play(sun, "pulse");
   if (!calm.matches)
     hero.animate(
       { transform: ["none", "scale(1.03, 0.97)", "scale(0.985, 1.05)", "none"] },
@@ -208,3 +228,19 @@ document.querySelector(".clip").addEventListener("click", (event) => {
   event.currentTarget.replaceWith(video);
   video.focus();
 });
+
+// Mark the section being read in the header.
+const links = [...document.querySelectorAll("nav a")];
+if ("IntersectionObserver" in window) {
+  const reading = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const link = links.find((other) => other.hash === "#" + target.id);
+        if (isIntersecting) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+    },
+    { rootMargin: "-45% 0px -54% 0px" },
+  );
+  for (const link of links) reading.observe(document.querySelector(link.hash));
+}

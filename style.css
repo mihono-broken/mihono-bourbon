@@ -21,7 +21,7 @@ body {
   --ink: #3a1420;
   --white: #fff;
   --steel: #e4e7ec;
-  --ring: #5fd8ea;
+  --neon: #3cfcfc;
   --rice: #3d3a8c;
   color: var(--ink);
   font:
@@ -64,7 +64,8 @@ a:hover {
   text-decoration-thickness: 0.14em;
 }
 :focus-visible {
-  outline: 3px solid var(--ring);
+  outline: 3px solid var(--neon);
+  box-shadow: 0 0 0 6px var(--ink);
   outline-offset: 3px;
 }
 a:focus-visible,
@@ -136,8 +137,13 @@ nav {
   gap: clamp(16px, 2.6vw, 36px);
   margin-left: auto;
 }
-nav a:hover {
-  box-shadow: inset 0 -4px var(--pink);
+nav a {
+  background: linear-gradient(var(--neon), var(--neon)) 0 100% / 0 5px no-repeat;
+  transition: background-size 0.25s;
+}
+nav a:hover,
+nav a[aria-current] {
+  background-size: 100% 5px;
 }
 
 .hero {
@@ -209,10 +215,36 @@ nav a:hover {
 .outfits button:hover:not([aria-disabled]) {
   background: none;
 }
-.outfits button:hover img,
+.outfits button:hover img {
+  background: var(--yellow);
+}
+.outfits button {
+  position: relative;
+  isolation: isolate;
+  background: none;
+}
 .outfits [aria-pressed="true"] img {
   background: var(--yellow);
-  border-color: var(--ink);
+  border-color: var(--neon);
+  box-shadow: 0 0 0 3px var(--ink);
+}
+.outfits [aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 4px;
+  left: 50%;
+  width: 60px;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  box-shadow: 0 0 20px 11px var(--neon);
+  animation: glow 2.6s ease-in-out infinite;
+}
+@keyframes glow {
+  50% {
+    opacity: 0.45;
+  }
 }
 .name {
   margin-left: max(5vw, 50% - 635px);
@@ -262,7 +294,7 @@ h1 {
   display: block;
   padding: 0 0 0 14px;
   border: 0;
-  border-left: 4px solid var(--pink);
+  border-left: 4px solid var(--neon);
 }
 .spec dt {
   font-weight: 400;
@@ -528,9 +560,12 @@ button[aria-disabled="true"] {
   padding-block: clamp(48px, 7vw, 96px);
 }
 .cards ul {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(14px, 2.4vw, 30px);
+  --gap: clamp(14px, 2.2vw, 26px);
+  --across: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -541,6 +576,7 @@ button[aria-disabled="true"] {
 }
 .cards li {
   position: relative;
+  width: calc((100% - (var(--across) - 1) * var(--gap)) / var(--across) - 0.1px);
 }
 .tags {
   position: absolute;
@@ -554,12 +590,6 @@ button[aria-disabled="true"] {
 }
 .tags [src*="type"] {
   width: 42px;
-}
-.cards .note img {
-  display: inline-block;
-  width: auto;
-  height: 22px;
-  vertical-align: -5px;
 }
 .cards li > img {
   width: 100%;
@@ -686,6 +716,157 @@ footer p {
 }
 details p {
   max-width: 68ch;
+}
+
+/* The neon ring from her ear, turning slowly around the yellow circle. */
+.sun {
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sun::before,
+.sun::after {
+  content: "";
+  position: absolute;
+  inset: -22px;
+  border-radius: 50%;
+}
+.sun::before {
+  background: conic-gradient(
+    var(--neon) 0 31%,
+    transparent 0 34%,
+    var(--neon) 0 37%,
+    transparent 0 40%,
+    var(--neon) 0 78%,
+    transparent 0 84%,
+    var(--neon) 0 86%,
+    transparent 0
+  );
+  mask: radial-gradient(closest-side, transparent calc(100% - 9px), black calc(100% - 8px));
+  animation: turn 48s linear infinite;
+}
+.sun::after {
+  border: 10px solid var(--neon);
+  opacity: 0;
+}
+.sun.pulse::after {
+  animation: pulse 0.8s ease-out;
+}
+@keyframes rise {
+  from {
+    transform: scale(0.7);
+  }
+}
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes pulse {
+  from {
+    opacity: 1;
+    transform: scale(0.86);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+.name > * {
+  animation: arrive 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.name h1 {
+  animation-delay: 0.08s;
+}
+.name .line {
+  animation-delay: 0.16s;
+}
+.name .order {
+  animation-delay: 0.24s;
+}
+.name .outfits {
+  animation-delay: 0.32s;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: -36px 0;
+  }
+}
+.line.typing::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 3px;
+  background: var(--neon);
+  vertical-align: -0.12em;
+}
+.heard {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.stare {
+  position: relative;
+}
+.stare.playing::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--neon);
+  box-shadow: 0 0 18px 5px var(--neon);
+  opacity: 0.75;
+  pointer-events: none;
+  animation: scan 3.2s ease-in-out infinite alternate;
+}
+.stare.playing .clock {
+  color: var(--neon);
+}
+@keyframes scan {
+  to {
+    top: 100%;
+  }
+}
+main {
+  overflow-x: clip;
+}
+/* Pictures slide in as they reach the screen. Browsers without this feature just show them. */
+@supports (animation-timeline: view()) {
+  .who .wrap > img:not(.startle),
+  .rice > img,
+  .cards li,
+  .versions > div,
+  .picks > div,
+  .design li,
+  h2 {
+    animation: enter linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+  .who .wrap > img:not(.startle) {
+    --from: 160px 0;
+    animation-range: entry 0% entry 45%;
+  }
+  .rice > img {
+    --from: 0 130px;
+    animation-range: entry 0% entry 60%;
+  }
+  .cards li {
+    --from: 0 90px;
+    animation-range: entry 0% entry 55%;
+  }
+  .cards li:nth-child(even) {
+    --from: 0 150px;
+  }
+  .versions > div:nth-child(2) {
+    --from: 70px 0;
+  }
+}
+@keyframes enter {
+  from {
+    translate: var(--from, -70px 0);
+  }
 }
 
 /* Toys. Nothing here moves for visitors who ask for reduced motion. */
@@ -870,7 +1051,7 @@ details p {
     grid-column: 1 / -1;
   }
   .cards ul {
-    grid-template-columns: 1fr 1fr;
+    --across: 2;
   }
   .tags {
     inset: 9px 9px auto;
@@ -1022,20 +1203,18 @@ details p {
   html {
     scroll-behavior: auto;
   }
-  .hero > img,
-  .hero > img.in {
-    animation: none;
-  }
-  .clip:hover img {
-    animation: none;
-  }
-  .cards li,
-  .stare.playing img {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
   .cards li:hover,
   .stare.playing img {
     transform: none;
+  }
+  .stare.playing::after {
+    display: none;
   }
 }
 @media (max-width: 389px) {

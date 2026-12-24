@@ -16,7 +16,7 @@ Keep the page in English. Leave out the old games, training guides, calculators,
 3. The staring contest belongs beside those habits. Hide it when JavaScript is unavailable.
 4. Rice Shower gets the larger blue panel and a scene from season two. Five other friends follow in short paragraphs.
 5. The horse’s debut introduces the eight races. Tags mark the three Triple Crown races. The bars run once at one speed when the chart scrolls into view, and Rice Shower passes at 2,900 of 3,000 metres. Without JavaScript or with reduced motion they show the results straight away. End with the final encounter with Rice Shower and the margin that cost him the Triple Crown.
-6. The two playable versions with their skills, then six support card illustrations with the titles, rarities and types GameTora lists. Tapping a small Bourbon makes her hop.
+6. The two playable versions with their skills, then seven support card illustrations (Pal-Assisted Training is cropped to her reflection) with the titles, rarities and types GameTora lists. Tapping a small Bourbon makes her hop.
 7. Recommend one episode, one chapter and one solo. Link to English pages on the Umamusume Wiki and say that it’s fan-run; the official Japanese pages are in the sources.
 8. A small Bourbon chases a small Rice along the bottom edge as the page scrolls, as in the episode 7 clip, and catches up at the end. Thunder, the phone crash and the staring contest’s slow lean are the other toys. Nothing moves with reduced motion.
 9. The Crunchyroll clip is a link that becomes a youtube-nocookie player when clicked, so nothing third-party loads before that.
@@ -24,7 +24,7 @@ Keep the page in English. Leave out the old games, training guides, calculators,
 
 ## Visuals and interaction
 
-- Use Bourbon’s pink `#ee60a1` for the hero and footer, with ink `#3a1420` for the text. The yellow circle `#f0ed41` echoes the silks and marks Bourbon in the chart. Reserve blue `#3d3a8c` for Rice, grey `#e4e7ec` for the chart background and cyan `#5fd8ea` for keyboard focus.
+- Use Bourbon’s pink `#ee60a1` for the hero and footer, with ink `#3a1420` for the text. The yellow circle `#f0ed41` echoes the silks and marks Bourbon in the chart. Reserve blue `#3d3a8c` for Rice, grey `#e4e7ec` for the chart background and neon blue `#3cfcfc`, sampled from her ear ring, for selection, focus, the ring in the hero and the contest’s scan line.
 - Serve M PLUS 1 locally as a variable WOFF2. Keep the English alphabet, the seven katakana in her name, digits, punctuation and fractions, plus the copyright symbol. Regenerate from the original with FontTools when adding characters. Ship the SIL Open Font License.
 - Use the existing Cygames WebP exports of Bourbon in racing, uniform and Starting Future outfits, and Rice Shower in uniform. Keep dimensions and alt text on each image. The [fan work guidelines](https://umamusume.com/fan-createdguide/) do not establish permission to redistribute official art.
 - On Start, focus the button and instantly center the contest before starting the timer. On very short screens prioritize the portrait. The first 700 ms count but ignore incidental input while the portrait is in view. Pointer movement, a tap, scrolling, a key or a resize ends the round after that. The ending gesture must not restart it. Announce results politely and keep the clock silent. Store the best time locally when possible, otherwise in memory.
