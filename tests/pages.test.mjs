@@ -41,3 +41,16 @@ test("every gallery picture has a copy for visitors without scripts", () => {
   assert.ok(later.length > 0);
   assert.deepEqual(copies, later);
 });
+
+test("the horse page has its family notes and figures in plain HTML too", () => {
+  const html = page("horse.html");
+  const notes = [...html.matchAll(/data-note="([^"]*)" data-ref="(\d+)"[^>]*>([^<]*)</g)].map(([, note, ref, name]) => name + ". " + note + ref);
+  const list = html.match(/<ul class="relatives">[\s\S]*?<\/ul>/)[0];
+  assert.equal(notes.length, 15);
+  assert.deepEqual([...list.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(match => text(match[1])), notes);
+  const figures = [...html.matchAll(/<th scope="row">([^<]*)<\/th><td data-odds="([\d.]+)" data-weight="(\d+)" data-last="([\d.]+)"/g)]
+    .map(([, name, odds, weight, last]) => name + odds + weight + " kg" + last + " s");
+  const table = html.match(/<table class="figures">[\s\S]*?<\/table>/)[0];
+  assert.deepEqual([...table.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].slice(1).map(match => text(match[1])), figures);
+  races.forEach((race, i) => assert.ok(figures[i].endsWith(race.last.toFixed(1) + " s")));
+});

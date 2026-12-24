@@ -234,6 +234,7 @@ details p { margin-top: 16px; }
   border-radius: 14px;
 }
 .sprites { isolation: isolate; }
+.waiting > * { visibility: hidden; }
 @media (max-width: 860px) {
   #meeting { white-space: pre-line; }
   select { font-size: clamp(15px, 5vw, 28px); }

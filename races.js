@@ -7,7 +7,8 @@ const scrub = $("#scrub");
 const select = $("select");
 const play = $("#play");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-const number = n => n.toLocaleString("en-US");
+// toLocaleString loads its language data first, which slow phones feel.
+const number = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/, ",");
 function clock(t) {
   const tenths = Math.round(t * 10);
   return Math.floor(tenths / 600) + ":" + ((tenths % 600) / 10).toFixed(1).padStart(4, "0");
@@ -22,7 +23,8 @@ function fill(element, children) {
 
 // Build the static scenery once per course. Positions and colours are interleaved.
 // Material 1 adds grass grain, 2 fills the stands, 3 shades the sky.
-function landscape({ point, lap, straight, turn, radius }, finish) {
+// It stops at every "yield", so the work can be spread out while the page loads.
+function* landscape({ point, lap, straight, turn, radius }, finish) {
   let vertices = new Float32Array(1 << 19);
   let n = 0;
   function vertex(p, colour, material) {
@@ -57,6 +59,7 @@ function landscape({ point, lap, straight, turn, radius }, finish) {
   }
   const stride = weak ? 10 : 5;
   for (let s = 0; s < lap; s += stride) {
+    yield;
     const t = Math.min(s + stride, lap);
     band(s, t, -10, 0, 10, 0, s % 20 < 10 ? 0x8acd51 : 0x80c44c, 1);
     for (const side of [-1, 1]) {
@@ -111,6 +114,7 @@ function landscape({ point, lap, straight, turn, radius }, finish) {
     }
   }
   for (let s = 0; s < lap; s += weak ? 12 : 6) {
+    yield;
     const [x, y, z] = at(s, 36 + rand() * 24, -4);
     const h = 8 + rand() * 12;
     crown(x, y, z, 8, h, [0x25766b, 0x369368, 0x4ba264]);
@@ -132,14 +136,18 @@ function landscape({ point, lap, straight, turn, radius }, finish) {
   return vertices.subarray(0, n);
 }
 
+const pause = () => new Promise(resolve => setTimeout(resolve));
+
 function renderer(gl) {
+  const parallel = gl.getExtension("KHR_parallel_shader_compile");
   const program = gl.createProgram();
+  const shaders = [];
   function shader(type, code) {
     const obj = gl.createShader(type);
     gl.shaderSource(obj, "#version 300 es\nprecision highp float;\n" + code);
     gl.compileShader(obj);
-    if (!gl.getShaderParameter(obj, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(obj));
     gl.attachShader(program, obj);
+    shaders.push(obj);
   }
   shader(gl.VERTEX_SHADER, `
     in vec3 position, rgb;
@@ -200,39 +208,63 @@ function renderer(gl) {
       pixel = vec4(mix(c,haze,(1.-exp(-depth*.00125))*(1.-smoothstep(.5,1.,-forward.y))),1.);
     }`);
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
-  gl.useProgram(program);
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  for (const [name, count, start] of [["position", 3, 0], ["rgb", 3, 3], ["material", 1, 6]]) {
-    const slot = gl.getAttribLocation(program, name);
-    gl.enableVertexAttribArray(slot);
-    gl.vertexAttribPointer(slot, count, gl.FLOAT, false, 28, start * 4);
-  }
   const uniforms = {};
-  for (const name of ["eye", "right", "up", "forward", "scale"]) {
-    uniforms[name] = gl.getUniformLocation(program, name);
-  }
-  gl.enable(gl.DEPTH_TEST);
-  gl.depthFunc(gl.LEQUAL);
   let previous, count;
-  return (course, finish, view) => {
+  function load(course, data) {
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    count = data.length / 7;
+    previous = course;
+  }
+  // Wait for the shaders without holding up the page, then build the first course a little at a time.
+  async function prepare(course, finish) {
+    while (parallel && !gl.isContextLost() && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) await pause();
+    if (gl.isContextLost()) return false;
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS))
+      throw Error([gl.getProgramInfoLog(program), ...shaders.map(obj => gl.getShaderInfoLog(obj))].join("\n"));
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    for (const [name, size, start] of [["position", 3, 0], ["rgb", 3, 3], ["material", 1, 6]]) {
+      const slot = gl.getAttribLocation(program, name);
+      gl.enableVertexAttribArray(slot);
+      gl.vertexAttribPointer(slot, size, gl.FLOAT, false, 28, start * 4);
+    }
+    for (const name of ["eye", "right", "up", "forward", "scale"]) {
+      uniforms[name] = gl.getUniformLocation(program, name);
+    }
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    const work = landscape(course, finish);
+    for (;;) {
+      await pause();
+      const until = performance.now() + 8;
+      let step;
+      do step = work.next(); while (!step.done && performance.now() < until);
+      if (gl.isContextLost()) return false;
+      if (step.done) {
+        load(course, step.value);
+        return true;
+      }
+    }
+  }
+  function paint(course, finish, view) {
     if (previous !== course) {
-      const data = landscape(course, finish);
-      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-      count = data.length / 7;
-      previous = course;
+      const work = landscape(course, finish);
+      let step;
+      do step = work.next(); while (!step.done);
+      load(course, step.value);
     }
     gl.viewport(0, 0, canvas.width, canvas.height);
     for (const key of ["eye", "right", "up", "forward"]) gl.uniform3fv(uniforms[key], view[key]);
     gl.uniform2f(uniforms.scale, 2 * view.focal / width, 2 * view.focal / height);
     gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, count);
-  };
+  }
+  return { prepare, paint };
 }
 
 const gl = canvas.getContext("webgl2", { antialias: !weak, alpha: false });
-const paint = gl && renderer(gl);
+let picture;
+let ready = !gl;
 const flat = !gl && canvas.getContext("2d");
 let replay, width, height, sprites, events;
 let time = 0, rate = 4, camera = 0, angle = 0, zoom = 0;
@@ -327,7 +359,7 @@ function draw() {
   const { runners, race, course, speed } = replay;
   const d = runners[0].at(time);
   const view = gl ? viewAt(d) : map2d();
-  if (gl) paint(course, race.metres, view);
+  if (gl) picture.paint(course, race.metres, view);
   const map = !gl || zoom > 0.75;
   scene.classList.toggle("map", map);
   const labels = [];
@@ -390,11 +422,11 @@ function direct() {
 }
 
 function schedule() {
-  if (visible && !document.hidden && !frame) frame = requestAnimationFrame(tick);
+  if (ready && visible && !document.hidden && !frame) frame = requestAnimationFrame(tick);
 }
 function tick(now) {
   frame = null;
-  if (document.hidden || !visible) return;
+  if (document.hidden || !visible || !ready) return;
   const dt = lastFrame == null ? 0 : (now - lastFrame) / 1000;
   lastFrame = now;
   const shot = camera ? [camera === 2 ? 1.23 : 0, camera === 3 ? 1 : 0, 12] : direct();
@@ -610,3 +642,20 @@ addEventListener("keydown", event => {
 address();
 // Start with the camera in place. Swinging into it would redraw the course many times while the page loads.
 [angle, zoom] = direct();
+async function start() {
+  const made = picture = renderer(gl);
+  if (!await made.prepare(replay.course, replay.race.metres) || made !== picture) return;
+  ready = true;
+  scene.classList.remove("waiting");
+  schedule();
+}
+if (gl) {
+  start();
+  // Phones may take the graphics memory back while the page is in the background.
+  canvas.addEventListener("webglcontextlost", event => {
+    event.preventDefault();
+    ready = false;
+    lastFrame = null;
+  });
+  canvas.addEventListener("webglcontextrestored", start);
+} else scene.classList.remove("waiting");

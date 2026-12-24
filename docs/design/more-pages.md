@@ -96,6 +96,8 @@ The first and third corners start the bends. The second and fourth are halfway r
 - **Full screen** and keyboard control (Space, arrow keys), a `404.html`, link previews for each page and prefetching between pages.
 - **All eight races**, a static table on Races. It works without JavaScript, and the script turns each name into a link that opens its replay. The rest of the player is hidden when scripts are off.
 - The camera starts in place. It used to swing in as the page loaded, which redrew the whole course several times.
+- The 3D course is built in small steps after the page has painted, and rebuilt if a phone takes the graphics memory back.
+- The Android emulator (Chrome 133 on SwiftShader) shows every WebGL canvas as black, even a bare test page. Use a real phone to check the 3D.
 - Test 3D in headless Chromium with `--enable-unsafe-swiftshader --use-angle=swiftshader`. Without them the page shows the flat fallback.
 - **The horse** (`horse.html`): his background as a long read with numbered references, a family tree, the slope in real time, the five meetings with Rice Shower and a race-by-race chart. Sound was tried on the race page and removed at the owner’s request.
 

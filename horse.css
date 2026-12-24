@@ -257,3 +257,35 @@ sup a:hover {
 main .choices:not([hidden]) {
   margin-top: 20px;
 }
+
+/* Shown when scripts are off, in place of the family tree and the chart. */
+.relatives {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0;
+  list-style: none;
+}
+.figures {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+.figures caption {
+  text-align: start;
+  font-weight: 700;
+}
+.figures th,
+.figures td {
+  padding: 9px 12px 9px 0;
+  border-bottom: 1px solid #cfd4dd;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+.figures td + td,
+.figures tr:first-child th {
+  white-space: nowrap;
+}
+#reading + noscript p {
+  margin-block: 14px;
+}
