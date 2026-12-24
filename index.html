@@ -28,6 +28,7 @@
         <a href="#bio">Profile</a>
         <a href="#rice">Rival</a>
         <a href="#races">Races</a>
+        <a href="#game">Game</a>
         <a href="#watch">Watch</a>
       </nav>
     </header>
@@ -43,11 +44,14 @@
         <div class="name">
           <p class="kana" lang="ja">ミホノブルボン</p>
           <h1>Mihono<br />Bourbon</h1>
-          <p>“Target acquired. Commencing Operation: Triple Crown.”</p>
+          <p class="line" aria-live="polite">“Target acquired. Commencing Operation: Triple Crown.”</p>
+          <button class="order" type="button" hidden>Give her an order</button>
           <div class="outfits" role="group" aria-label="Change her outfit" hidden>
             <button type="button" data-art="racing" data-alt="Mihono Bourbon in her racing outfit, one hand held out" aria-pressed="true"><img src="assets/pick-racing.webp" width="56" height="56" alt="" />Racing</button>
             <button type="button" data-art="school" data-alt="Mihono Bourbon in the Tracen Academy uniform, one hand held out" aria-pressed="false"><img src="assets/pick-school.webp" width="56" height="56" alt="" />School</button>
+            <button type="button" data-art="valentine" data-alt="Mihono Bourbon in her chocolate brown Valentine outfit" aria-pressed="false"><img src="assets/pick-valentine.webp" width="56" height="56" alt="" />Valentine</button>
             <button type="button" data-art="future" data-alt="Mihono Bourbon in her Starting Future outfit, one hand at her collar" aria-pressed="false"><img src="assets/pick-future.webp" width="56" height="56" alt="" />Starting Future</button>
+            <button type="button" data-art="concept" data-alt="Early concept art of Mihono Bourbon in her racing outfit, one leg raised" aria-pressed="false"><img src="assets/pick-concept.webp" width="56" height="56" alt="" />Concept art</button>
           </div>
         </div>
       </section>
@@ -56,6 +60,8 @@
           <div><dt>Birthday</dt><dd>25 April</dd></div>
           <div><dt>Height</dt><dd>160 cm</dd></div>
           <div><dt>Weight</dt><dd>No change</dd></div>
+          <div><dt>Shoes</dt><dd>24 cm</dd></div>
+          <div><dt>School</dt><dd>Senior Division</dd></div>
           <div><dt>Dorm</dt><dd>Ritto</dd></div>
           <div><dt>Voice</dt><dd>Ikumi Hasegawa <span lang="ja">長谷川育美</span></dd></div>
         </dl>
@@ -82,14 +88,22 @@
             All that training left her little time to talk to anyone. She thinks in numbers and
             barely changes expression. People call her the Cyborg.
           </p>
+          <blockquote>
+            “My name is Mihono Bourbon. My objective is to win the Triple Crown. Please refer to my
+            specs for information regarding my capabilities.”
+          </blockquote>
           <dl>
             <div>
               <dt>Her ears</dt>
               <dd>They perk up at a command even when she’s fast asleep.</dd>
             </div>
             <div>
+              <dt>Her tail</dt>
+              <dd>Rumour says it’s strong enough for her to stand on.</dd>
+            </div>
+            <div>
               <dt>Thunder</dt>
-              <dd>Her father once joked that it steals tails. She still believes him.</dd>
+              <dd>Her father once joked that it steals tails. She still believes him. <button class="small thunder" type="button" hidden>Make some thunder</button></dd>
             </div>
             <div>
               <dt>Appliances</dt>
@@ -97,7 +111,19 @@
             </div>
             <div>
               <dt>Wallpaper</dt>
-              <dd>Her phone crashes when she tries to set one.</dd>
+              <dd>Her phone crashes when she tries to set one. <button class="small crash" type="button" hidden>Help her try</button></dd>
+            </div>
+            <div>
+              <dt>Her room</dt>
+              <dd>A stuffed rabbit keeps watch while she’s out. She and her trainer won it from a crane game.</dd>
+            </div>
+            <div>
+              <dt>Before a race</dt>
+              <dd>She reads the humidity, temperature and wind with her eyes, ears and skin.</dd>
+            </div>
+            <div>
+              <dt>Piggyback</dt>
+              <dd>People who’ve had a ride say her back feels comfortingly wide.</dd>
             </div>
             <div>
               <dt>Her rule</dt>
@@ -243,23 +269,64 @@
               she tells you she wants to win.
             </p>
           </div>
+          <div class="design">
+            <h3>What she took from him</h3>
+            <ul>
+              <li><b>The nickname.</b> His stable called him the Cyborg because he ran at such a steady pace. Her mechanical outfit grew out of that.</li>
+              <li><b>The yellow circles.</b> His jockey wore pink with yellow circles. Look for them on her chest and shoes.</li>
+              <li><b>The silver hair ornaments.</b> They stand in for his white leather bridle.</li>
+              <li><b>The number.</b> Her racing outfit is called MB-19890425, which looks like her initials and the day he was born.</li>
+            </ul>
+          </div>
         </div>
       </section>
-      <section class="cards">
+      <section class="cards" id="game">
         <div class="wrap">
-          <h2>On the game’s support cards</h2>
+          <h2>Playing as her</h2>
+          <p class="lead">
+            The game has two versions of Bourbon. Both do best on turf at medium distances, running from
+            the front. Her career sets nine goals, and the last is to win the Arima Kinen.
+          </p>
+          <div class="versions">
+            <div>
+              <button class="poke" type="button" aria-label="Poke her"><img src="assets/chibi-racing.webp" width="256" height="256" loading="lazy" alt="Small cartoon Bourbon in her racing outfit" /></button>
+              <div>
+                <h3>MB-19890425</h3>
+                <p>
+                  <b>G00 1st. F∞;</b> speeds her up on the final straight, and does more if she’s stayed near the
+                  front all race. She gets 20% more from stamina training and 10% more from power.
+                </p>
+                <p>Global: 2 July 2025. Japan: 9 March 2021.</p>
+              </div>
+            </div>
+            <div>
+              <button class="poke" type="button" aria-label="Poke her"><img src="assets/chibi-valentine.webp" width="256" height="256" loading="lazy" alt="Small cartoon Bourbon in her Valentine outfit" /></button>
+              <div>
+                <h3>CODE: ICING</h3>
+                <p>
+                  <b>Operation Cacao</b> gives her a breather and a burst of speed when someone closes in on a
+                  corner mid-race. She gets 10% more from speed, stamina and power training.
+                </p>
+                <p>Global: 18 February 2026. Japan: 28 January 2022.</p>
+              </div>
+            </div>
+          </div>
+          <h3>Support cards</h3>
           <ul>
-            <li><img src="assets/card-academy.webp" width="450" height="600" loading="lazy" alt="Bourbon in her school uniform, reaching out in a gym" />Tracen Academy</li>
-            <li><img src="assets/card-fugue.webp" width="450" height="600" loading="lazy" alt="Bourbon and Rice Shower in evening dresses, sitting together on a sofa" />Fugue of Fortune</li>
-            <li><img src="assets/card-halloween.webp" width="450" height="600" loading="lazy" alt="Bourbon in a hooded ghost costume with a pumpkin hat" />The Ghost Finds Halloween Magic</li>
-            <li><img src="assets/card-spirit.webp" width="450" height="600" loading="lazy" alt="Bourbon at night, surrounded by blue flames" /><span lang="ja">無機の闘志</span></li>
+            <li><img src="assets/card-academy.webp" width="600" height="800" loading="lazy" alt="Bourbon in her school uniform, reaching out in a gym" />Tracen Academy</li>
+            <li><img src="assets/card-fugue.webp" width="600" height="800" loading="lazy" alt="Bourbon and Rice Shower in evening dresses, sitting together on a sofa" />Fugue of Fortune</li>
+            <li><img src="assets/card-halloween.webp" width="600" height="800" loading="lazy" alt="Bourbon in a hooded ghost costume with a pumpkin hat" />The Ghost Finds Halloween Magic</li>
+            <li><img src="assets/card-party.webp" width="600" height="800" loading="lazy" alt="Bourbon at a party with six friends, around balloons that read 1.5" />U &amp; Me</li>
+            <li><img src="assets/card-picnic.webp" width="600" height="800" loading="lazy" alt="Bourbon eating a rice ball at a picnic with Sakura Bakushin O" />Mission: Nourishing the Soul</li>
+            <li><img src="assets/card-spirit.webp" width="600" height="800" loading="lazy" alt="Bourbon at night, surrounded by blue flames" /><span lang="ja">無機の闘志</span></li>
           </ul>
+          <p class="note">There’s a seventh card too, called Pal-Assisted Training.</p>
         </div>
       </section>
       <section class="media" id="watch">
         <div class="wrap">
           <h2>Watch, read, listen</h2>
-          <p>All three links open official pages in Japanese.</p>
+          <p>These three links open official pages in Japanese.</p>
           <div class="picks">
             <div>
               <h3><a href="https://anime-umamusume.jp/archive/2nd/story/id_07.html">Season 2, episode 7</a></h3>
@@ -283,6 +350,23 @@
               </p>
             </div>
           </div>
+          <a class="clip" href="https://www.youtube.com/watch?v=BizC-QCSIg0">
+            <img src="assets/chibi-rice-happy.webp" width="256" height="256" loading="lazy" alt="" />
+            <span>
+              <b>Rice Shower against a scooter</b>
+              A two-minute clip from episode 7, on Crunchyroll’s YouTube channel.
+              <span class="go-play">Play the clip</span>
+            </span>
+          </a>
+          <details>
+            <summary>Everything else she’s in</summary>
+            <dl>
+              <div><dt>Anime</dt><dd>Season 1 (bonus episode), Season 2, Season 3, Umayon and Umayuru: Full Gate! There’s also a cameo in Road to the Top.</dd></div>
+              <div><dt>Manga</dt><dd>Umayon, Umamusumeshi and PisuPisu☆SupiSupi Golshi-chan</dd></div>
+              <div><dt>Game events</dt><dd>Halloween Makeover!, The Peak of Confection, Ingenious!? Dodgeball Fury! and the Half Anniversary Story. She has smaller parts in Brand New Friends and Days Flying By.</dd></div>
+              <div><dt>Songs</dt><dd>Absolute Faith, Cosmo Puella Ginga Boukentan, DRAMATIC JOURNEY, Enjoy and Join, Ms. VICTORIA, Never Looking Back, Nigekiri! Fallin’ Love, Umapyoi Densetsu, UmaSugi! Gourmet Parade, We are DREAMERS!!, WINnin’ 5 and Yukoma Roman Junjoha</dd></div>
+            </dl>
+          </details>
         </div>
       </section>
     </main>
@@ -294,8 +378,8 @@
             The official Cygames artwork comes from the profiles of
             <a href="https://umamusume.jp/character/mihonobourbon/">Mihono Bourbon</a> and
             <a href="https://umamusume.jp/character/riceshower/">Rice Shower</a> (both in Japanese), and from the
-            game’s support cards.
-            For Bourbon’s habits and friendships, see
+            game itself. We finished the tip of one ear in the Valentine picture, which was cut off.
+            For Bourbon’s habits, friendships, design notes, game details, songs and appearances, see
             <a href="https://gametora.com/umamusume/characters/mihono-bourbon">GameTora</a> and
             <a href="https://umamusu.wiki/Mihono_Bourbon">Umamusume Wiki</a>.
           </p>
@@ -321,5 +405,11 @@
         </p>
       </div>
     </footer>
+    <div class="chase" aria-hidden="true" hidden>
+      <img class="b" src="assets/chibi-racing.webp" width="64" height="64" alt="" />
+      <img class="r" src="assets/chibi-rice.webp" width="64" height="64" alt="" />
+    </div>
+    <div class="flash" aria-hidden="true"></div>
+    <div class="crashed" role="status"></div>
   </body>
 </html>

@@ -36,6 +36,7 @@ button.addEventListener("click", (event) => {
   button.setAttribute("aria-disabled", "true");
   button.textContent = "Playing";
   result.textContent = "She’s looking at you.";
+  contest.classList.add("playing");
   tick();
 });
 
@@ -52,6 +53,7 @@ function finish(event) {
   }
   cancelAnimationFrame(frame);
   start = null;
+  contest.classList.remove("playing");
   if (elapsed > best) {
     best = elapsed;
     try {
@@ -111,3 +113,98 @@ outfits.addEventListener("click", async (event) => {
   hero.classList.add("in");
 });
 outfits.hidden = false;
+
+// Toys. Every line she says here is from the English version of the game.
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const play = (element, name) => {
+  if (calm.matches) return;
+  element.classList.remove(name);
+  void element.offsetWidth;
+  element.classList.add(name);
+};
+const lines = [
+  "Reporting in. RP has been fully restored. Competition possible. I await your orders.",
+  "Operation Solo Training complete. Please confirm if the results match the prediction data.",
+  "Current condition of my room: adequate. Now assigning mission to my bunny: oversee this area during my absence today.",
+  "TP has been fully recovered. Please provide next instructions, Master.",
+  "Target acquired. Commencing Operation: Triple Crown.",
+];
+const line = document.querySelector(".line");
+const order = document.querySelector(".order");
+let said = 0;
+order.addEventListener("click", () => {
+  line.textContent = "“" + lines[said++ % lines.length] + "”";
+  if (!calm.matches)
+    hero.animate(
+      { transform: ["none", "scale(1.03, 0.97)", "scale(0.985, 1.05)", "none"] },
+      { duration: 420, easing: "ease-out" },
+    );
+});
+
+const thunder = document.querySelector(".thunder");
+const uniform = document.querySelector(".who .wrap > img");
+thunder.addEventListener("click", () => {
+  play(document.querySelector(".flash"), "on");
+  play(uniform, "startle");
+  thunder.textContent = "Her tail is still there. Again?";
+});
+
+const crash = document.querySelector(".crash");
+const crashed = document.querySelector(".crashed");
+crash.addEventListener("click", () => {
+  crashed.textContent = "The phone has crashed.";
+  crash.textContent = "It crashed. Try again?";
+  setTimeout(() => (crashed.textContent = ""), 1600);
+});
+
+for (const poke of document.querySelectorAll(".poke")) {
+  const small = poke.querySelector("img");
+  const usual = small.getAttribute("src");
+  let timer;
+  poke.addEventListener("click", () => {
+    small.src = usual.replace(".webp", "-happy.webp");
+    play(small, "hop");
+    clearTimeout(timer);
+    timer = setTimeout(() => (small.src = usual), 1400);
+  });
+}
+for (const toy of [order, thunder, crash]) toy.hidden = false;
+
+const chase = document.querySelector(".chase");
+if (!calm.matches) {
+  const [bourbon, rice] = chase.children;
+  let resting;
+  const run = () => {
+    const far = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    chase.style.setProperty("--p", Math.min(1, Math.max(0, far)).toFixed(4));
+    // Rice gets past with 100 of the 3,000 metres to go, as in the Kikuka Sho.
+    const passed = far > 0.967;
+    if (passed !== chase.classList.contains("passed")) {
+      chase.classList.toggle("passed", passed);
+      const mood = passed ? "-happy" : "";
+      bourbon.src = "assets/chibi-racing" + mood + ".webp";
+      rice.src = "assets/chibi-rice" + mood + ".webp";
+    }
+    chase.classList.add("running");
+    clearTimeout(resting);
+    resting = setTimeout(() => chase.classList.remove("running"), 180);
+  };
+  addEventListener("scroll", run, { passive: true });
+  addEventListener("resize", run);
+  run();
+  chase.hidden = false;
+}
+
+// YouTube loads only once someone asks for the clip. Without JavaScript this is a plain link.
+document.querySelector(".clip").addEventListener("click", (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  const video = document.createElement("iframe");
+  video.className = "clip";
+  video.src = "https://www.youtube-nocookie.com/embed/BizC-QCSIg0?autoplay=1";
+  video.title = "Clip from Season 2, episode 7, on YouTube";
+  video.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+  video.referrerPolicy = "strict-origin-when-cross-origin";
+  event.currentTarget.replaceWith(video);
+  video.focus();
+});
