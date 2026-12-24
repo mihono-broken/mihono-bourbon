@@ -177,11 +177,11 @@ if (!calm.matches) {
   const run = () => {
     const far = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
     chase.style.setProperty("--p", Math.min(1, Math.max(0, far)).toFixed(4));
-    // Rice gets past with 100 of the 3,000 metres to go, as in the Kikuka Sho.
-    const passed = far > 0.967;
-    if (passed !== chase.classList.contains("passed")) {
-      chase.classList.toggle("passed", passed);
-      const mood = passed ? "-happy" : "";
+    // Bourbon catches up with her at the end of the page.
+    const caught = far > 0.98;
+    if (caught !== chase.classList.contains("caught")) {
+      chase.classList.toggle("caught", caught);
+      const mood = caught ? "-happy" : "";
       bourbon.src = "assets/chibi-racing" + mood + ".webp";
       rice.src = "assets/chibi-rice" + mood + ".webp";
     }
