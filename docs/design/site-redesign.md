@@ -10,7 +10,7 @@ Keep the page in English. Leave out the old games, training guides, calculators,
 
 ## Reading order
 
-1. The hero pairs her English name with her father’s joke about thunderstorms. On phones the name sits above the art.
+1. The hero sets her Japanese name in white above the larger English one, clear of the yellow circle, with her father’s joke about thunderstorms. On phones the name sits above the art.
 2. The biography covers the distance problem, her father and her training. Only the four short habits use a ruled list.
 3. The staring contest belongs beside those habits. Hide it when JavaScript is unavailable.
 4. Rice Shower gets the larger blue panel and a scene from season two. Five other friends follow in short paragraphs.
@@ -21,7 +21,7 @@ Keep the page in English. Leave out the old games, training guides, calculators,
 ## Visuals and interaction
 
 - Use Bourbon’s pink `#ee60a1` for the hero and footer, with ink `#3a1420` for the text. The yellow circle `#f0ed41` echoes the silks and marks Bourbon in the chart. Reserve blue `#3d3a8c` for Rice, grey `#e4e7ec` for the chart background and cyan `#5fd8ea` for keyboard focus.
-- Serve M PLUS 1 locally as a variable WOFF2. Keep the English alphabet, digits, punctuation and fractions, plus the copyright symbol. Regenerate from the original with FontTools when adding characters. Ship the SIL Open Font License.
+- Serve M PLUS 1 locally as a variable WOFF2. Keep the English alphabet, the seven katakana in her name, digits, punctuation and fractions, plus the copyright symbol. Regenerate from the original with FontTools when adding characters. Ship the SIL Open Font License.
 - Use the existing Cygames WebP exports of Bourbon in racing, uniform and Starting Future outfits, and Rice Shower in uniform. Keep dimensions and alt text on each image. The [fan work guidelines](https://umamusume.com/fan-createdguide/) do not establish permission to redistribute official art.
 - On Start, focus the button and instantly center the contest before starting the timer. On very short screens prioritize the portrait. The first 700 ms count but ignore incidental input while the portrait is in view. Pointer movement, a tap, scrolling, a key or a resize ends the round after that. The ending gesture must not restart it. Announce results politely and keep the clock silent. Store the best time locally when possible, otherwise in memory.
 

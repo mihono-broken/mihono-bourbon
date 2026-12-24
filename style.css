@@ -130,7 +130,15 @@ h1 {
   line-height: 0.96;
   letter-spacing: -0.055em;
 }
-.name p {
+.name .kana {
+  margin: 0 0 0.3em;
+  max-width: none;
+  font-weight: 900;
+  font-size: min(4.3vw, 60px);
+  line-height: 1;
+  color: #fff;
+}
+.name h1 + p {
   margin-top: clamp(20px, 2.1vw, 32px);
   max-width: min(39vw, 34ch);
   font-weight: 500;
@@ -426,7 +434,10 @@ details p {
   h1 {
     font-size: min(18vw, 92px);
   }
-  .name p {
+  .name .kana {
+    font-size: min(7.6vw, 39px);
+  }
+  .name h1 + p {
     max-width: 34ch;
     margin-top: 16px;
   }
