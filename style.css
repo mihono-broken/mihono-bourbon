@@ -417,12 +417,9 @@ footer p {
     gap: 28px;
   }
 }
-@media (min-width: 561px) and (max-width: 800px) {
+@media (min-width: 561px) and (max-width: 720px) {
   .hero img {
-    right: -11%;
-  }
-  .sun {
-    right: -11%;
+    right: min(2vw, calc(48vw - 332px));
   }
   .name {
     max-width: 30%;
