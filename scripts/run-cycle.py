@@ -28,11 +28,17 @@ CHARACTERS = {
         "colours": ("#8c3a42", "#6f2830", "#5d1f40"),
     },
     "rice": {
-        "hip": 229,
+        "hip": 217,
         "legs": [
-            [(101, 229), (117, 229), (117, 238), (114, 247), (114, 256), (94, 256), (96, 241), (101, 238)],
-            [(118, 229), (138, 229), (138, 256), (115, 256), (115, 247), (118, 238)],
+            # Along the scalloped hem, so her thighs move with her legs and not with her skirt.
+            [(105, 218), (106, 220.5), (107.5, 223.5), (110, 225), (113, 225), (115.5, 223), (117.5, 219.5), (118.5, 218),
+             (119.5, 219), (119.5, 229), (117.5, 238), (114, 247), (114, 256), (94, 256), (96, 241), (101, 238),
+             (102, 231), (101.5, 226), (100, 222), (102.5, 220), (104, 218)],
+            [(119.5, 223.5), (121, 224), (124, 226), (126, 225), (128.5, 223), (130.5, 220.5), (131.5, 218), (133, 218),
+             (134, 221), (135.5, 222), (136, 225.5), (139, 226), (139, 256), (115, 256), (115, 247), (118, 238), (119.5, 229)],
         ],
+        # What the skirt hides: the tops of her thighs.
+        "thighs": [(102, 119.5, 1), (119.5, 138, 2)],
         "hands": [(156, 205, 12, -12), (102, 168, 10, 6)],
         "tail": (84, 228, 14),
         "colours": ("#442c36", "#311c2a", "#512542"),
@@ -78,6 +84,17 @@ def hidden_tail(fill, shade, line):
     return small
 
 
+def thigh(left, right, edge, skin="#fbeae4", line="#4d1d3b"):
+    k = 8
+    drawing = Image.new("RGBA", (SIZE * k, SIZE * k))
+    pen = ImageDraw.Draw(drawing)
+    pen.rectangle([v * k for v in (left, 204, right, 228)], fill=line)
+    pen.rectangle([v * k for v in (left + 1, 204, right - edge, 228)], fill=skin)
+    small = np.asarray(drawing.resize((SIZE, SIZE), Image.LANCZOS), float) / 255
+    small[..., :3] *= small[..., 3:]
+    return small
+
+
 def sample(picture, x, y):
     inside = ((x > 0) & (x < SIZE - 1) & (y > 0) & (y < SIZE - 0.5))[..., None]
     x, y = np.clip(x, 0, SIZE - 1.001), np.clip(y, 0, SIZE - 1.001)
@@ -109,7 +126,10 @@ def frame(name, picture, phase):
     for side, outline in enumerate(parts["legs"]):
         cut = mask(outline)
         body *= 1 - cut
-        legs.append((swing if side == 0 else -swing, side, picture * cut))
+        leg = picture * cut
+        if "thighs" in parts:
+            leg = over(leg, thigh(*parts["thighs"][side]))
+        legs.append((swing if side == 0 else -swing, side, leg))
     # The body turns about the hips and gives a little as each foot lands.
     tilt = 0.075 * swing
     squash = 1 + 0.028 * cos(2 * tau * phase)
@@ -133,7 +153,7 @@ def frame(name, picture, phase):
     # The leg in the air comes towards us, so it's drawn last.
     for lift, side, leg in sorted(legs, key=lambda item: item[0]):
         up = max(0, lift)
-        tall = 1.36 - 0.62 * up
+        tall = 1 + 12 / (SIZE - hip) - 0.62 * up
         wide = 1.08 + 0.24 * up
         centre = (108, 128)[side]
         out = (-1, 1)[side] * 4 * up - (-1, 1)[side] * 4 * max(0, -lift)
@@ -141,7 +161,8 @@ def frame(name, picture, phase):
         ly = (y - (hip - rise)) / tall
         lx = (x - centre - out - turn * ly) / wide
         # Carry the top of the leg up under the body, so no gap opens at the hip.
-        ly = np.where((ly < 2) & (ly > -10), 2, ly)
+        if "thighs" not in parts:
+            ly = np.where((ly < 2) & (ly > -10), 2, ly)
         canvas = over(sample(leg, lx + centre, ly + hip), canvas)
     canvas = over(sample(body, bx - dx, by - dy), canvas)
     small = canvas.reshape(SIZE, FINE, SIZE, FINE, 4).mean((1, 3))
